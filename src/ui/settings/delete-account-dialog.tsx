@@ -7,7 +7,7 @@ import { deleteUserData } from '@/lib/actions/auth/delete-user-data';
 import { signOut } from '@/lib/actions/auth/sign-out';
 import { toast } from '@/ui/hooks/use-toast';
 
-export const RemoveAccountDialog = ({
+export const DeleteAccountDialog = ({
   show,
   onOpenChange,
 }: {
@@ -15,20 +15,18 @@ export const RemoveAccountDialog = ({
   onOpenChange: () => void;
 }) => {
   // Pending until the user is signed out
-  const [isLoading, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   const handleConfirm = () =>
     startTransition(async () => {
       const result = await deleteUserData();
 
-      const hasError = 'message' in result;
-
       toast({
-        title: hasError ? result.message : 'Account was successfully removed!',
-        variant: hasError ? 'destructive' : 'success',
+        title: result.ok ? 'Account was successfully deleted!' : result.message,
+        variant: result.ok ? 'success' : 'destructive',
       });
 
-      if (!hasError) {
+      if (result.ok) {
         const result = await signOut();
 
         if (result?.message) {
@@ -53,7 +51,7 @@ export const RemoveAccountDialog = ({
       fullScreenMobile={false}
       content={
         <div className="text-center">
-          Are you sure want to remove the account along with all related data?
+          Are you sure you want to delete your account and all its data?
         </div>
       }
       footer={
@@ -61,7 +59,7 @@ export const RemoveAccountDialog = ({
           <Button variant="outline" onClick={onOpenChange}>
             Cancel
           </Button>
-          <Button className="ml-2" loading={isLoading} onClick={handleConfirm}>
+          <Button className="ml-2" loading={isPending} onClick={handleConfirm}>
             Ok
           </Button>
         </div>
