@@ -5,9 +5,9 @@ import { MagnifyingGlass, X } from '@phosphor-icons/react';
 
 import { Input } from '@/ui/common/form/input';
 import { useNavigation } from '@/ui/hooks/use-navigation';
-import { ROUTES } from '@/lib/routes';
+import { PROTECTED_ROUTES } from '@/lib/routes';
 
-// The search filters activities on the client only
+// The search filters activities on the client side only
 export const InputSearch = () => {
   const { router, searchParams, pathname } = useNavigation();
   const search = searchParams.get('search') ?? '';
@@ -23,7 +23,7 @@ export const InputSearch = () => {
 
   const updateSearch = (value: string) => {
     setValue(value);
-    const isDashboard = pathname === ROUTES.dashboard;
+    const isDashboard = pathname === PROTECTED_ROUTES.dashboard;
     const opensDashboard = Boolean(value) && !isDashboard;
 
     // Keep other params of the current page
@@ -32,7 +32,7 @@ export const InputSearch = () => {
     else params.delete('search');
     params.delete('reorder'); // Search exits the reorder mode
     const query = params.size ? `?${params}` : '';
-    const url = `${opensDashboard ? ROUTES.dashboard : pathname}${query}`;
+    const url = `${opensDashboard ? PROTECTED_ROUTES.dashboard : pathname}${query}`;
 
     if (isDashboard) window.history.replaceState(null, '', url);
     // Also when cleared: it cancels the navigation started by the search

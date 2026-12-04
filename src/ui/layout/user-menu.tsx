@@ -10,7 +10,7 @@ import {
 } from '@/ui/common/dropdown-menu';
 import { Button } from '@/ui/common/button';
 import { SignOutButton } from '@/ui/layout/sign-out-button';
-import { ROUTES } from '@/lib/routes';
+import { PROTECTED_ROUTES } from '@/lib/routes';
 
 export const UserMenu = () => (
   <DropdownMenu>
@@ -26,7 +26,7 @@ export const UserMenu = () => (
     <DropdownMenuContent align="end">
       <DropdownMenuLabel>Account</DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <Link href={ROUTES.settings}>
+      <Link href={PROTECTED_ROUTES.settings}>
         <DropdownMenuItem className="cursor-pointer">Settings</DropdownMenuItem>
       </Link>
       <a

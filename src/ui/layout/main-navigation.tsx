@@ -14,7 +14,7 @@ import {
 import { SignOutButton } from '@/ui/layout/sign-out-button';
 import { Logo } from '@/ui/common/logo';
 import { MENU_ITEMS } from '@/ui/layout/constants';
-import { ROUTES } from '@/lib/routes';
+import { PROTECTED_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
 
 const itemClassNames =
@@ -55,7 +55,7 @@ export function MainNavigation() {
   return (
     <nav className="flex h-full flex-col items-center gap-6 px-2 py-4">
       <TooltipProvider delayDuration={300}>
-        <Link href={ROUTES.dashboard} className="relative h-9 w-9">
+        <Link href={PROTECTED_ROUTES.dashboard} className="relative h-9 w-9">
           <span className="absolute h-full w-full" />
           <Logo />
         </Link>
