@@ -14,8 +14,7 @@ const msUntilMidnight = () => {
 
 // Refreshes when the server rendered the data for another day or time zone:
 // at midnight, or on load when the time zone cookie was missing or outdated
-// (e.g. after travelling). A timeout delayed in a hidden tab is covered by
-// RefreshWhenVisible.
+// (e.g. after traveling).
 export const RefreshOnNewDay = ({
   day,
   timeZone,

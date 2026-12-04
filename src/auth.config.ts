@@ -2,7 +2,8 @@ import type { NextAuthConfig } from 'next-auth';
 import { NextResponse } from 'next/server';
 import { AdapterUser } from '@auth/core/adapters';
 
-export const PROTECTED_PAGES = ['/dashboard', '/statistics', '/settings'];
+import { PROTECTED_ROUTES } from '@/lib/routes';
+
 const SIGN_IN_PATH = '/sign-in';
 const SIGN_UP_PATH = '/sign-up';
 
@@ -13,7 +14,7 @@ export const authConfig = {
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const isOnProtectedPage = PROTECTED_PAGES.some((path) =>
+      const isOnProtectedPage = Object.values(PROTECTED_ROUTES).some((path) =>
         nextUrl.pathname.startsWith(path),
       );
       if (isOnProtectedPage) {
@@ -24,7 +25,9 @@ export const authConfig = {
           nextUrl.pathname === SIGN_IN_PATH ||
           nextUrl.pathname === SIGN_UP_PATH
         ) {
-          return NextResponse.redirect(new URL(PROTECTED_PAGES[0], nextUrl));
+          return NextResponse.redirect(
+            new URL(PROTECTED_ROUTES.dashboard, nextUrl),
+          );
         }
       }
       return true;

@@ -5,12 +5,9 @@ import { MagnifyingGlass, X } from '@phosphor-icons/react';
 
 import { Input } from '@/ui/common/form/input';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { PROTECTED_ROUTES } from '@/lib/routes';
 
-const DASHBOARD_PATH = '/dashboard';
-
-// The search filters activities on the client, so on the dashboard the URL
-// is updated without a request to the server. On other pages the search
-// opens the dashboard.
+// The search filters activities on the client side only
 export const InputSearch = () => {
   const { router, searchParams, pathname } = useNavigation();
   const search = searchParams.get('search') ?? '';
@@ -26,18 +23,16 @@ export const InputSearch = () => {
 
   const updateSearch = (value: string) => {
     setValue(value);
-    const isDashboard = pathname === DASHBOARD_PATH;
+    const isDashboard = pathname === PROTECTED_ROUTES.dashboard;
     const opensDashboard = Boolean(value) && !isDashboard;
 
-    // Other parameters of the current page stay, e.g. the settings tab. The
-    // search exits the reorder mode: dragging among filtered activities
-    // would move the hidden ones in an unclear way.
+    // Keep other params of the current page
     const params = new URLSearchParams(opensDashboard ? '' : searchParams);
     if (value) params.set('search', value);
     else params.delete('search');
-    params.delete('reorder');
+    params.delete('reorder'); // Search exits the reorder mode
     const query = params.size ? `?${params}` : '';
-    const url = `${opensDashboard ? DASHBOARD_PATH : pathname}${query}`;
+    const url = `${opensDashboard ? PROTECTED_ROUTES.dashboard : pathname}${query}`;
 
     if (isDashboard) window.history.replaceState(null, '', url);
     // Also when cleared: it cancels the navigation started by the search

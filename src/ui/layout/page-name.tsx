@@ -2,14 +2,11 @@
 
 import { usePathname } from 'next/navigation';
 
-const PATH_NAME_MAP = {
-  '/dashboard': 'Activities',
-  '/statistics': 'Statistics',
-  '/settings': 'Settings',
-};
+import { MENU_ITEMS } from '@/ui/layout/constants';
 
 export const PageName = () => {
   const pathname = usePathname();
+  const page = MENU_ITEMS.find(({ path }) => path === pathname);
 
-  return <h1>{PATH_NAME_MAP[pathname as keyof typeof PATH_NAME_MAP]}</h1>;
+  return <h1>{page?.text}</h1>;
 };

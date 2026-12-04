@@ -6,7 +6,7 @@ import { redirect, unstable_rethrow } from 'next/navigation';
 import { Credentials } from '@/lib/types';
 import { SignInSchema } from '@/lib/validation';
 import { EMAIL_NOT_VERIFIED, signIn } from '@/auth';
-import { PROTECTED_PAGES } from '@/auth.config';
+import { PROTECTED_ROUTES } from '@/lib/routes';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
 
 export async function googleAuthenticate() {
@@ -34,7 +34,7 @@ export async function authenticate(values: Credentials) {
   try {
     await signIn('credentials', {
       ...validatedFields.data,
-      redirectTo: PROTECTED_PAGES[0],
+      redirectTo: PROTECTED_ROUTES.dashboard,
     });
   } catch (error) {
     unstable_rethrow(error);
