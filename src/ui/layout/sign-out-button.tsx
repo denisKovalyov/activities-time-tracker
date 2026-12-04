@@ -1,17 +1,15 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ComponentProps, MouseEvent } from 'react';
 import { signOut } from '@/lib/actions/auth/sign-out';
 import { toast } from '@/ui/hooks/use-toast';
 
 export const SignOutButton = ({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className: string;
-}) => {
-  const handleSignOut = async () => {
+  onClick,
+  ...props
+}: ComponentProps<'button'>) => {
+  const handleSignOut = async (e: MouseEvent<HTMLButtonElement>) => {
+    onClick?.(e);
     const result = await signOut();
 
     if (result?.message) {
@@ -22,9 +20,5 @@ export const SignOutButton = ({
     }
   };
 
-  return (
-    <button onClick={handleSignOut} className={className}>
-      {children}
-    </button>
-  );
+  return <button type="button" {...props} onClick={handleSignOut} />;
 };
