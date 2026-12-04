@@ -4,16 +4,8 @@ import { toDay } from '@/lib/utils/day';
 import { SettingsTabs } from '@/ui/settings/tabs';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 
-export default async function Settings({
-  searchParams,
-}: {
-  searchParams: Promise<{ tab?: string }>;
-}) {
-  const [{ tab: activeTab }, session, timeZone] = await Promise.all([
-    searchParams,
-    auth(),
-    getUserTimeZone(),
-  ]);
+export default async function Settings() {
+  const [session, timeZone] = await Promise.all([auth(), getUserTimeZone()]);
 
   const email = session?.user?.email;
   const user = email ? await dbGetUser(email) : undefined;
@@ -27,5 +19,5 @@ export default async function Settings({
     updatedDay: toDay(user.updated_at, timeZone),
   };
 
-  return <SettingsTabs activeTab={activeTab} account={account} />;
+  return <SettingsTabs account={account} />;
 }
