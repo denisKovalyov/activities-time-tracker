@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils/common';
 import { buttonVariants } from '@/ui/common/button';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 const TITLE = 'Check Your Mailbox!';
 const TEXT_SUCCESS = `We've successfully sent a password reset link to the email address associated with your account.
@@ -14,7 +15,7 @@ const TEXT_WARNING = `If you don't receive the email within the next few minutes
 export function EmailSentMessage() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
-  const href = `/reset-password/request?email=${encodeURIComponent(email ?? '')}`;
+  const href = `${PUBLIC_ROUTES.resetPasswordRequest}?email=${encodeURIComponent(email ?? '')}`;
 
   return (
     <div className="w-80 rounded-md bg-white p-6 text-secondary">

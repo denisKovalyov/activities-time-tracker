@@ -1,3 +1,5 @@
+import { PUBLIC_ROUTES } from '@/lib/routes';
+
 const APP_NAME = process.env.APP_NAME;
 const SUPPORT_EMAIL = process.env.APP_SUPPORT_EMAIL;
 
@@ -20,7 +22,7 @@ export const ResetPasswordTemplate = ({
       We're here to help you secure your account quickly and easily.`}</p>
       <p>To set a new password, please click on the following link:</p>
       <a
-        href={`${origin}/reset-password?email=${encodeURIComponent(email)}&token=${token}`}
+        href={`${origin}${PUBLIC_ROUTES.resetPassword}?email=${encodeURIComponent(email)}&token=${token}`}
       >
         Reset Password
       </a>

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils/common';
 import { buttonVariants } from '@/ui/common/button';
 import { Logo } from '@/ui/common/logo';
 import { Skeleton } from '@/ui/common/skeleton';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function VerifyEmail() {
   const searchParams = useSearchParams();
@@ -58,7 +59,7 @@ export function VerifyEmail() {
             className: 'h-auto px-0 py-0',
           }),
         )}
-        href="/sign-in"
+        href={PUBLIC_ROUTES.signIn}
       >
         Back to Login
       </Link>

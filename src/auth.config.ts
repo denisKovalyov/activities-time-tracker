@@ -2,14 +2,11 @@ import type { NextAuthConfig } from 'next-auth';
 import { NextResponse } from 'next/server';
 import { AdapterUser } from '@auth/core/adapters';
 
-import { PROTECTED_ROUTES } from '@/lib/routes';
-
-const SIGN_IN_PATH = '/sign-in';
-const SIGN_UP_PATH = '/sign-up';
+import { PROTECTED_ROUTES, PUBLIC_ROUTES } from '@/lib/routes';
 
 export const authConfig = {
   pages: {
-    signIn: SIGN_IN_PATH,
+    signIn: PUBLIC_ROUTES.signIn,
   },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
@@ -22,8 +19,8 @@ export const authConfig = {
         return false; // Redirect unauthenticated users to login page
       } else if (isLoggedIn) {
         if (
-          nextUrl.pathname === SIGN_IN_PATH ||
-          nextUrl.pathname === SIGN_UP_PATH
+          nextUrl.pathname === PUBLIC_ROUTES.signIn ||
+          nextUrl.pathname === PUBLIC_ROUTES.signUp
         ) {
           return NextResponse.redirect(
             new URL(PROTECTED_ROUTES.dashboard, nextUrl),

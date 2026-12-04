@@ -20,6 +20,7 @@ import { LoadingOverlay } from '@/ui/common/loading-overlay';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { cn } from '@/lib/utils/common';
 import { matchFieldErrors } from '@/lib/utils/ui';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function SignUpForm() {
   const [signUpError, setSignUpError] = useState<string | null>(null);
@@ -96,7 +97,7 @@ export function SignUpForm() {
             }),
           )}
           target="_blank"
-          href="/privacy-policy"
+          href={PUBLIC_ROUTES.privacyPolicy}
         >
           Privacy Policy
         </Link>
@@ -112,7 +113,7 @@ export function SignUpForm() {
               className: 'h-auto px-0 py-0',
             }),
           )}
-          href="/sign-in"
+          href={PUBLIC_ROUTES.signIn}
         >
           Sign In
         </Link>

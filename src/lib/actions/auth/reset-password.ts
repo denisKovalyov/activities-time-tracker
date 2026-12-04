@@ -16,17 +16,18 @@ import {
 } from '@/lib/actions/auth/utils/generate-token';
 import { hashPassword } from '@/lib/actions/auth/utils/hash-password';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 // The response takes at least this long whether an email was sent or not, so
 // its time doesn't reveal which emails are registered
 const MIN_RESPONSE_TIME_MS = 1000;
-const NOT_FOUND_LINK = '/reset-password/request?not-found-link=true';
+const NOT_FOUND_LINK = `${PUBLIC_ROUTES.resetPasswordRequest}?not-found-link=true`;
 const INVALID_LINK_MESSAGE =
   'The link is invalid, expired or was already used. Please request a new one.';
 
 export async function sendResetPasswordLink(email: string) {
   const startedAt = Date.now();
-  const successLink = `/reset-password/sent?email=${encodeURIComponent(email)}`;
+  const successLink = `${PUBLIC_ROUTES.resetPasswordSent}?email=${encodeURIComponent(email)}`;
 
   try {
     const { token, tokenHash } = generateToken();
