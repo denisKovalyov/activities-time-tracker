@@ -6,7 +6,7 @@ import { redirect, unstable_rethrow } from 'next/navigation';
 import { Credentials } from '@/lib/types';
 import { SignInSchema } from '@/lib/validation';
 import { EMAIL_NOT_VERIFIED, signIn } from '@/auth';
-import { PROTECTED_ROUTES } from '@/lib/routes';
+import { PROTECTED_ROUTES, PUBLIC_ROUTES } from '@/lib/routes';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
 
 export async function googleAuthenticate() {
@@ -42,7 +42,7 @@ export async function authenticate(values: Credentials) {
     if (error instanceof CredentialsSignin) {
       if (error.code === EMAIL_NOT_VERIFIED) {
         redirect(
-          `/email/verify/send?email=${encodeURIComponent(values.email)}`,
+          `${PUBLIC_ROUTES.verifyEmailSend}?email=${encodeURIComponent(values.email)}`,
         );
       }
       return { message: 'Invalid credentials.' };

@@ -18,6 +18,7 @@ import { LoadingOverlay } from '@/ui/common/loading-overlay';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { cn } from '@/lib/utils/common';
 import { matchFieldErrors } from '@/lib/utils/ui';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function SignInForm() {
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -85,7 +86,7 @@ export function SignInForm() {
                     size: 'sm',
                   }),
                 )}
-                href="/reset-password/request"
+                href={PUBLIC_ROUTES.resetPasswordRequest}
               >
                 Forgot password?
               </Link>
@@ -112,7 +113,7 @@ export function SignInForm() {
               className: 'h-auto px-0 py-0',
             }),
           )}
-          href="/sign-up"
+          href={PUBLIC_ROUTES.signUp}
         >
           Sign Up
         </Link>

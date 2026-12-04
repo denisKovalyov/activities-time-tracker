@@ -9,6 +9,7 @@ import { sendVerificationEmail } from '@/lib/actions/auth/utils/email-send';
 import { generateToken } from '@/lib/actions/auth/utils/generate-token';
 import { hashPassword } from '@/lib/actions/auth/utils/hash-password';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export async function signUp({ email, password }: Credentials) {
   const validatedFields = SignUpSchema.safeParse({
@@ -47,6 +48,6 @@ export async function signUp({ email, password }: Credentials) {
 
   // Redirecting to the email verification page
   redirect(
-    `/email/verify/send?email=${encodeURIComponent(email)}&verification_sent=1`,
+    `${PUBLIC_ROUTES.verifyEmailSend}?email=${encodeURIComponent(email)}&verification_sent=1`,
   );
 }
