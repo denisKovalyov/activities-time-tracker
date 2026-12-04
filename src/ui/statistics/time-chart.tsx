@@ -4,7 +4,6 @@ import { RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { Bar, BarChart, LabelList, XAxis, YAxis } from 'recharts';
 import { useResizeObserver } from 'usehooks-ts';
 import { PresentationChart } from '@phosphor-icons/react';
-import { ValueType } from 'recharts/types/component/DefaultTooltipContent';
 
 import {
   Card,
@@ -21,31 +20,24 @@ import {
   ChartTooltipContent,
   CustomLabelRightInside,
 } from '@/ui/common/chart';
-import {
-  type Day,
-  formatReadableDate,
-  getMonthStart,
-  getWeekStart,
-} from '@/lib/utils/day';
+import type { Day } from '@/lib/utils/day';
 import { EmptyState } from '@/ui/common/empty-state';
-import {
-  calculateTimeValues,
-  useCalculateTimeValues,
-} from '@/ui/hooks/use-calculate-time-values';
+import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { Activity, RunningTimer } from '@/lib/types';
-import type { DataItem } from '@/ui/statistics/chart-data';
+import {
+  type DataItem,
+  type Period,
+  formatPeriodDates,
+  formatTimeValue,
+  getBars,
+  sumValues,
+} from '@/ui/statistics/utils';
 
-const MAX_BAR_ITEMS = 8;
 const LABEL_OFFSET = 20;
 const LABEL_FONT_SIZE = 14;
 const CHART_MOBILE_WIDTH = 320;
 const ANIMATION_DURATION = 400;
-
-const formatTimeValue = (value?: ValueType) => {
-  const timeSpent = calculateTimeValues(Number(value));
-  return `${timeSpent[0]}:${timeSpent[1]}:${timeSpent[2]}`;
-};
 
 const chartConfig = {
   value: {
@@ -58,14 +50,12 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-type Period = 'day' | 'week' | 'month' | 'last7days';
-
 const TEXT_MAP: Record<Period, { title: string; footer: string }> = {
   day: { title: 'Today', footer: 'today' },
   week: { title: 'This Week', footer: 'this week' },
   month: { title: 'This Month', footer: 'this month' },
   last7days: {
-    title: 'Total Over the Last 7 Day',
+    title: 'Total Over the Last 7 Days',
     footer: 'over the last 7 days',
   },
 };
@@ -73,7 +63,6 @@ const TEXT_MAP: Record<Period, { title: string; footer: string }> = {
 type TimeChartProps = {
   data: DataItem[];
   period: Period;
-  total: number;
   // Live time of `timer` after `countedAt` is added to the data
   timer: RunningTimer | null;
   countedAt: number;
@@ -82,37 +71,8 @@ type TimeChartProps = {
   today: Day;
 };
 
-// The running activity goes first; if there are too many bars, the smallest
-// are joined into "Others"
-const getBars = (data: DataItem[], activeBar: DataItem | null) => {
-  const rest = data.filter(({ id }) => id !== activeBar?.id);
-  const limit = MAX_BAR_ITEMS - (activeBar ? 1 : 0);
-  if (rest.length <= limit) {
-    return { bars: activeBar ? [activeBar, ...rest] : rest, aggregated: [] };
-  }
-
-  // One place is left for the "Others" bar
-  const smallest = rest
-    .toSorted((a, b) => a.value - b.value)
-    .slice(0, rest.length - limit + 1);
-  const others: DataItem = {
-    id: 'other-id',
-    name: 'Others',
-    aggregate: true,
-    fill: 'hsl(var(--accent))',
-    value: smallest.reduce((sum, { value }) => sum + value, 0),
-  };
-  const kept = rest.filter((item) => !smallest.includes(item));
-
-  return {
-    bars: [...(activeBar ? [activeBar] : []), ...kept, others],
-    aggregated: smallest.map(({ name }) => name),
-  };
-};
-
 export function TimeChart({
   data,
-  total = 0,
   period,
   timer,
   countedAt,
@@ -138,19 +98,7 @@ export function TimeChart({
   const activeActivity = isDaysChart ? null : runningActivity;
 
   const { bars, aggregated } = useMemo(
-    () =>
-      getBars(
-        data,
-        activeActivity
-          ? {
-              id: activeActivity.id,
-              name: activeActivity.name,
-              fill: `#${activeActivity.color}`,
-              value:
-                data.find(({ id }) => id === activeActivity.id)?.value ?? 0,
-            }
-          : null,
-      ),
+    () => getBars(data, activeActivity),
     [data, activeActivity],
   );
 
@@ -176,20 +124,17 @@ export function TimeChart({
     0,
   );
 
-  const timeValues = useCalculateTimeValues(total + liveSeconds);
+  const timeValues = useCalculateTimeValues(sumValues(data) + liveSeconds);
   const title = TEXT_MAP[period].title;
   const footer = hasValues
     ? `Total time spent ${TEXT_MAP[period].footer} ${timeValues[0]}:${timeValues[1]}:${timeValues[2]}`
     : 'No data';
 
-  const dateStyle = isDesktop ? 'long' : 'medium';
-  let dateStr = formatReadableDate(today, dateStyle);
-  if (period === 'week' || period === 'month') {
-    const periodStart = (period === 'week' ? getWeekStart : getMonthStart)(
-      today,
-    );
-    dateStr = `${formatReadableDate(periodStart, dateStyle)} - ${dateStr}`;
-  }
+  const dateStr = formatPeriodDates(
+    period,
+    today,
+    isDesktop ? 'long' : 'medium',
+  );
 
   const approximateLabelWidth =
     maxLabelLength * (LABEL_FONT_SIZE * 0.5) + LABEL_OFFSET;

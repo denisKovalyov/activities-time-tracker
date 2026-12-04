@@ -2,8 +2,7 @@ import { TimeChart } from '@/ui/statistics/time-chart';
 import {
   getActivitiesChartData,
   getDaysChartData,
-  sumValues,
-} from '@/ui/statistics/chart-data';
+} from '@/ui/statistics/utils';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndStatistics } from '@/lib/db/time-entries';
 import {
@@ -17,8 +16,10 @@ import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 
 export default async function Statistics() {
-  const userId = await getUserId();
-  const timeZone = await getUserTimeZone();
+  const [userId, timeZone] = await Promise.all([
+    getUserId(),
+    getUserTimeZone(),
+  ]);
   const now = new Date();
   const today = toDay(now, timeZone);
   const since = (from: Day) => ({ from, to: today, timeZone, now });
@@ -39,8 +40,8 @@ export default async function Statistics() {
     activities.find(({ id }) => id === timer?.activityId) ?? null;
 
   const charts = [
-    { period: 'last7days', data: getDaysChartData(days) },
     { period: 'day', data: getActivitiesChartData(activities, todayTotals) },
+    { period: 'last7days', data: getDaysChartData(days) },
     { period: 'week', data: getActivitiesChartData(activities, weekTotals) },
     { period: 'month', data: getActivitiesChartData(activities, monthTotals) },
   ] as const;
@@ -52,7 +53,6 @@ export default async function Statistics() {
           key={period}
           period={period}
           data={data}
-          total={sumValues(data)}
           timer={timer}
           countedAt={now.getTime()}
           runningActivity={runningActivity}
