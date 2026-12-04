@@ -26,19 +26,19 @@ export const UserMenu = () => (
     <DropdownMenuContent align="end">
       <DropdownMenuLabel>Account</DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <Link href={PROTECTED_ROUTES.settings}>
-        <DropdownMenuItem className="cursor-pointer">Settings</DropdownMenuItem>
-      </Link>
-      <a
-        href={`mailto:${process.env.APP_SUPPORT_EMAIL}?subject=${process.env.APP_SHORT_NAME}: Support Request`}
-      >
-        <DropdownMenuItem className="cursor-pointer">Support</DropdownMenuItem>
-      </a>
+      <DropdownMenuItem asChild className="cursor-pointer">
+        <Link href={PROTECTED_ROUTES.settings}>Settings</Link>
+      </DropdownMenuItem>
+      <DropdownMenuItem asChild className="cursor-pointer">
+        <a
+          href={`mailto:${process.env.APP_SUPPORT_EMAIL}?subject=${encodeURIComponent(`${process.env.APP_SHORT_NAME}: Support Request`)}`}
+        >
+          Support
+        </a>
+      </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <DropdownMenuItem className="cursor-pointer">
-        <SignOutButton className="w-full rounded-sm text-left">
-          <span>Logout</span>
-        </SignOutButton>
+      <DropdownMenuItem asChild className="cursor-pointer">
+        <SignOutButton className="w-full text-left">Log Out</SignOutButton>
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>

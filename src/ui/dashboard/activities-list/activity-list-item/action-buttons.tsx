@@ -78,7 +78,12 @@ export const ActionButtons = ({
 }) => {
   const shift = (visibleWidth / BUTTONS_WIDTH) * 100;
   return (
-    <div ref={ref} className="absolute bottom-0 right-0 top-0">
+    // Not focusable while hidden behind the card
+    <div
+      ref={ref}
+      inert={visibleWidth === 0}
+      className="absolute bottom-0 right-0 top-0"
+    >
       <ReorderButton onClick={onReorder} />
       <EditButton
         onClick={onEdit}

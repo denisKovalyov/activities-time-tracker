@@ -74,7 +74,7 @@ export default function PrivacyPolicy() {
       <p className="mb-2">
         <span>{`If you have any questions about this Privacy Policy, please contact us at `}</span>
         <a
-          href={`mailto:${process.env.APP_SUPPORT_EMAIL}?subject=${process.env.APP_SHORT_NAME}: Support Request`}
+          href={`mailto:${process.env.APP_SUPPORT_EMAIL}?subject=${encodeURIComponent(`${process.env.APP_SHORT_NAME}: Support Request`)}`}
         >
           {process.env.APP_SUPPORT_EMAIL}
         </a>
