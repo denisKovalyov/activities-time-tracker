@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ReactNode } from 'react';
 
-import { ThemeProvider } from 'next-themes';
+import { ThemeProvider } from '@/ui/providers/theme-provider';
 import { Toaster } from '@/ui/common/toaster';
 import { montserrat, lato } from '@/app/fonts';
 import '../globals.css';
