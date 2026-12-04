@@ -1,9 +1,9 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/common/tabs';
-import { useNavigation } from '@/ui/hooks/use-navigation';
-import { Account } from '@/ui/settings/account';
-import { AccountDetails, TabsProps } from '@/ui/settings/types';
+import { Account, type AccountDetails } from '@/ui/settings/account';
 
 const TABS = [
   {
@@ -23,16 +23,16 @@ const TABS = [
   },
 ];
 
-export function SettingsTabs({ activeTab = TABS[0].key, account }: TabsProps) {
-  const { router } = useNavigation();
+export function SettingsTabs({ account }: { account?: AccountDetails }) {
+  const activeTab = useSearchParams().get('tab') ?? TABS[0].key;
 
-  const handleTabChange = (tabId: string) => {
-    router.push(`?tab=${tabId}`);
-  };
+  // Switching tabs needs nothing from the server
+  const handleTabChange = (tabId: string) =>
+    window.history.replaceState(null, '', `?tab=${tabId}`);
 
   return (
     <div>
-      <Tabs defaultValue={activeTab} onValueChange={handleTabChange}>
+      <Tabs value={activeTab} onValueChange={handleTabChange}>
         <TabsList>
           {TABS.map(({ key, name }) => (
             <TabsTrigger key={key} value={key} className="font-semibold">

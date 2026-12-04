@@ -1,18 +1,20 @@
 'use server';
 
 import { dbDeleteUser } from '@/lib/db/users';
-import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
+import {
+  type ActionResult,
+  failure,
+  success,
+} from '@/lib/actions/utils/result';
 
-export async function deleteUserData() {
+export async function deleteUserData(): Promise<ActionResult> {
   try {
     const userId = await getUserId();
     // ON DELETE CASCADE removes activities and time entries
     await dbDeleteUser(userId);
-    return { success: true };
-  } catch (error: unknown) {
-    return {
-      message: error instanceof Error ? error?.message : DEFAULT_ERROR_MESSAGE,
-    };
+    return success(undefined);
+  } catch (error) {
+    return failure(error);
   }
 }

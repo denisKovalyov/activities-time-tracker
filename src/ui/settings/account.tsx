@@ -9,9 +9,14 @@ import {
   CardFooter,
   CardHeader,
 } from '@/ui/common/card';
-import { RemoveAccountDialog } from '@/ui/settings/remove-account-dialog';
+import { DeleteAccountDialog } from '@/ui/settings/delete-account-dialog';
 import { type Day, formatReadableDate } from '@/lib/utils/day';
-import { AccountDetails } from '@/ui/settings/types';
+import type { User } from '@/lib/types';
+
+export type AccountDetails = Pick<User, 'email' | 'email_verified'> & {
+  createdDay: Day;
+  updatedDay: Day;
+};
 
 const SUB_TITLE = 'Make changes to your account';
 const paramNameStyle = 'min-w-28 text-muted-foreground';
@@ -25,11 +30,10 @@ const ReadableDay = ({ day }: { day: Day }) => (
   </>
 );
 
-export const Account = ({ account: user }: { account?: AccountDetails }) => {
-  const [showRemoveAccountDialog, setShowRemoveAccountDialog] = useState(false);
+export const Account = ({ account }: { account?: AccountDetails }) => {
+  const [showDeletionDialog, setShowDeletionDialog] = useState(false);
 
-  const handleDialogOpenClose = () =>
-    setShowRemoveAccountDialog((state) => !state);
+  const handleDialogOpenClose = () => setShowDeletionDialog((state) => !state);
 
   return (
     <>
@@ -41,27 +45,27 @@ export const Account = ({ account: user }: { account?: AccountDetails }) => {
           <div className="mb-4 flex">
             <span className={`flex items-center ${paramNameStyle}`}>
               <span>Email</span>
-              {user?.email_verified ? (
+              {account?.email_verified ? (
                 <CheckCircle
                   className="ml-1 h-4 w-4 text-success"
                   weight="bold"
                 />
               ) : null}
             </span>
-            <span className="truncate px-4">{user?.email}</span>
+            <span className="truncate px-4">{account?.email}</span>
           </div>
 
           <div className="mb-4 flex">
             <span className={paramNameStyle}>Created At</span>
             <span className="truncate px-4">
-              {user && <ReadableDay day={user.createdDay} />}
+              {account && <ReadableDay day={account.createdDay} />}
             </span>
           </div>
 
           <div className="flex">
             <span className={paramNameStyle}>Updated At</span>
             <span className="truncate px-4">
-              {user && <ReadableDay day={user.updatedDay} />}
+              {account && <ReadableDay day={account.updatedDay} />}
             </span>
           </div>
         </CardContent>
@@ -77,8 +81,8 @@ export const Account = ({ account: user }: { account?: AccountDetails }) => {
         </CardFooter>
       </Card>
 
-      <RemoveAccountDialog
-        show={showRemoveAccountDialog}
+      <DeleteAccountDialog
+        show={showDeletionDialog}
         onOpenChange={handleDialogOpenClose}
       />
     </>
