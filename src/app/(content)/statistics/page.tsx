@@ -2,8 +2,7 @@ import { TimeChart } from '@/ui/statistics/time-chart';
 import {
   getActivitiesChartData,
   getDaysChartData,
-  sumValues,
-} from '@/ui/statistics/chart-data';
+} from '@/ui/statistics/utils';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndStatistics } from '@/lib/db/time-entries';
 import {
@@ -52,7 +51,6 @@ export default async function Statistics() {
           key={period}
           period={period}
           data={data}
-          total={sumValues(data)}
           timer={timer}
           countedAt={now.getTime()}
           runningActivity={runningActivity}
