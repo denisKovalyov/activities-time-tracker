@@ -52,17 +52,14 @@ const MenuItem = ({
   return active ? (
     <ActiveMenuItem>{Item}</ActiveMenuItem>
   ) : (
-    <Link
-      href={`/${path}`}
-      className={cn(ITEM_CLASS_NAME, 'hover:text-accent')}
-    >
+    <Link href={path} className={cn(ITEM_CLASS_NAME, 'hover:text-accent')}>
       {Item}
     </Link>
   );
 };
 
 export const MobileNavigation = () => {
-  const pathname = usePathname().slice(1);
+  const pathname = usePathname();
 
   return (
     <nav className="relative flex h-full w-full items-center justify-center pb-1">
