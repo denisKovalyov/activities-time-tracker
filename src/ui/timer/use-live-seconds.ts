@@ -1,20 +1,19 @@
 import type { RunningTimer } from '@/lib/types';
-import { getLiveSeconds } from '@/ui/timer/timer-state';
+import { getUncountedRunSeconds } from '@/ui/timer/timer-state';
 import { useNow } from '@/ui/timer/use-now';
 
-// For pages that load the timer with their own data instead of using
-// TimerProvider
+// For pages that load the timer separately, without TimerProvider
 export const useLiveSeconds = (
   timer: RunningTimer | null,
-  countedAt: number,
+  totalsCountedAt: number,
 ) => {
   const now = useNow(timer !== null);
-  return getLiveSeconds(
+  return getUncountedRunSeconds(
     {
       activeId: timer?.activityId ?? null,
-      startedAt: timer?.startedAt.getTime() ?? null,
+      currentRunStartedAt: timer?.startedAt.getTime() ?? null,
     },
     now,
-    countedAt,
+    totalsCountedAt,
   );
 };

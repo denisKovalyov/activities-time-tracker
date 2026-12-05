@@ -2,26 +2,38 @@ import type { TimeTotals } from '@/lib/types';
 
 export type TimerState = {
   activeId: string | null;
-  // When the current run started, in ms
-  startedAt: number | null;
-  // Seconds spent today per activity, counted up to `countedAt` (ms)
+  // Timestamp (ms) when the current run started
+  currentRunStartedAt: number | null;
+  // Seconds spent today per activity, counted up to `totalsCountedAt` (ms)
   totals: TimeTotals;
-  countedAt: number;
+  totalsCountedAt: number;
 };
 
 export type TimerAction =
   | { type: 'start'; activityId: string; at: number }
   | { type: 'stop'; at: number };
 
-// Seconds of the current run after `countedAt`
-export const getLiveSeconds = (
-  { activeId, startedAt }: Pick<TimerState, 'activeId' | 'startedAt'>,
+const msToSeconds = (ms: number) => Math.max(0, Math.floor(ms / 1000));
+
+// Seconds of the current run after `totalsCountedAt`
+export const getUncountedRunSeconds = (
+  {
+    activeId,
+    currentRunStartedAt,
+  }: Pick<TimerState, 'activeId' | 'currentRunStartedAt'>,
   now: number,
-  countedAt: number,
+  totalsCountedAt: number,
 ) =>
-  activeId && startedAt !== null
-    ? Math.max(0, Math.floor((now - Math.max(countedAt, startedAt)) / 1000))
+  activeId && currentRunStartedAt !== null
+    ? msToSeconds(now - Math.max(totalsCountedAt, currentRunStartedAt))
     : 0;
+
+// Seconds since the current run started
+export const getRunSeconds = (
+  { currentRunStartedAt }: TimerState,
+  now: number,
+) =>
+  currentRunStartedAt === null ? 0 : msToSeconds(now - currentRunStartedAt);
 
 export const getActivitySeconds = (
   state: TimerState,
@@ -30,12 +42,12 @@ export const getActivitySeconds = (
 ) =>
   (state.totals[activityId] ?? 0) +
   (state.activeId === activityId
-    ? getLiveSeconds(state, now, state.countedAt)
+    ? getUncountedRunSeconds(state, now, state.totalsCountedAt)
     : 0);
 
 export const getTotalSeconds = (state: TimerState, now: number) =>
   Object.values(state.totals).reduce((sum, seconds) => sum + seconds, 0) +
-  getLiveSeconds(state, now, state.countedAt);
+  getUncountedRunSeconds(state, now, state.totalsCountedAt);
 
 // Optimistic update after a click. The current run is added to `totals`, so
 // the stopped activity keeps its time until fresh data comes.
@@ -47,21 +59,26 @@ export const timerReducer = (
     return state;
   }
 
-  const live = getLiveSeconds(state, action.at, state.countedAt);
-  const totals =
-    state.activeId && live
-      ? {
-          ...state.totals,
-          [state.activeId]: (state.totals[state.activeId] ?? 0) + live,
-        }
-      : state.totals;
+  const uncounted = getUncountedRunSeconds(
+    state,
+    action.at,
+    state.totalsCountedAt,
+  );
+  let totals = state.totals;
 
-  return action.type === 'start'
-    ? {
-        activeId: action.activityId,
-        startedAt: action.at,
-        totals,
-        countedAt: action.at,
-      }
-    : { activeId: null, startedAt: null, totals, countedAt: action.at };
+  if (state.activeId && uncounted) {
+    totals = {
+      ...state.totals,
+      [state.activeId]: (state.totals[state.activeId] ?? 0) + uncounted,
+    };
+  }
+
+  const isStartAction = action.type === 'start';
+
+  return {
+    activeId: isStartAction ? action.activityId : null,
+    currentRunStartedAt: isStartAction ? action.at : null,
+    totalsCountedAt: action.at,
+    totals,
+  };
 };

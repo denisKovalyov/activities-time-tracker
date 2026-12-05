@@ -9,7 +9,7 @@ import type { RunningTimer, TimeTotals } from '@/lib/types';
 import {
   TimerProvider,
   useActivitySeconds,
-  useRunSeconds,
+  useRunningActivitySeconds,
   useTimer,
   useTotalSeconds,
 } from '@/ui/timer/timer-provider';
@@ -48,12 +48,12 @@ const renderTimer = (timer: RunningTimer | null, totals: TimeTotals) => {
       a: useActivitySeconds('a'),
       b: useActivitySeconds('b'),
       total: useTotalSeconds(),
-      run: useRunSeconds(),
+      run: useRunningActivitySeconds(),
     };
     return null;
   };
   const ui = (timer: RunningTimer | null, totals: TimeTotals) => (
-    <TimerProvider timer={timer} totals={totals} countedAt={Date.now()}>
+    <TimerProvider timer={timer} totals={totals} totalsCountedAt={Date.now()}>
       <Probe />
     </TimerProvider>
   );
@@ -124,7 +124,7 @@ describe('TimerProvider', () => {
     const start = defer(startTimer);
     const { probe, serverRender } = renderTimer(null, { a: 100 });
 
-    act(() => probe.current.timer.start('b'));
+    act(() => probe.current.timer.toggle('b'));
     await tick(3);
 
     expect(startTimer).toHaveBeenCalledWith('b');
@@ -170,7 +170,7 @@ describe('TimerProvider', () => {
     const start = defer(startTimer);
     const { probe } = renderTimer(null, { a: 100 });
 
-    act(() => probe.current.timer.start('b'));
+    act(() => probe.current.timer.toggle('b'));
     await start.finish({ ok: false, message: 'Failed to start timer.' });
 
     expect(probe.current.timer.activeId).toBeNull();
@@ -185,7 +185,7 @@ describe('TimerProvider', () => {
     const start = defer(startTimer);
     const { probe } = renderTimer(null, {});
 
-    act(() => probe.current.timer.start('b'));
+    act(() => probe.current.timer.toggle('b'));
     await start.fail(new Error('Network error'));
 
     expect(refresh).toHaveBeenCalled();

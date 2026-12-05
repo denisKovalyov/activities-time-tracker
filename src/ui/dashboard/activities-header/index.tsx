@@ -7,7 +7,7 @@ import { StopRecordButton } from '@/ui/dashboard/activities-header/stop-record-b
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import {
-  useRunSeconds,
+  useRunningActivitySeconds,
   useTimer,
   useTotalSeconds,
 } from '@/ui/timer/timer-provider';
@@ -40,7 +40,7 @@ const TitleComponent = ({
 );
 
 const StopwatchComponent = ({ className }: { className: string }) => {
-  const timeValues = useCalculateTimeValues(useRunSeconds());
+  const timeValues = useCalculateTimeValues(useRunningActivitySeconds());
 
   return (
     <span className={className} suppressHydrationWarning>
