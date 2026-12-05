@@ -34,23 +34,23 @@ Next.js App Router (Next 16, React 19) app on Vercel Postgres via `@vercel/postg
 ### Layers
 
 - `src/app` — routes only. `(auth)` holds the public auth pages, `(content)` the signed-in pages (`dashboard`, `statistics`, `settings`). Pages are server components that read the user id and time zone, query the DB and pass the data to client components in `src/ui`.
-- `src/ui` — React components grouped by page/feature (`ui/common` holds the shadcn primitives).
-- `src/lib/actions` — server actions (`'use server'`), the only way the client changes data. Actions on a signed-in user's data (activities, timer) take the user id from the session via `getUserId()` (never as an argument), validate input with zod, call the DB layer, call `revalidateUserData()` (revalidates every page under the root layout, since several pages show the same data) and return an `ActionResult` (`success(data)` / `failure(error, fieldErrors)`).
+- `src/ui` — React components; shadcn primitives live in `ui/common`.
+- `src/lib/actions` — server actions (`'use server'`), the only way the client changes data. Actions on a signed-in user's data (activities, timer) take the user id from the session via `getUserId()` (never as an argument), validate input with zod, call the DB layer, call `revalidateUserData()` (revalidates every page under the root layout, since several pages show the same data) and return an `ActionResult`.
 - `src/lib/db` — all SQL, `server-only`. Every exported function is prefixed with `db` (`dbStartTimer`, `dbListActivities`, …); import them by that name, no aliases. Writes that must not race for one user use `withUserLock` (transaction with `SELECT … FOR UPDATE` on the user row); reads that must be consistent use `withSnapshot` (repeatable-read transaction).
 
 ### Auth
 
-`src/auth.config.ts` holds the edge-safe config used by `src/proxy.ts` (Next 16 replacement for middleware) to protect `PROTECTED_ROUTES` and redirect signed-in users away from sign-in/up (routes in `src/lib/routes.ts`). `src/auth.ts` adds the Credentials (bcrypt, requires a verified email) and Google providers. The session user is a stripped `User` without password/token hashes. Email verification and password reset use hashed tokens stored on the `user` row.
+`src/auth.config.ts` holds the edge-safe config used by `src/proxy.ts` (Next 16 replacement for middleware) to protect `PROTECTED_ROUTES` and redirect signed-in users away from sign-in/up (routes in `src/lib/routes.ts`). `src/auth.ts` adds the Credentials (bcrypt, requires a verified email) and Google providers. The session user is a stripped `User` without password/token hashes.
 
 ### Time tracking
 
-- `time_entry` has one row per timer run; the running one has `ended_at = NULL` (a unique partial index allows only one per user). Starting a timer stops the running one at the same moment, so entries never overlap.
+- `time_entry` has one row per timer run; the running one has `ended_at = NULL`, at most one per user. Starting a timer stops the running one at the same moment, so entries never overlap.
 - Days are `YYYY-MM-DD` strings in the user's time zone (`src/lib/utils/day.ts`). The browser writes its time zone into a cookie (`time-zone-cookie.ts`), the server reads it with `getUserTimeZone()` (falls back to UTC), and SQL turns days into exact boundaries — JS never computes day boundaries. Totals per day/activity are computed in SQL (`src/lib/db/time-entries.ts`), splitting entries across midnight.
 - The dashboard reads the running timer and today's totals in one snapshot (`dbReadTimerAndTotals`) along with `now`. `src/ui/timer/timer-provider.tsx` keeps that state in `useOptimistic` (reducer in `timer-state.ts`), so a click updates the UI immediately while the action runs; live seconds are the server totals plus the time since `totalsCountedAt`, ticking via `use-now.ts`.
 
 ### Email
 
-`src/lib/email-api.ts` picks the provider from `EMAIL_PROVIDER`: `console` (default outside production, logs emails so links can be followed locally) or `brevo` (production). Templates are React components in `src/ui/email-templates`.
+`src/lib/email-api.ts` picks the provider from `EMAIL_PROVIDER`: `console` (default outside production, logs emails so links can be followed locally) or `brevo` (production).
 
 ## Conventions
 
