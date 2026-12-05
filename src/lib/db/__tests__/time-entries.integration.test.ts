@@ -149,6 +149,21 @@ describe('dbStartTimer / dbStopTimer', () => {
     expect(past.started_at.getTime()).toBeGreaterThanOrEqual(before - 10_000);
   });
 
+  it("doesn't start before the latest entry when entries start at the same time", async () => {
+    const [a, b, c] = await Promise.all(['A', 'B', 'C'].map((n) => create(n)));
+    const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
+    const switchedAt = ago(9).toISOString();
+    const bStoppedAt = ago(4).toISOString();
+    // A is empty and B starts at the same moment, then B is stopped later
+    await addEntry(b.id, switchedAt, bStoppedAt);
+    await addEntry(a.id, switchedAt, switchedAt);
+
+    await dbStartTimer(userId, c.id, ago(7));
+
+    const cEntry = (await getEntries()).find((e) => e.activity_id === c.id);
+    expect(cEntry?.started_at).toEqual(at(bStoppedAt));
+  });
+
   it("doesn't start before the latest entry when the clock is behind", async () => {
     const a = await create('A');
     const b = await create('B');

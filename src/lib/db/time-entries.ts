@@ -18,8 +18,7 @@ type RunningTimerRow = { activity_id: string; started_at: Date };
 const toRunningTimer = (row?: RunningTimerRow): RunningTimer | null =>
   row ? { activityId: row.activity_id, startedAt: row.started_at } : null;
 
-// `requestedAt` (when the user clicked), but not in the future, at most
-// 10 seconds back and never before the user's latest entry, so entries can't
+// `requestedAt` (when the user clicked), kept within limits, so entries can't
 // overlap even if a clock is wrong
 const getSwitchTime = async (
   client: VercelPoolClient,
@@ -29,10 +28,17 @@ const getSwitchTime = async (
   const result = await client.query<{ at: Date }>(
     `WITH now AS (SELECT clock_timestamp() AS t)
     SELECT GREATEST(
+      -- Not in the future
       LEAST($2::timestamptz, now.t),
+      -- At most 10 seconds back
       now.t - interval '10 seconds',
+      -- Not before the user's latest entry (of any activity) ends: its
+      -- ended_at, or started_at while it's still running. Zero-length
+      -- entries can share started_at, so the later end wins the tie.
       (SELECT COALESCE(ended_at, started_at) FROM time_entry
-        WHERE user_id=$1 ORDER BY started_at DESC LIMIT 1)
+        WHERE user_id=$1
+        ORDER BY started_at DESC, COALESCE(ended_at, started_at) DESC
+        LIMIT 1)
     ) AS at
     FROM now`,
     [userId, requestedAt],
