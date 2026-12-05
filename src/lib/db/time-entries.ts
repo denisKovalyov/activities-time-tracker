@@ -18,27 +18,42 @@ type RunningTimerRow = { activity_id: string; started_at: Date };
 const toRunningTimer = (row?: RunningTimerRow): RunningTimer | null =>
   row ? { activityId: row.activity_id, startedAt: row.started_at } : null;
 
-// The current time, but never before the user's latest entry, so entries can't
-// overlap even if the clock goes back
+// `requestedAt` (when the user clicked), kept within limits, so entries can't
+// overlap even if a clock is wrong
 const getSwitchTime = async (
   client: VercelPoolClient,
   userId: string,
+  requestedAt: Date,
 ): Promise<Date> => {
   const result = await client.query<{ at: Date }>(
-    `SELECT GREATEST(
-      clock_timestamp(),
+    `WITH now AS (SELECT clock_timestamp() AS t)
+    SELECT GREATEST(
+      -- Not in the future
+      LEAST($2::timestamptz, now.t),
+      -- At most 10 seconds back
+      now.t - interval '10 seconds',
+      -- Not before the user's latest entry (of any activity) ends: its
+      -- ended_at, or started_at while it's still running. Zero-length
+      -- entries can share started_at, so the later end wins the tie.
       (SELECT COALESCE(ended_at, started_at) FROM time_entry
-        WHERE user_id=$1 ORDER BY started_at DESC LIMIT 1)
-    ) AS at`,
-    [userId],
+        WHERE user_id=$1
+        ORDER BY started_at DESC, COALESCE(ended_at, started_at) DESC
+        LIMIT 1)
+    ) AS at
+    FROM now`,
+    [userId, requestedAt],
   );
   return result.rows[0].at;
 };
 
 // Ends the running entry, if there is one. Returns the stop time, so the next
 // entry can start at it, and the stopped timer (null if nothing was running).
-const stopRunningEntry = async (client: VercelPoolClient, userId: string) => {
-  const stoppedAt = await getSwitchTime(client, userId);
+const stopRunningEntry = async (
+  client: VercelPoolClient,
+  userId: string,
+  requestedAt: Date,
+) => {
+  const stoppedAt = await getSwitchTime(client, userId, requestedAt);
   const result = await client.query<RunningTimerRow>(
     `UPDATE time_entry SET ended_at=$2
     WHERE user_id=$1 AND ended_at IS NULL
@@ -61,13 +76,14 @@ const queryRunningTimer = async (client: VercelPoolClient, userId: string) => {
 export async function dbStartTimer(
   userId: string,
   activityId: string,
+  requestedAt: Date,
 ): Promise<RunningTimer> {
   try {
     return await withUserLock(userId, async (client) => {
       const running = await queryRunningTimer(client, userId);
       if (running?.activityId === activityId) return running;
 
-      const { stoppedAt } = await stopRunningEntry(client, userId);
+      const { stoppedAt } = await stopRunningEntry(client, userId, requestedAt);
       // The foreign key rejects an activity of another user
       const started = await client.query<RunningTimerRow>(
         `INSERT INTO time_entry(user_id, activity_id, started_at)
@@ -86,11 +102,13 @@ export async function dbStartTimer(
 // Returns the stopped timer, or null if nothing was running
 export async function dbStopTimer(
   userId: string,
+  requestedAt: Date,
 ): Promise<RunningTimer | null> {
   try {
     return await withUserLock(
       userId,
-      async (client) => (await stopRunningEntry(client, userId)).stopped,
+      async (client) =>
+        (await stopRunningEntry(client, userId, requestedAt)).stopped,
     );
   } catch (error) {
     console.error('DB: Failed to stop timer:', error);
@@ -128,7 +146,7 @@ const queryTotalsByActivity = async (
           ($2::date::timestamp AT TIME ZONE $4) AS range_start,
           (($3::date + 1)::timestamp AT TIME ZONE $4) AS range_end
       )
-      SELECT e.activity_id, FLOOR(SUM(${SECONDS_IN_RANGE_SQL}))::int AS seconds
+      SELECT e.activity_id, SUM(${SECONDS_IN_RANGE_SQL})::float8 AS seconds
       FROM time_entry e, bounds
       -- Entries that overlap the range: started before its end and ended (or
       -- are still running) after its start
@@ -167,9 +185,9 @@ const queryTotalsByDay = async (
       -- Without FILTER, the empty row of LEFT JOIN would count the whole
       -- day: GREATEST/LEAST ignore NULLs
       COALESCE(
-        FLOOR(SUM(${SECONDS_IN_RANGE_SQL}) FILTER (WHERE e.id IS NOT NULL)),
+        SUM(${SECONDS_IN_RANGE_SQL}) FILTER (WHERE e.id IS NOT NULL),
         0
-      )::int AS seconds
+      )::float8 AS seconds
     FROM days
     -- Each day joins the entries that overlap it. LEFT JOIN keeps days without
     -- entries, they get 0.

@@ -159,7 +159,7 @@ describe('updateActivity', () => {
 describe('deleteActivity', () => {
   it('removes time entries of the activity', async () => {
     const a = await create('A');
-    await dbStartTimer(userId, a.id);
+    await dbStartTimer(userId, a.id, new Date());
 
     await dbDeleteActivity(userId, a.id);
 

@@ -70,11 +70,11 @@ describe('dbStartTimer / dbStopTimer', () => {
     const a = await create('A');
     const b = await create('B');
 
-    await dbStartTimer(userId, a.id);
-    await dbStartTimer(userId, b.id);
+    await dbStartTimer(userId, a.id, new Date());
+    await dbStartTimer(userId, b.id, new Date());
     expect((await getRunningTimer(userId))?.activityId).toBe(b.id);
 
-    const stopped = await dbStopTimer(userId);
+    const stopped = await dbStopTimer(userId, new Date());
 
     expect(stopped?.activityId).toBe(b.id);
     expect(await getRunningTimer(userId)).toBeNull();
@@ -89,15 +89,15 @@ describe('dbStartTimer / dbStopTimer', () => {
   it('keeps the timer when the running activity is started again', async () => {
     const a = await create('A');
 
-    const started = await dbStartTimer(userId, a.id);
-    const timer = await dbStartTimer(userId, a.id);
+    const started = await dbStartTimer(userId, a.id, new Date());
+    const timer = await dbStartTimer(userId, a.id, new Date());
 
     expect(timer.startedAt).toEqual(started.startedAt);
     expect(await getEntries()).toHaveLength(1);
   });
 
   it('returns null when stopping without a running timer', async () => {
-    expect(await dbStopTimer(userId)).toBeNull();
+    expect(await dbStopTimer(userId, new Date())).toBeNull();
   });
 
   it('leaves exactly one running timer after simultaneous starts', async () => {
@@ -105,12 +105,63 @@ describe('dbStartTimer / dbStopTimer', () => {
       ['A', 'B', 'C', 'D', 'E'].map((name) => create(name)),
     );
 
-    await Promise.all(activities.map(({ id }) => dbStartTimer(userId, id)));
+    await Promise.all(
+      activities.map(({ id }) => dbStartTimer(userId, id, new Date())),
+    );
 
     expect(
       await query('SELECT * FROM time_entry WHERE ended_at IS NULL'),
     ).toHaveLength(1);
     expect(await query('SELECT * FROM time_entry')).toHaveLength(5);
+  });
+
+  it('switches at the requested time', async () => {
+    const a = await create('A');
+    const b = await create('B');
+    const clickedAt = new Date(Date.now() - 3000);
+    await addEntry(a.id, new Date(Date.now() - 60_000).toISOString());
+
+    await dbStartTimer(userId, b.id, clickedAt);
+
+    const [first, second] = await getEntries();
+    expect(first.ended_at).toEqual(clickedAt);
+    expect(second.started_at).toEqual(clickedAt);
+  });
+
+  it('keeps the requested time between 10 seconds ago and now', async () => {
+    const a = await create('A');
+    const before = Date.now();
+
+    await dbStartTimer(userId, a.id, new Date(before + 60 * 60 * 1000));
+    const [future] = await getEntries();
+    expect(future.started_at.getTime()).toBeLessThanOrEqual(Date.now());
+
+    await dbStopTimer(userId, new Date(before - 60 * 60 * 1000));
+    const [stopped] = await getEntries();
+    // Not 10 seconds back, as the entry started later
+    expect(stopped.ended_at).toEqual(stopped.started_at);
+
+    await clearDatabase();
+    userId = await createUser('user@test.com');
+    const b = await create('B');
+    await dbStartTimer(userId, b.id, new Date(before - 60 * 60 * 1000));
+    const [past] = await getEntries();
+    expect(past.started_at.getTime()).toBeGreaterThanOrEqual(before - 10_000);
+  });
+
+  it("doesn't start before the latest entry when entries start at the same time", async () => {
+    const [a, b, c] = await Promise.all(['A', 'B', 'C'].map((n) => create(n)));
+    const ago = (seconds: number) => new Date(Date.now() - seconds * 1000);
+    const switchedAt = ago(9).toISOString();
+    const bStoppedAt = ago(4).toISOString();
+    // A is empty and B starts at the same moment, then B is stopped later
+    await addEntry(b.id, switchedAt, bStoppedAt);
+    await addEntry(a.id, switchedAt, switchedAt);
+
+    await dbStartTimer(userId, c.id, ago(7));
+
+    const cEntry = (await getEntries()).find((e) => e.activity_id === c.id);
+    expect(cEntry?.started_at).toEqual(at(bStoppedAt));
   });
 
   it("doesn't start before the latest entry when the clock is behind", async () => {
@@ -119,7 +170,7 @@ describe('dbStartTimer / dbStopTimer', () => {
     const future = new Date(Date.now() + 60 * 60 * 1000).toISOString();
     await addEntry(a.id, future);
 
-    await dbStartTimer(userId, b.id);
+    await dbStartTimer(userId, b.id, new Date());
 
     // Both entries start at `future`, so they're found by activity, not order
     const entries = await getEntries();
@@ -132,7 +183,7 @@ describe('dbStartTimer / dbStopTimer', () => {
   it('rejects an activity of another user', async () => {
     const other = await create('X', otherUserId);
 
-    await expect(dbStartTimer(userId, other.id)).rejects.toThrow();
+    await expect(dbStartTimer(userId, other.id, new Date())).rejects.toThrow();
     expect(await getRunningTimer(userId)).toBeNull();
   });
 });
@@ -173,6 +224,19 @@ describe('getTotalsByActivity', () => {
         range({ now: at('2026-11-15T01:00:00Z') }),
       ),
     ).toEqual({ [a.id]: 3600 });
+  });
+
+  it('keeps fractions of a second', async () => {
+    const a = await create('A');
+    await addEntry(a.id, '2026-11-15T10:00:00Z', '2026-11-15T10:00:01.5Z');
+    await addEntry(a.id, '2026-11-15T11:00:00Z', '2026-11-15T11:00:00.75Z');
+
+    expect(await getTotalsByActivity(userId, range({}))).toEqual({
+      [a.id]: 2.25,
+    });
+    expect(await getTotalsByDay(userId, range({}))).toEqual([
+      { day: '2026-11-15', seconds: 2.25 },
+    ]);
   });
 
   it("doesn't count entries of other users", async () => {

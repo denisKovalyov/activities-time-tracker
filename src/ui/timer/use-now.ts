@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
 // One clock for everything that shows live time. It ticks only while someone
-// is subscribed, i.e., while a timer is running.
+// is subscribed, i.e., while a timer is running. It ticks several times a
+// second, so a shown second changes at most TICK_MS late.
+const TICK_MS = 250;
 let now = 0;
 let intervalId: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
@@ -14,7 +16,7 @@ const subscribe = (listener: () => void) => {
     intervalId = setInterval(() => {
       now = Date.now();
       listeners.forEach((notify) => notify());
-    }, 1000);
+    }, TICK_MS);
   }
 
   return () => {
@@ -25,7 +27,7 @@ const subscribe = (listener: () => void) => {
 
 const subscribeNothing = () => () => {};
 
-// Current time in ms, updated every second while `enabled`; 0 otherwise and
+// Current time in ms, updated every TICK_MS while `enabled`; 0 otherwise and
 // on the server
 export const useNow = (enabled: boolean) =>
   useSyncExternalStore(

@@ -120,6 +120,15 @@ describe('TimerProvider', () => {
     expect(probe.current).toMatchObject({ a: 105, b: 50, total: 155, run: 35 });
   });
 
+  it('shows a new second at most a quarter of a second late', async () => {
+    const { probe } = renderTimer(runningSince('a', 0), { a: 0.6 });
+
+    await tick(0.25);
+    expect(Math.floor(probe.current.a)).toBe(0);
+    await tick(0.25);
+    expect(Math.floor(probe.current.a)).toBe(1);
+  });
+
   it('starts the timer at once, before the action finishes', async () => {
     const start = defer(startTimer);
     const { probe, serverRender } = renderTimer(null, { a: 100 });
@@ -127,7 +136,7 @@ describe('TimerProvider', () => {
     act(() => probe.current.timer.toggle('b'));
     await tick(3);
 
-    expect(startTimer).toHaveBeenCalledWith('b');
+    expect(startTimer).toHaveBeenCalledWith('b', LOADED_AT);
     expect(probe.current).toMatchObject({ a: 100, b: 3, total: 103, run: 3 });
     expect(probe.current.timer.activeId).toBe('b');
 
@@ -159,7 +168,7 @@ describe('TimerProvider', () => {
     act(() => probe.current.timer.toggle('a'));
     await tick(5);
 
-    expect(stopTimer).toHaveBeenCalled();
+    expect(stopTimer).toHaveBeenCalledWith(LOADED_AT + 10 * SECOND);
     expect(startTimer).not.toHaveBeenCalled();
     expect(probe.current.timer.activeId).toBeNull();
     expect(probe.current).toMatchObject({ a: 110, total: 110, run: 0 });

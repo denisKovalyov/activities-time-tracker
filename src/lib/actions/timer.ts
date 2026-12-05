@@ -11,13 +11,30 @@ import {
   success,
 } from '@/lib/actions/utils/result';
 
-export async function startTimer(activityId: string): Promise<ActionResult> {
-  const validatedId = z.string().uuid().safeParse(activityId);
-  if (!validatedId.success) return failure(new Error('Invalid activity.'));
+// When the user clicked (ms). The DB keeps it within limits.
+const TimestampSchema = z.number().int().positive({ message: 'Invalid time.' });
+
+const StartTimerSchema = z.object({
+  activityId: z.string().uuid({ message: 'Invalid activity.' }),
+  atTimestamp: TimestampSchema,
+});
+
+const firstIssue = (error: z.ZodError) => new Error(error.issues[0].message);
+
+export async function startTimer(
+  activityId: string,
+  atTimestamp: number,
+): Promise<ActionResult> {
+  const validated = StartTimerSchema.safeParse({ activityId, atTimestamp });
+  if (!validated.success) return failure(firstIssue(validated.error));
 
   try {
     const userId = await getUserId();
-    await dbStartTimer(userId, validatedId.data);
+    await dbStartTimer(
+      userId,
+      validated.data.activityId,
+      new Date(validated.data.atTimestamp),
+    );
     revalidateUserData();
     return success(undefined);
   } catch (error) {
@@ -25,10 +42,13 @@ export async function startTimer(activityId: string): Promise<ActionResult> {
   }
 }
 
-export async function stopTimer(): Promise<ActionResult> {
+export async function stopTimer(atTimestamp: number): Promise<ActionResult> {
+  const validated = TimestampSchema.safeParse(atTimestamp);
+  if (!validated.success) return failure(firstIssue(validated.error));
+
   try {
     const userId = await getUserId();
-    await dbStopTimer(userId);
+    await dbStopTimer(userId, new Date(validated.data));
     revalidateUserData();
     return success(undefined);
   } catch (error) {

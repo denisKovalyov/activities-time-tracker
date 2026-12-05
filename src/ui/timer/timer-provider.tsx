@@ -84,17 +84,19 @@ export const TimerProvider = ({
   );
 
   const start = useCallback(
-    (activityId: string) =>
-      run({ type: 'start', activityId, at: Date.now() }, () =>
-        startTimer(activityId),
-      ),
+    (activityId: string) => {
+      const atTimestamp = Date.now();
+      run({ type: 'start', activityId, atTimestamp }, () =>
+        startTimer(activityId, atTimestamp),
+      );
+    },
     [run],
   );
 
-  const stop = useCallback(
-    () => run({ type: 'stop', at: Date.now() }, stopTimer),
-    [run],
-  );
+  const stop = useCallback(() => {
+    const atTimestamp = Date.now();
+    run({ type: 'stop', atTimestamp }, () => stopTimer(atTimestamp));
+  }, [run]);
 
   const value = useMemo(() => ({ state, start, stop }), [state, start, stop]);
 
