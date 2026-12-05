@@ -1,6 +1,6 @@
 import 'server-only';
 import { revalidatePath } from 'next/cache';
 
-// Activities and timer state are loaded in the content layout, so every
-// change re-renders it with fresh data from the database.
+// The same user data is shown on several pages (dashboard, statistics), so
+// every change revalidates all of them.
 export const revalidateUserData = () => revalidatePath('/', 'layout');
