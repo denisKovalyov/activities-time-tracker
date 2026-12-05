@@ -39,10 +39,11 @@ export type RunningTimer = {
   startedAt: Date;
 };
 
-// Seconds spent per activity id
+// Seconds (with fractions) spent per activity id
 export type TimeTotals = Record<string, number>;
 
 export type DayTotal = {
   day: string;
+  // With fractions
   seconds: number;
 };

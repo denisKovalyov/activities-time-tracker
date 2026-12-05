@@ -4,16 +4,18 @@ export type TimerState = {
   activeId: string | null;
   // Timestamp (ms) when the current run started
   currentRunStartedAt: number | null;
-  // Seconds spent today per activity, counted up to `totalsCountedAt` (ms)
+  // Seconds (with fractions) spent today per activity, counted up to
+  // `totalsCountedAt` (ms)
   totals: TimeTotals;
   totalsCountedAt: number;
 };
 
 export type TimerAction =
-  | { type: 'start'; activityId: string; at: number }
-  | { type: 'stop'; at: number };
+  | { type: 'start'; activityId: string; atTimestamp: number }
+  | { type: 'stop'; atTimestamp: number };
 
-const msToSeconds = (ms: number) => Math.max(0, Math.floor(ms / 1000));
+// Not rounded: the sum is rounded down once, when it's shown
+const msToSeconds = (ms: number) => Math.max(0, ms / 1000);
 
 // Seconds of the current run after `totalsCountedAt`
 export const getUncountedRunSeconds = (
@@ -61,7 +63,7 @@ export const timerReducer = (
 
   const uncounted = getUncountedRunSeconds(
     state,
-    action.at,
+    action.atTimestamp,
     state.totalsCountedAt,
   );
   let totals = state.totals;
@@ -77,8 +79,8 @@ export const timerReducer = (
 
   return {
     activeId: isStartAction ? action.activityId : null,
-    currentRunStartedAt: isStartAction ? action.at : null,
-    totalsCountedAt: action.at,
+    currentRunStartedAt: isStartAction ? action.atTimestamp : null,
+    totalsCountedAt: action.atTimestamp,
     totals,
   };
 };

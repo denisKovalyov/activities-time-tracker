@@ -44,9 +44,9 @@ Next.js App Router (Next 16, React 19) app on Vercel Postgres via `@vercel/postg
 
 ### Time tracking
 
-- `time_entry` has one row per timer run; the running one has `ended_at = NULL`, at most one per user. Starting a timer stops the running one at the same moment, so entries never overlap.
+- `time_entry` has one row per timer run; the running one has `ended_at = NULL`, at most one per user. Starting a timer stops the running one at the same moment, so entries never overlap. That moment is the client's click time (the DB request can come ~0.5 s later), kept by SQL between 10 s ago and now and never before the latest entry.
 - Days are `YYYY-MM-DD` strings in the user's time zone (`src/lib/utils/day.ts`). The browser writes its time zone into a cookie (`time-zone-cookie.ts`), the server reads it with `getUserTimeZone()` (falls back to UTC), and SQL turns days into exact boundaries — JS never computes day boundaries. Totals per day/activity are computed in SQL (`src/lib/db/time-entries.ts`), splitting entries across midnight.
-- The dashboard reads the running timer and today's totals in one snapshot (`dbReadTimerAndTotals`) along with `now`. `src/ui/timer/timer-provider.tsx` keeps that state in `useOptimistic` (reducer in `timer-state.ts`), so a click updates the UI immediately while the action runs; live seconds are the server totals plus the time since `totalsCountedAt`, ticking via `use-now.ts`.
+- The dashboard reads the running timer and today's totals in one snapshot (`dbReadTimerAndTotals`) along with `now`. `src/ui/timer/timer-provider.tsx` keeps that state in `useOptimistic` (reducer in `timer-state.ts`), so a click updates the UI immediately while the action runs; live seconds are the server totals plus the time since `totalsCountedAt`, ticking via `use-now.ts` (every 250 ms). Totals keep fractions of a second all the way to the UI and are rounded down only once, when shown (`calculateTimeValues`); rounding the parts separately makes the timer lag.
 
 ### Email
 

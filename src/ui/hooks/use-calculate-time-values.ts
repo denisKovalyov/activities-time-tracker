@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 
 import { padWithZero } from '@/lib/utils/ui';
 
-export const calculateTimeValues = (seconds: number) => {
+export const calculateTimeValues = (exactSeconds: number) => {
+  const seconds = Math.floor(exactSeconds);
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
 

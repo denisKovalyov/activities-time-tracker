@@ -66,11 +66,20 @@ describe('getActivitySeconds / getTotalSeconds', () => {
     expect(getActivitySeconds(running, 'c', 130 * SECOND)).toBe(0);
     expect(getTotalSeconds(running, 130 * SECOND)).toBe(380);
   });
+
+  it('keeps fractions of a second, so they add up', () => {
+    const state = { ...running, totals: { a: 0.6 } };
+    expect(getActivitySeconds(state, 'a', 100.6 * SECOND)).toBeCloseTo(1.2);
+    expect(getTotalSeconds(state, 100.6 * SECOND)).toBeCloseTo(1.2);
+  });
 });
 
 describe('timerReducer', () => {
   it('keeps the time of the stopped activity', () => {
-    const state = timerReducer(running, { type: 'stop', at: 130 * SECOND });
+    const state = timerReducer(running, {
+      type: 'stop',
+      atTimestamp: 130 * SECOND,
+    });
 
     expect(state.activeId).toBeNull();
     expect(getActivitySeconds(state, 'a', 500 * SECOND)).toBe(330);
@@ -80,7 +89,7 @@ describe('timerReducer', () => {
     const state = timerReducer(running, {
       type: 'start',
       activityId: 'b',
-      at: 130 * SECOND,
+      atTimestamp: 130 * SECOND,
     });
 
     expect(getActivitySeconds(state, 'a', 140 * SECOND)).toBe(330);
@@ -89,7 +98,7 @@ describe('timerReducer', () => {
 
   it('ignores starting the running activity again', () => {
     expect(
-      timerReducer(running, { type: 'start', activityId: 'a', at: 0 }),
+      timerReducer(running, { type: 'start', activityId: 'a', atTimestamp: 0 }),
     ).toBe(running);
   });
 });
