@@ -140,7 +140,8 @@ export const useTotalSeconds = () => {
 // Length of the current run in seconds
 export const useRunningActivitySeconds = () => {
   const { state } = useTimerContext();
-  // No clock (0) on the server and during hydration
+  // Before the clock starts (server, hydration), the best known time is when
+  // the totals were counted
   const now = useNow(state.activeId !== null) || state.totalsCountedAt;
   return getRunSeconds(state, now);
 };
