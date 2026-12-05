@@ -4,7 +4,7 @@ import { sendVerificationEmail } from '@/lib/actions/auth/utils/email-send';
 import {
   generateToken,
   hashToken,
-} from '@/lib/actions/auth/utils/generate-token';
+} from '@/lib/actions/auth/utils/handle-tokens';
 import {
   dbGetUser,
   dbReplaceEmailVerificationToken,

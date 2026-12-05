@@ -21,7 +21,11 @@ export default async function Activities() {
   ]);
 
   return (
-    <TimerProvider timer={timer} totals={totals} countedAt={now.getTime()}>
+    <TimerProvider
+      timer={timer}
+      totals={totals}
+      totalsCountedAt={now.getTime()}
+    >
       <DashboardWrapper activities={activities} />
       <ActivityDialog activities={activities} />
       <RemoveActivityDialog activities={activities} />

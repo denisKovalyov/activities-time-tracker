@@ -63,9 +63,9 @@ const TEXT_MAP: Record<Period, { title: string; footer: string }> = {
 type TimeChartProps = {
   data: DataItem[];
   period: Period;
-  // Live time of `timer` after `countedAt` is added to the data
+  // Live time of `timer` after `totalsCountedAt` is added to the data
   timer: RunningTimer | null;
-  countedAt: number;
+  totalsCountedAt: number;
   // The activity of `timer`
   runningActivity: Activity | null;
   today: Day;
@@ -75,7 +75,7 @@ export function TimeChart({
   data,
   period,
   timer,
-  countedAt,
+  totalsCountedAt,
   runningActivity,
   today,
 }: TimeChartProps) {
@@ -83,7 +83,7 @@ export function TimeChart({
   const { width = 0 } = useResizeObserver({
     ref: ref as RefObject<HTMLDivElement>,
   });
-  const liveSeconds = useLiveSeconds(timer, countedAt);
+  const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
   // Animate only the first render, before live time starts changing the data
   const [isAnimationDone, setIsAnimationDone] = useState(false);
   useEffect(() => {

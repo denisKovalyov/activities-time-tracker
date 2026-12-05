@@ -21,6 +21,7 @@ import {
   type TimerAction,
   type TimerState,
   getActivitySeconds,
+  getRunSeconds,
   getTotalSeconds,
   timerReducer,
 } from '@/ui/timer/timer-state';
@@ -33,27 +34,29 @@ type TimerContextValue = {
 
 const TimerContext = createContext<TimerContextValue | null>(null);
 
+const showError = (title: string) => toast({ title, variant: 'destructive' });
+
 // `timer` and `totals` come from the server. A click updates the state
-// optimistically until the action and the re-render with fresh data finish.
+// optimistically until the completion of the action and re-rendering with fresh data.
 export const TimerProvider = ({
   timer,
   totals,
-  countedAt,
+  totalsCountedAt,
   children,
 }: {
   timer: RunningTimer | null;
   totals: TimeTotals;
-  countedAt: number;
+  totalsCountedAt: number;
   children: ReactNode;
 }) => {
   const serverState = useMemo<TimerState>(
     () => ({
       activeId: timer?.activityId ?? null,
-      startedAt: timer?.startedAt.getTime() ?? null,
+      currentRunStartedAt: timer?.startedAt.getTime() ?? null,
       totals,
-      countedAt,
+      totalsCountedAt,
     }),
-    [timer, totals, countedAt],
+    [timer, totals, totalsCountedAt],
   );
   const [state, updateOptimistically] = useOptimistic(
     serverState,
@@ -66,14 +69,12 @@ export const TimerProvider = ({
     (action: TimerAction, request: () => Promise<ActionResult>) => {
       startTransition(async () => {
         updateOptimistically(action);
-        const showError = (title: string) =>
-          toast({ title, variant: 'destructive' });
 
         try {
           const result = await request();
           if (!result.ok) showError(result.message);
         } catch {
-          // E.g. a network error: it's unknown whether the change was saved.
+          // E.g., a network error: it's unknown whether the change was saved.
           if (navigator.onLine) router.refresh();
           showError(DEFAULT_ERROR_MESSAGE);
         }
@@ -119,7 +120,7 @@ export const useTimer = () => {
     [activeId, start, stop],
   );
 
-  return { activeId, start, stop, toggle };
+  return { activeId, stop, toggle };
 };
 
 // Seconds spent on the activity today
@@ -136,12 +137,11 @@ export const useTotalSeconds = () => {
   return getTotalSeconds(state, now);
 };
 
-// Length of the current run in seconds.
-export const useRunSeconds = () => {
+// Length of the current run in seconds
+export const useRunningActivitySeconds = () => {
   const { state } = useTimerContext();
-  // No clock (0) on the server and during hydration
-  const now = useNow(state.activeId !== null) || state.countedAt;
-  return state.startedAt === null
-    ? 0
-    : Math.max(0, Math.floor((now - state.startedAt) / 1000));
+  // Before the clock starts (server, hydration), the best known time is when
+  // the totals were counted
+  const now = useNow(state.activeId !== null) || state.totalsCountedAt;
+  return getRunSeconds(state, now);
 };

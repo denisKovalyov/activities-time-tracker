@@ -13,7 +13,7 @@ import { sendResetPasswordEmail } from '@/lib/actions/auth/utils/email-send';
 import {
   generateToken,
   hashToken,
-} from '@/lib/actions/auth/utils/generate-token';
+} from '@/lib/actions/auth/utils/handle-tokens';
 import { hashPassword } from '@/lib/actions/auth/utils/hash-password';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
 import { PUBLIC_ROUTES } from '@/lib/routes';

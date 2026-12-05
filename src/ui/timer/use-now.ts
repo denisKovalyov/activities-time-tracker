@@ -1,13 +1,14 @@
 import { useSyncExternalStore } from 'react';
 
 // One clock for everything that shows live time. It ticks only while someone
-// is subscribed, i.e. while a timer is running.
+// is subscribed, i.e., while a timer is running.
 let now = 0;
 let intervalId: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
+  // The first subscriber starts the one interval shared by all of them
   if (listeners.size === 1) {
     now = Date.now();
     intervalId = setInterval(() => {
@@ -28,7 +29,7 @@ const subscribeNothing = () => () => {};
 // on the server
 export const useNow = (enabled: boolean) =>
   useSyncExternalStore(
-    enabled ? subscribe : subscribeNothing,
-    () => (enabled ? now : 0),
-    () => 0,
+    enabled ? subscribe : subscribeNothing, // Subscribe if timer is running
+    () => (enabled ? now : 0), // The current value in the browser
+    () => 0, // No clock (setInterval) on the server and during hydration
   );

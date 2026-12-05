@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   getActivitySeconds,
-  getLiveSeconds,
+  getUncountedRunSeconds,
+  getRunSeconds,
   getTotalSeconds,
   timerReducer,
   type TimerState,
@@ -13,31 +14,48 @@ const SECOND = 1000;
 // Data loaded at 100s, timer "a" running since 40s, totals counted up to 100s
 const running: TimerState = {
   activeId: 'a',
-  startedAt: 40 * SECOND,
+  currentRunStartedAt: 40 * SECOND,
   totals: { a: 300, b: 50 },
-  countedAt: 100 * SECOND,
+  totalsCountedAt: 100 * SECOND,
 };
 
 const stopped: TimerState = {
   activeId: null,
-  startedAt: null,
+  currentRunStartedAt: null,
   totals: { a: 300, b: 50 },
-  countedAt: 100 * SECOND,
+  totalsCountedAt: 100 * SECOND,
 };
 
-describe('getLiveSeconds', () => {
-  it('counts from countedAt when the run started earlier', () => {
-    expect(getLiveSeconds(running, 130 * SECOND, running.countedAt)).toBe(30);
+describe('getUncountedRunSeconds', () => {
+  it('counts from totalsCountedAt when the run started earlier', () => {
+    expect(
+      getUncountedRunSeconds(running, 130 * SECOND, running.totalsCountedAt),
+    ).toBe(30);
   });
 
   it('counts from the start of the run when it started later', () => {
-    const state = { ...running, startedAt: 120 * SECOND };
-    expect(getLiveSeconds(state, 130 * SECOND, state.countedAt)).toBe(10);
+    const state = { ...running, currentRunStartedAt: 120 * SECOND };
+    expect(
+      getUncountedRunSeconds(state, 130 * SECOND, state.totalsCountedAt),
+    ).toBe(10);
   });
 
   it('is 0 without a running timer and never negative', () => {
-    expect(getLiveSeconds(stopped, 130 * SECOND, stopped.countedAt)).toBe(0);
-    expect(getLiveSeconds(running, 0, running.countedAt)).toBe(0);
+    expect(
+      getUncountedRunSeconds(stopped, 130 * SECOND, stopped.totalsCountedAt),
+    ).toBe(0);
+    expect(getUncountedRunSeconds(running, 0, running.totalsCountedAt)).toBe(0);
+  });
+});
+
+describe('getRunSeconds', () => {
+  it('counts from the start of the run, not from totalsCountedAt', () => {
+    expect(getRunSeconds(running, 130 * SECOND)).toBe(90);
+  });
+
+  it('is 0 without a running timer and never negative', () => {
+    expect(getRunSeconds(stopped, 130 * SECOND)).toBe(0);
+    expect(getRunSeconds(running, 0)).toBe(0);
   });
 });
 

@@ -54,7 +54,7 @@ export default async function Statistics() {
           period={period}
           data={data}
           timer={timer}
-          countedAt={now.getTime()}
+          totalsCountedAt={now.getTime()}
           runningActivity={runningActivity}
           today={today}
         />
