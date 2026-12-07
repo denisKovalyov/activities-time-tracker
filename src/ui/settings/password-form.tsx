@@ -16,6 +16,7 @@ import {
 import { toast } from '@/ui/hooks/use-toast';
 import { ChangePasswordSchema } from '@/lib/validation';
 import { changePassword } from '@/lib/actions/settings';
+import { REQUEST_FAILED } from '@/lib/actions/utils/result';
 
 type PasswordValues = z.infer<typeof ChangePasswordSchema>;
 
@@ -37,7 +38,7 @@ export const PasswordForm = ({
 
   const onSubmit = (values: PasswordValues) =>
     startTransition(async () => {
-      const result = await changePassword(values);
+      const result = await changePassword(values).catch(() => REQUEST_FAILED);
 
       if (result.ok) {
         form.reset();
@@ -48,14 +49,20 @@ export const PasswordForm = ({
         return;
       }
 
-      const fieldErrors = FIELDS.filter(
+      // The current password field is hidden if the account had no password
+      // when the page loaded, so its error goes to a toast
+      const fields = hasPassword ? FIELDS : (['password'] as const);
+      const shownErrors = fields.filter(
         (field) => result.fieldErrors?.[field]?.length,
       );
-      fieldErrors.forEach((field) =>
+      shownErrors.forEach((field) =>
         form.setError(field, { message: result.fieldErrors?.[field]?.[0] }),
       );
-      if (!fieldErrors.length) {
-        toast({ title: result.message, variant: 'destructive' });
+      if (!shownErrors.length) {
+        toast({
+          title: result.fieldErrors?.currentPassword?.[0] ?? result.message,
+          variant: 'destructive',
+        });
       }
     });
 

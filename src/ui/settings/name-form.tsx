@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils/common';
 import { toast } from '@/ui/hooks/use-toast';
 import { NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
+import { REQUEST_FAILED } from '@/lib/actions/utils/result';
 
 type NameValues = z.infer<typeof NameSchema>;
 
@@ -31,6 +32,7 @@ export const NameForm = ({ name }: { name: string }) => {
   }, [isEditing, form]);
 
   const handleCancel = () => {
+    if (isPending) return;
     form.reset();
     setIsEditing(false);
   };
@@ -41,7 +43,7 @@ export const NameForm = ({ name }: { name: string }) => {
 
   const onSubmit = (values: NameValues) =>
     startTransition(async () => {
-      const result = await updateName(values.name);
+      const result = await updateName(values.name).catch(() => REQUEST_FAILED);
 
       if (result.ok) {
         form.reset(values);
@@ -68,6 +70,7 @@ export const NameForm = ({ name }: { name: string }) => {
             placeholder="Add your name"
             autoComplete="name"
             onKeyDown={handleKeyDown}
+            readOnly={isPending}
             renderCustomInput={
               showInput
                 ? undefined

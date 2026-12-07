@@ -14,15 +14,14 @@ import { revalidateUserData } from '@/lib/actions/utils/revalidate';
 import {
   type ActionResult,
   failure,
+  invalidData,
   success,
 } from '@/lib/actions/utils/result';
-
-const INVALID_DATA = new Error('Invalid data.');
 
 export async function updateName(name: string): Promise<ActionResult> {
   const validatedFields = NameSchema.safeParse({ name });
   if (!validatedFields.success) {
-    return failure(INVALID_DATA, validatedFields.error.flatten().fieldErrors);
+    return invalidData(validatedFields.error.flatten().fieldErrors);
   }
 
   try {
@@ -41,7 +40,7 @@ export async function changePassword(values: {
 }): Promise<ActionResult> {
   const validatedFields = ChangePasswordSchema.safeParse(values);
   if (!validatedFields.success) {
-    return failure(INVALID_DATA, validatedFields.error.flatten().fieldErrors);
+    return invalidData(validatedFields.error.flatten().fieldErrors);
   }
   const { currentPassword, password } = validatedFields.data;
 
@@ -55,8 +54,16 @@ export async function changePassword(values: {
       user.password &&
       !(await bcrypt.compare(currentPassword, user.password))
     ) {
-      return failure(INVALID_DATA, {
+      return invalidData({
         currentPassword: ['Wrong password'],
+      });
+    }
+
+    // bcrypt compares only the first 72 bytes, so passwords that differ only
+    // after them would still be the same
+    if (user.password && (await bcrypt.compare(password, user.password))) {
+      return invalidData({
+        password: ['Should differ from the current password'],
       });
     }
 
