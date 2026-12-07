@@ -116,7 +116,12 @@ export const NameSchema = z.object({
 });
 
 // The current password is empty for accounts created with Google
-export const ChangePasswordSchema = z.object({
-  currentPassword: z.string(),
-  password: PasswordComplexity,
-});
+export const ChangePasswordSchema = z
+  .object({
+    currentPassword: z.string(),
+    password: PasswordComplexity,
+  })
+  .refine(({ currentPassword, password }) => currentPassword !== password, {
+    message: 'Should differ from the current password',
+    path: ['password'],
+  });
