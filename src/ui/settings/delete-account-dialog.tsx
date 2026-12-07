@@ -5,6 +5,7 @@ import { DialogWrapper } from '@/ui/common/dialog';
 import { Button } from '@/ui/common/button';
 import { deleteUserData } from '@/lib/actions/auth/delete-user-data';
 import { signOut } from '@/lib/actions/auth/sign-out';
+import { REQUEST_FAILED } from '@/lib/actions/utils/result';
 import { toast } from '@/ui/hooks/use-toast';
 
 export const DeleteAccountDialog = ({
@@ -19,7 +20,7 @@ export const DeleteAccountDialog = ({
 
   const handleConfirm = () =>
     startTransition(async () => {
-      const result = await deleteUserData();
+      const result = await deleteUserData().catch(() => REQUEST_FAILED);
 
       toast({
         title: result.ok ? 'Account was successfully deleted!' : result.message,
