@@ -1,19 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
-import { LENGTH_REQUIREMENT, validatePassword } from '@/lib/validation';
+import { ASCII_REQUIREMENT, validatePassword } from '@/lib/validation';
 
 describe('validatePassword', () => {
-  it('accepts 36 Cyrillic and Latin symbols', () => {
-    expect(validatePassword('aA1!' + 'ї'.repeat(32))).toBeUndefined();
-  });
-
-  it('accepts a password of 72 bytes', () => {
-    expect(validatePassword('aA1!' + '界'.repeat(22) + 'XY')).toBeUndefined();
-  });
-
-  it('rejects a password over 72 bytes, which bcrypt would cut', () => {
-    expect(validatePassword('aA1!' + '界'.repeat(23) + 'X')).toContain(
-      LENGTH_REQUIREMENT,
+  it('accepts Latin letters, numbers and every special character', () => {
+    expect(validatePassword('aA1 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')).toBe(
+      undefined,
     );
+  });
+
+  it.each([
+    ['Cyrillic', 'aA1!aaaaї'],
+    ['Chinese', 'aA1!aaaa界'],
+    ['an emoji', 'aA1!aaaa🔒'],
+  ])('rejects %s', (_, password) => {
+    expect(validatePassword(password)).toEqual([ASCII_REQUIREMENT]);
   });
 });

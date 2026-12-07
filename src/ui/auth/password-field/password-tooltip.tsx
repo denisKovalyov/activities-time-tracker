@@ -5,6 +5,7 @@ import {
   UPPER_LOWER_CASE_REQUIREMENT,
   NUMBER_REQUIREMENT,
   SPECIAL_CHAR_REQUIREMENT,
+  ASCII_REQUIREMENT,
 } from '@/lib/validation';
 import type { Requirement } from '@/lib/validation';
 
@@ -49,7 +50,11 @@ export function PasswordTooltip({
   return (
     <div>
       <p className="mb-2 mt-1 font-medium">Password should have:</p>
-      <ul>{RULES.map((requirement) => renderItem(requirement))}</ul>
+      <ul>
+        {RULES.map((requirement) => renderItem(requirement))}
+        {requirements.includes(ASCII_REQUIREMENT) &&
+          renderItem(ASCII_REQUIREMENT)}
+      </ul>
     </div>
   );
 }
