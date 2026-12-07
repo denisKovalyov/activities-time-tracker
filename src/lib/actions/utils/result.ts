@@ -30,7 +30,6 @@ export const invalidData = (
 
 // For the client: an action call that failed before returning a result, e.g.
 // when the network is down
-export const REQUEST_FAILED: ActionResult<never> = {
-  ok: false,
-  message: DEFAULT_ERROR_MESSAGE,
-};
+export const requestFailed = (
+  message = DEFAULT_ERROR_MESSAGE,
+): ActionResult<never> => ({ ok: false, message });

@@ -12,7 +12,7 @@ import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
-import { REQUEST_FAILED } from '@/lib/actions/utils/result';
+import { requestFailed } from '@/lib/actions/utils/result';
 
 type NameValues = z.infer<typeof NameSchema>;
 
@@ -44,7 +44,7 @@ export const NameForm = ({ name }: { name: string }) => {
 
   const onSubmit = (values: NameValues) =>
     startTransition(async () => {
-      const result = await updateName(values.name).catch(() => REQUEST_FAILED);
+      const result = await updateName(values.name).catch(() => requestFailed());
 
       if (result.ok) {
         form.reset(values);

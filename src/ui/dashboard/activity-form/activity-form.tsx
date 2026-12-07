@@ -14,6 +14,7 @@ import {
 } from '@/ui/dashboard/activity-form/color-picker';
 import { LoadingOverlay } from '@/ui/common/loading-overlay';
 import { createActivity, updateActivity } from '@/lib/actions/activities';
+import { requestFailed } from '@/lib/actions/utils/result';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import {
@@ -88,10 +89,11 @@ export function ActivityForm({
     }
 
     startTransition(async () => {
-      const result =
+      const result = await (
         activityId && changedValues
-          ? await updateActivity(activityId, changedValues)
-          : await createActivity(values);
+          ? updateActivity(activityId, changedValues)
+          : createActivity(values)
+      ).catch(() => requestFailed());
 
       if (!result.ok) {
         if (result.fieldErrors) {
