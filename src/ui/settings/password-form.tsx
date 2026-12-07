@@ -14,19 +14,18 @@ import {
   CardHeader,
 } from '@/ui/common/card';
 import { toast } from '@/ui/hooks/use-toast';
+import { matchFieldErrors } from '@/lib/utils/ui';
 import { ChangePasswordSchema } from '@/lib/validation';
 import { changePassword } from '@/lib/actions/settings';
 import { REQUEST_FAILED } from '@/lib/actions/utils/result';
 
 type PasswordValues = z.infer<typeof ChangePasswordSchema>;
 
-const FIELDS = ['currentPassword', 'newPassword'] as const;
-
 export const PasswordForm = ({
   email,
   hasPassword,
 }: {
-  email?: string;
+  email: string;
   hasPassword: boolean;
 }) => {
   const [isPending, startTransition] = useTransition();
@@ -49,20 +48,15 @@ export const PasswordForm = ({
         return;
       }
 
-      // The current password field is hidden if the account had no password
-      // when the page loaded, so its error goes to a toast
-      const fields = hasPassword ? FIELDS : (['newPassword'] as const);
-      const shownErrors = fields.filter(
-        (field) => result.fieldErrors?.[field]?.length,
-      );
-      shownErrors.forEach((field) =>
-        form.setError(field, { message: result.fieldErrors?.[field]?.[0] }),
-      );
-      if (!shownErrors.length) {
-        toast({
-          title: result.fieldErrors?.currentPassword?.[0] ?? result.message,
-          variant: 'destructive',
-        });
+      // The current password field is hidden if the password was set after
+      // the page loaded, e.g. in another tab
+      const hiddenError =
+        !hasPassword && result.fieldErrors?.currentPassword?.[0];
+
+      if (result.fieldErrors && !hiddenError) {
+        matchFieldErrors<PasswordValues>(result.fieldErrors, form.setError);
+      } else {
+        toast({ title: hiddenError || result.message, variant: 'destructive' });
       }
     });
 
@@ -84,7 +78,7 @@ export const PasswordForm = ({
             <input
               type="email"
               autoComplete="username"
-              value={email ?? ''}
+              value={email}
               readOnly
               hidden
             />

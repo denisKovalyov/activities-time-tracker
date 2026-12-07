@@ -10,19 +10,18 @@ const TABS = [
   {
     key: 'account',
     name: 'Account',
-    render: (account?: AccountDetails) => <Account account={account} />,
+    render: (account: AccountDetails) => <Account account={account} />,
   },
   {
     key: 'password',
     name: 'Password',
-    render: (account?: AccountDetails) =>
-      account && (
-        <PasswordForm email={account.email} hasPassword={account.hasPassword} />
-      ),
+    render: (account: AccountDetails) => (
+      <PasswordForm email={account.email} hasPassword={account.hasPassword} />
+    ),
   },
 ];
 
-export function SettingsTabs({ account }: { account?: AccountDetails }) {
+export function SettingsTabs({ account }: { account: AccountDetails }) {
   const activeTab = useSearchParams().get('tab') ?? TABS[0].key;
 
   // Switching tabs needs nothing from the server

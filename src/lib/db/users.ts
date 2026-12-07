@@ -177,12 +177,12 @@ export async function dbUpdateUserName(
 export async function dbChangePassword(
   id: string,
   currentHashedPassword: string,
-  hashedPassword: string,
+  newHashedPassword: string,
 ): Promise<boolean> {
   try {
     const result = await sql`
       UPDATE "user"
-      SET password=${hashedPassword}, password_reset_token_hash=NULL,
+      SET password=${newHashedPassword}, password_reset_token_hash=NULL,
         password_reset_sent_at=NULL, updated_at=now()
       WHERE id=${id} AND password=${currentHashedPassword}`;
     return result.rowCount === 1;

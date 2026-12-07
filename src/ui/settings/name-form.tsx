@@ -9,6 +9,7 @@ import { Button } from '@/ui/common/button';
 import { inputStyles } from '@/ui/common/form/input';
 import { cn } from '@/lib/utils/common';
 import { toast } from '@/ui/hooks/use-toast';
+import { matchFieldErrors } from '@/lib/utils/ui';
 import { NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
 import { REQUEST_FAILED } from '@/lib/actions/utils/result';
@@ -52,9 +53,11 @@ export const NameForm = ({ name }: { name: string }) => {
         return;
       }
 
-      const nameError = result.fieldErrors?.name?.[0];
-      if (nameError) form.setError('name', { message: nameError });
-      else toast({ title: result.message, variant: 'destructive' });
+      if (result.fieldErrors) {
+        matchFieldErrors<NameValues>(result.fieldErrors, form.setError);
+      } else {
+        toast({ title: result.message, variant: 'destructive' });
+      }
     });
 
   return (
