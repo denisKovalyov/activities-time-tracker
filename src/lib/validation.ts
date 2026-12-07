@@ -7,8 +7,7 @@ export const UPPER_LOWER_CASE_REQUIREMENT =
   'at least one upper and lower case letter';
 export const NUMBER_REQUIREMENT = 'at least one number';
 export const SPECIAL_CHAR_REQUIREMENT = 'at least one special character';
-export const ASCII_REQUIREMENT =
-  'only Latin letters, numbers and special characters';
+export const ASCII_REQUIREMENT = 'only Latin letters';
 
 const REQUIRED_MESSAGE = 'Field should not be empty';
 
