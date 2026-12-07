@@ -1,4 +1,7 @@
-import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import {
+  DEFAULT_ERROR_MESSAGE,
+  INVALID_DATA_MESSAGE,
+} from '@/lib/actions/constants';
 
 // What every server action returns. `message` is shown in a toast,
 // `fieldErrors` are validation errors for the fields of a form.
@@ -20,3 +23,14 @@ export const failure = (
   message: error instanceof Error ? error.message : DEFAULT_ERROR_MESSAGE,
   fieldErrors,
 });
+
+export const invalidData = (
+  fieldErrors?: Record<string, string[] | undefined>,
+): ActionResult<never> => failure(new Error(INVALID_DATA_MESSAGE), fieldErrors);
+
+// For the client: an action call that failed before returning a result, e.g.
+// when the network is down
+export const REQUEST_FAILED: ActionResult<never> = {
+  ok: false,
+  message: DEFAULT_ERROR_MESSAGE,
+};

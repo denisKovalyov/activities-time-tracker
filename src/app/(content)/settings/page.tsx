@@ -1,19 +1,24 @@
-import { auth } from '@/auth';
-import { dbGetUser } from '@/lib/db/users';
+import { dbGetUserById } from '@/lib/db/users';
 import { toDay } from '@/lib/utils/day';
 import { SettingsTabs } from '@/ui/settings/tabs';
+import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 
 export default async function Settings() {
-  const [session, timeZone] = await Promise.all([auth(), getUserTimeZone()]);
+  const [userId, timeZone] = await Promise.all([
+    getUserId(),
+    getUserTimeZone(),
+  ]);
 
-  const email = session?.user?.email;
-  const user = email ? await dbGetUser(email) : undefined;
+  const user = await dbGetUserById(userId);
+  if (!user) throw new Error('User not found.');
 
   // Days are rendered the same on the server and the client, unlike dates
   // formatted in the time zone of whichever of them renders
-  const account = user && {
+  const account = {
+    name: user.name,
     email: user.email,
+    hasPassword: user.password !== '',
     email_verified: user.email_verified,
     createdDay: toDay(user.created_at, timeZone),
     updatedDay: toDay(user.updated_at, timeZone),

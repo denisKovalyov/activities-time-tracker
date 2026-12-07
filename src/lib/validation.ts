@@ -20,7 +20,12 @@ export const SignInSchema = z.object({
 });
 
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
-  const length = password.length >= 8 && password.length <= 36;
+  // bcrypt ignores everything after the first 72 bytes, which 36 symbols can
+  // exceed only with characters taking 3-4 bytes in UTF-8
+  const length =
+    password.length >= 8 &&
+    password.length <= 36 &&
+    new TextEncoder().encode(password).length <= 72;
   const lowerCase = /[a-z]/.test(password);
   const upperCase = /[A-Z]/.test(password);
   const number = /[0-9]/.test(password);
@@ -108,3 +113,23 @@ export const ActivitySchema = z.object({
 });
 
 export const EditActivitySchema = ActivitySchema.partial();
+
+export const NameSchema = z.object({
+  name: z.string().trim().max(255, {
+    message: 'Name should have at most 255 symbols',
+  }),
+});
+
+// The current password is empty for accounts created with Google
+export const ChangePasswordSchema = z
+  .object({
+    currentPassword: z.string(),
+    newPassword: PasswordComplexity,
+  })
+  .refine(
+    ({ currentPassword, newPassword }) => currentPassword !== newPassword,
+    {
+      message: 'Should differ from the current password',
+      path: ['newPassword'],
+    },
+  );

@@ -11,13 +11,16 @@ import {
   dbVerifyEmail,
 } from '@/lib/db/users';
 import { EmailSchema, VerifyEmailSchema } from '@/lib/validation';
-import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import {
+  DEFAULT_ERROR_MESSAGE,
+  INVALID_DATA_MESSAGE,
+} from '@/lib/actions/constants';
 
 const INVALID_LINK_MESSAGE = 'The link is invalid or has expired.';
 
 export async function restartEmailVerification(email: string | null) {
   const validatedFields = EmailSchema.safeParse({ email });
-  if (!validatedFields.success) return { message: 'Invalid data.' };
+  if (!validatedFields.success) return { message: INVALID_DATA_MESSAGE };
 
   try {
     const { token, tokenHash } = generateToken();
