@@ -6,6 +6,8 @@ import { PencilSimple, X } from '@phosphor-icons/react';
 
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { Button } from '@/ui/common/button';
+import { inputStyles } from '@/ui/common/form/input';
+import { cn } from '@/lib/utils/common';
 import { toast } from '@/ui/hooks/use-toast';
 import { NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
@@ -62,9 +64,21 @@ export const NameForm = ({ name }: { name: string }) => {
             label="Name"
             placeholder="Add your name"
             autoComplete="name"
-            disabled={!isEditing}
             onKeyDown={handleKeyDown}
-            {...(!isEditing && { className: 'disabled:cursor-default' })}
+            renderCustomInput={
+              isEditing
+                ? undefined
+                : () => (
+                    <div
+                      className={cn(
+                        inputStyles,
+                        'block truncate leading-7 opacity-50',
+                      )}
+                    >
+                      {form.getValues('name') || 'Add your name'}
+                    </div>
+                  )
+            }
           />
         </div>
         {isEditing ? (
@@ -79,7 +93,7 @@ export const NameForm = ({ name }: { name: string }) => {
             </Button>
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="icon"
               className="mt-8"
               aria-label="Cancel"
@@ -92,7 +106,7 @@ export const NameForm = ({ name }: { name: string }) => {
         ) : (
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             size="icon"
             className="mt-8"
             aria-label="Edit name"
