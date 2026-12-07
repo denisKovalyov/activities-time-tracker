@@ -15,6 +15,7 @@ import { revalidateUserData } from '@/lib/actions/utils/revalidate';
 import {
   type ActionResult,
   failure,
+  invalidData,
   success,
 } from '@/lib/actions/utils/result';
 
@@ -24,14 +25,12 @@ const MovesSchema = z.array(
   z.object({ id: IdSchema, previousId: IdSchema.nullable() }),
 );
 
-const INVALID_DATA = new Error('Invalid data.');
-
 export async function createActivity(
   fields: ActivityFields,
 ): Promise<ActionResult<Activity>> {
   const validatedFields = ActivitySchema.safeParse(fields);
   if (!validatedFields.success) {
-    return failure(INVALID_DATA, validatedFields.error.flatten().fieldErrors);
+    return invalidData(validatedFields.error.flatten().fieldErrors);
   }
 
   try {
@@ -50,9 +49,9 @@ export async function updateActivity(
 ): Promise<ActionResult<Activity>> {
   const validatedId = IdSchema.safeParse(id);
   const validatedFields = EditActivitySchema.safeParse(fields);
-  if (!validatedId.success) return failure(INVALID_DATA);
+  if (!validatedId.success) return invalidData();
   if (!validatedFields.success) {
-    return failure(INVALID_DATA, validatedFields.error.flatten().fieldErrors);
+    return invalidData(validatedFields.error.flatten().fieldErrors);
   }
 
   try {
@@ -72,7 +71,7 @@ export async function updateActivity(
 
 export async function reorderActivities(moves: Move[]): Promise<ActionResult> {
   const validatedMoves = MovesSchema.safeParse(moves);
-  if (!validatedMoves.success) return failure(INVALID_DATA);
+  if (!validatedMoves.success) return invalidData();
 
   try {
     const userId = await getUserId();
@@ -88,7 +87,7 @@ export async function reorderActivities(moves: Move[]): Promise<ActionResult> {
 
 export async function deleteActivity(id: string): Promise<ActionResult> {
   const validatedId = IdSchema.safeParse(id);
-  if (!validatedId.success) return failure(INVALID_DATA);
+  if (!validatedId.success) return invalidData();
 
   try {
     const userId = await getUserId();

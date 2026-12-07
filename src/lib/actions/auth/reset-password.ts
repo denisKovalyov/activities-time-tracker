@@ -15,7 +15,10 @@ import {
   hashToken,
 } from '@/lib/actions/auth/utils/handle-tokens';
 import { hashPassword } from '@/lib/actions/auth/utils/hash-password';
-import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import {
+  DEFAULT_ERROR_MESSAGE,
+  INVALID_DATA_MESSAGE,
+} from '@/lib/actions/constants';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 // The response takes at least this long whether an email was sent or not, so
@@ -73,7 +76,7 @@ export async function saveNewPassword(
     token,
     password,
   });
-  if (!validatedFields.success) return { message: 'Invalid data.' };
+  if (!validatedFields.success) return { message: INVALID_DATA_MESSAGE };
 
   try {
     const isReset = await dbResetPassword(
