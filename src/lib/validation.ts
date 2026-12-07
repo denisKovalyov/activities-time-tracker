@@ -20,7 +20,12 @@ export const SignInSchema = z.object({
 });
 
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
-  const length = password.length >= 8 && password.length <= 36;
+  // bcrypt ignores everything after the first 72 bytes, which 36 symbols can
+  // exceed only with characters taking 3-4 bytes in UTF-8
+  const length =
+    password.length >= 8 &&
+    password.length <= 36 &&
+    new TextEncoder().encode(password).length <= 72;
   const lowerCase = /[a-z]/.test(password);
   const upperCase = /[A-Z]/.test(password);
   const number = /[0-9]/.test(password);
