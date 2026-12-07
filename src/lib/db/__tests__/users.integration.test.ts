@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
+  dbChangePassword,
   dbCreateUser,
+  dbGetUserById,
   dbReplaceEmailVerificationToken,
   dbReplacePasswordResetToken,
   dbResetPassword,
+  dbUpdateUserName,
   dbVerifyEmail,
 } from '@/lib/db/users';
 import { clearDatabase, createUser, query } from '@/test/integration/helpers';
@@ -346,5 +349,59 @@ describe('dbVerifyEmail', () => {
     expect(await dbVerifyEmail(EMAIL, 'other-hash')).toBe(false);
     expect((await getUserRow()).email_verified).toBeNull();
     expect((await getUserRow(OTHER_EMAIL)).email_verified).toBeNull();
+  });
+});
+
+describe('dbUpdateUserName', () => {
+  it('saves the name of this user only', async () => {
+    const [{ id }] = await query<{ id: string }>(
+      'SELECT id FROM "user" WHERE email=$1',
+      [EMAIL],
+    );
+
+    await dbUpdateUserName(id, 'Alice');
+
+    expect((await dbGetUserById(id))?.name).toBe('Alice');
+    const [other] = await query<{ name: string }>(
+      'SELECT name FROM "user" WHERE email=$1',
+      [OTHER_EMAIL],
+    );
+    expect(other.name).toBe('');
+  });
+});
+
+describe('dbChangePassword', () => {
+  let id: string;
+
+  beforeEach(async () => {
+    [{ id }] = await query<{ id: string }>(
+      `UPDATE "user" SET password='old-hash' WHERE email=$1 RETURNING id`,
+      [EMAIL],
+    );
+  });
+
+  it('saves the password and uses up the reset token', async () => {
+    await setToken('password_reset', TOKEN_HASH);
+
+    expect(await dbChangePassword(id, 'old-hash', 'new-hash')).toBe(true);
+
+    expect(await getUserRow()).toMatchObject({
+      password: 'new-hash',
+      password_reset_token_hash: null,
+      password_reset_sent_at: null,
+    });
+  });
+
+  it('rejects a password changed in the meantime', async () => {
+    await dbChangePassword(id, 'old-hash', 'new-hash');
+
+    expect(await dbChangePassword(id, 'old-hash', 'other-hash')).toBe(false);
+    expect((await getUserRow()).password).toBe('new-hash');
+  });
+
+  it('does not touch other users', async () => {
+    await dbChangePassword(id, 'old-hash', 'new-hash');
+
+    expect((await getUserRow(OTHER_EMAIL)).password).toBe('');
   });
 });

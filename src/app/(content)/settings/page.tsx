@@ -13,7 +13,9 @@ export default async function Settings() {
   // Days are rendered the same on the server and the client, unlike dates
   // formatted in the time zone of whichever of them renders
   const account = user && {
+    name: user.name,
     email: user.email,
+    hasPassword: user.password !== '',
     email_verified: user.email_verified,
     createdDay: toDay(user.created_at, timeZone),
     updatedDay: toDay(user.updated_at, timeZone),

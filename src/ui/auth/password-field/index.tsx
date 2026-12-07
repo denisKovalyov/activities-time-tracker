@@ -7,7 +7,7 @@ import { PasswordTooltip } from './password-tooltip';
 import { InputPassword } from '@/ui/common/form/input-password';
 import { validatePassword } from '@/lib/validation';
 
-export function PasswordField() {
+export function PasswordField({ label = 'Password' }: { label?: string }) {
   const [showTooltip, setShowTooltip] = useState(false);
 
   const {
@@ -30,7 +30,7 @@ export function PasswordField() {
   return (
     <FormFieldInput
       name="password"
-      label="Password"
+      label={label}
       inputComponent={InputPassword}
       autoComplete="new-password"
       onFocus={handlePasswordFocus}

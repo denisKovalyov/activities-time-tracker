@@ -10,10 +10,12 @@ import {
   CardHeader,
 } from '@/ui/common/card';
 import { DeleteAccountDialog } from '@/ui/settings/delete-account-dialog';
+import { NameForm } from '@/ui/settings/name-form';
 import { type Day, formatReadableDate } from '@/lib/utils/day';
 import type { User } from '@/lib/types';
 
-export type AccountDetails = Pick<User, 'email' | 'email_verified'> & {
+export type AccountDetails = Pick<User, 'name' | 'email' | 'email_verified'> & {
+  hasPassword: boolean;
   createdDay: Day;
   updatedDay: Day;
 };
@@ -42,6 +44,12 @@ export const Account = ({ account }: { account?: AccountDetails }) => {
           <CardDescription>{SUB_TITLE}</CardDescription>
         </CardHeader>
         <CardContent className="text-sm sm:text-base">
+          {account && (
+            <div className="mb-6 max-w-sm">
+              <NameForm name={account.name} />
+            </div>
+          )}
+
           <div className="mb-4 flex">
             <span className={`flex items-center ${paramNameStyle}`}>
               <span>Email</span>

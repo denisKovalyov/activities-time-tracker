@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/common/tabs';
 import { Account, type AccountDetails } from '@/ui/settings/account';
+import { PasswordForm } from '@/ui/settings/password-form';
 
 const TABS = [
   {
@@ -14,12 +15,10 @@ const TABS = [
   {
     key: 'password',
     name: 'Password',
-    render: () => (
-      <div className="p-4">
-        Section is under construction. Please contact support for more details
-        if needed.
-      </div>
-    ),
+    render: (account?: AccountDetails) =>
+      account && (
+        <PasswordForm email={account.email} hasPassword={account.hasPassword} />
+      ),
   },
 ];
 

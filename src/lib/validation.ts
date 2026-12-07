@@ -108,3 +108,15 @@ export const ActivitySchema = z.object({
 });
 
 export const EditActivitySchema = ActivitySchema.partial();
+
+export const NameSchema = z.object({
+  name: z.string().trim().max(255, {
+    message: 'Name should have at most 255 symbols',
+  }),
+});
+
+// The current password is empty for accounts created with Google
+export const ChangePasswordSchema = z.object({
+  currentPassword: z.string(),
+  password: PasswordComplexity,
+});

@@ -150,6 +150,48 @@ export async function dbResetPassword(
   }
 }
 
+export async function dbGetUserById(id: string): Promise<User | undefined> {
+  try {
+    const user = await sql<User>`SELECT * FROM "user" WHERE id=${id}`;
+    return user.rows[0];
+  } catch (error) {
+    console.error('DB: Failed to fetch user:', error);
+    throw new Error('Failed to fetch user.');
+  }
+}
+
+export async function dbUpdateUserName(
+  id: string,
+  name: string,
+): Promise<void> {
+  try {
+    await sql`UPDATE "user" SET name=${name}, updated_at=now() WHERE id=${id}`;
+  } catch (error) {
+    console.error('DB: failed to update user name:', error);
+    throw new Error('Failed to update name.');
+  }
+}
+
+// Saves the password only if it is still the one the caller checked, so a
+// parallel change isn't overwritten. Unused reset links stop working too.
+export async function dbChangePassword(
+  id: string,
+  currentHashedPassword: string,
+  hashedPassword: string,
+): Promise<boolean> {
+  try {
+    const result = await sql`
+      UPDATE "user"
+      SET password=${hashedPassword}, password_reset_token_hash=NULL,
+        password_reset_sent_at=NULL, updated_at=now()
+      WHERE id=${id} AND password=${currentHashedPassword}`;
+    return result.rowCount === 1;
+  } catch (error) {
+    console.error('DB: failed to change password:', error);
+    throw new Error('Failed to change password.');
+  }
+}
+
 export async function dbDeleteUser(id: string): Promise<void> {
   try {
     await sql`DELETE FROM "user" WHERE id = ${id}`;
