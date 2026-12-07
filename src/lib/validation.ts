@@ -119,9 +119,12 @@ export const NameSchema = z.object({
 export const ChangePasswordSchema = z
   .object({
     currentPassword: z.string(),
-    password: PasswordComplexity,
+    newPassword: PasswordComplexity,
   })
-  .refine(({ currentPassword, password }) => currentPassword !== password, {
-    message: 'Should differ from the current password',
-    path: ['password'],
-  });
+  .refine(
+    ({ currentPassword, newPassword }) => currentPassword !== newPassword,
+    {
+      message: 'Should differ from the current password',
+      path: ['newPassword'],
+    },
+  );

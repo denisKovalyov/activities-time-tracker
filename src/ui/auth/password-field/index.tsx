@@ -7,7 +7,13 @@ import { PasswordTooltip } from './password-tooltip';
 import { InputPassword } from '@/ui/common/form/input-password';
 import { validatePassword } from '@/lib/validation';
 
-export function PasswordField({ label = 'Password' }: { label?: string }) {
+export function PasswordField({
+  name = 'password',
+  label = 'Password',
+}: {
+  name?: string;
+  label?: string;
+}) {
   const [showTooltip, setShowTooltip] = useState(false);
 
   const {
@@ -15,12 +21,12 @@ export function PasswordField({ label = 'Password' }: { label?: string }) {
     formState: { errors },
   } = useFormContext();
 
-  const password = useWatch({ control, name: 'password' });
+  const password = useWatch({ control, name });
 
   const passwordRequirements = (
     <PasswordTooltip
       requirements={validatePassword(password) || []}
-      markAsError={Boolean(errors.password)}
+      markAsError={Boolean(errors[name])}
     />
   );
 
@@ -29,7 +35,7 @@ export function PasswordField({ label = 'Password' }: { label?: string }) {
 
   return (
     <FormFieldInput
-      name="password"
+      name={name}
       label={label}
       inputComponent={InputPassword}
       autoComplete="new-password"

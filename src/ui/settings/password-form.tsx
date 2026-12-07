@@ -20,7 +20,7 @@ import { REQUEST_FAILED } from '@/lib/actions/utils/result';
 
 type PasswordValues = z.infer<typeof ChangePasswordSchema>;
 
-const FIELDS = ['currentPassword', 'password'] as const;
+const FIELDS = ['currentPassword', 'newPassword'] as const;
 
 export const PasswordForm = ({
   email,
@@ -33,7 +33,7 @@ export const PasswordForm = ({
 
   const form = useForm<PasswordValues>({
     resolver: zodResolver(ChangePasswordSchema),
-    defaultValues: { currentPassword: '', password: '' },
+    defaultValues: { currentPassword: '', newPassword: '' },
   });
 
   const onSubmit = (values: PasswordValues) =>
@@ -51,7 +51,7 @@ export const PasswordForm = ({
 
       // The current password field is hidden if the account had no password
       // when the page loaded, so its error goes to a toast
-      const fields = hasPassword ? FIELDS : (['password'] as const);
+      const fields = hasPassword ? FIELDS : (['newPassword'] as const);
       const shownErrors = fields.filter(
         (field) => result.fieldErrors?.[field]?.length,
       );
@@ -96,7 +96,7 @@ export const PasswordForm = ({
                 autoComplete="current-password"
               />
             )}
-            <PasswordField label="New password" />
+            <PasswordField name="newPassword" label="New password" />
             <Button type="submit" loading={isPending}>
               {hasPassword ? 'Change password' : 'Set password'}
             </Button>

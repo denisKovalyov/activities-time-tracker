@@ -36,13 +36,13 @@ export async function updateName(name: string): Promise<ActionResult> {
 
 export async function changePassword(values: {
   currentPassword: string;
-  password: string;
+  newPassword: string;
 }): Promise<ActionResult> {
   const validatedFields = ChangePasswordSchema.safeParse(values);
   if (!validatedFields.success) {
     return invalidData(validatedFields.error.flatten().fieldErrors);
   }
-  const { currentPassword, password } = validatedFields.data;
+  const { currentPassword, newPassword } = validatedFields.data;
 
   try {
     const userId = await getUserId();
@@ -61,16 +61,16 @@ export async function changePassword(values: {
 
     // bcrypt compares only the first 72 bytes, so passwords that differ only
     // after them would still be the same
-    if (user.password && (await bcrypt.compare(password, user.password))) {
+    if (user.password && (await bcrypt.compare(newPassword, user.password))) {
       return invalidData({
-        password: ['Should differ from the current password'],
+        newPassword: ['Should differ from the current password'],
       });
     }
 
     const isChanged = await dbChangePassword(
       userId,
       user.password,
-      await hashPassword(password),
+      await hashPassword(newPassword),
     );
     if (!isChanged) {
       return failure(
