@@ -17,7 +17,7 @@ import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { ChangePasswordSchema } from '@/lib/validation';
 import { changePassword } from '@/lib/actions/settings';
-import { REQUEST_FAILED } from '@/lib/actions/utils/result';
+import { requestFailed } from '@/lib/actions/utils/result';
 
 type PasswordValues = z.infer<typeof ChangePasswordSchema>;
 
@@ -37,7 +37,7 @@ export const PasswordForm = ({
 
   const onSubmit = (values: PasswordValues) =>
     startTransition(async () => {
-      const result = await changePassword(values).catch(() => REQUEST_FAILED);
+      const result = await changePassword(values).catch(() => requestFailed());
 
       if (result.ok) {
         form.reset();

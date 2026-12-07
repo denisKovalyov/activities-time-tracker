@@ -14,7 +14,7 @@ import {
 } from '@/ui/dashboard/activity-form/color-picker';
 import { LoadingOverlay } from '@/ui/common/loading-overlay';
 import { createActivity, updateActivity } from '@/lib/actions/activities';
-import { REQUEST_FAILED } from '@/lib/actions/utils/result';
+import { requestFailed } from '@/lib/actions/utils/result';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import {
@@ -93,7 +93,7 @@ export function ActivityForm({
         activityId && changedValues
           ? updateActivity(activityId, changedValues)
           : createActivity(values)
-      ).catch(() => REQUEST_FAILED);
+      ).catch(() => requestFailed());
 
       if (!result.ok) {
         if (result.fieldErrors) {

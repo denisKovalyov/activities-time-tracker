@@ -1,7 +1,7 @@
 import { useOptimistic, useState, useTransition } from 'react';
 
 import { reorderActivities } from '@/lib/actions/activities';
-import { REQUEST_FAILED } from '@/lib/actions/utils/result';
+import { requestFailed } from '@/lib/actions/utils/result';
 import type { Activity } from '@/lib/types';
 import { getMoves } from '@/ui/dashboard/activities-list/reorder';
 import { toast } from '@/ui/hooks/use-toast';
@@ -30,10 +30,9 @@ export const useActivitiesOrder = (activities: Activity[]) => {
 
       // Revalidates the activities, so the saved order comes back through the
       // `activities` param and replaces the optimistic one
-      const result = await reorderActivities(moves).catch(() => ({
-        ...REQUEST_FAILED,
-        message: "Activities order wasn't saved.",
-      }));
+      const result = await reorderActivities(moves).catch(() =>
+        requestFailed("Activities order wasn't saved."),
+      );
       if (!result.ok) toast({ title: result.message, variant: 'destructive' });
     });
     setDraggedList(null);
