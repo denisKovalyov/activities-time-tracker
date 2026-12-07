@@ -23,6 +23,9 @@ export const NameForm = ({ name }: { name: string }) => {
     defaultValues: { name },
   });
 
+  const savedName = form.formState.defaultValues?.name ?? '';
+  const showInput = isEditing || !savedName;
+
   useEffect(() => {
     if (isEditing) form.setFocus('name');
   }, [isEditing, form]);
@@ -66,7 +69,7 @@ export const NameForm = ({ name }: { name: string }) => {
             autoComplete="name"
             onKeyDown={handleKeyDown}
             renderCustomInput={
-              isEditing
+              showInput
                 ? undefined
                 : () => (
                     <div
@@ -75,13 +78,13 @@ export const NameForm = ({ name }: { name: string }) => {
                         'block truncate leading-7 opacity-50',
                       )}
                     >
-                      {form.getValues('name') || 'Add your name'}
+                      {savedName}
                     </div>
                   )
             }
           />
         </div>
-        {isEditing ? (
+        {showInput ? (
           <>
             <Button
               type="submit"
@@ -91,17 +94,19 @@ export const NameForm = ({ name }: { name: string }) => {
             >
               Save
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="mt-8"
-              aria-label="Cancel"
-              disabled={isPending}
-              onClick={handleCancel}
-            >
-              <X size={16} />
-            </Button>
+            {savedName && (
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="mt-8"
+                aria-label="Cancel"
+                disabled={isPending}
+                onClick={handleCancel}
+              >
+                <X size={16} />
+              </Button>
+            )}
           </>
         ) : (
           <Button
