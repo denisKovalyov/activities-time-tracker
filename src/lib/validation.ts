@@ -86,8 +86,9 @@ export const validatePassword = (password: string) => {
     const prefixLength = ERR0R_PREFIX.length;
     return validatedFields.error
       .flatten()
-      .formErrors.filter((message) => message.startsWith(ERR0R_PREFIX))
-      .map((message) => message.slice(prefixLength + 1)) as Requirement[];
+      .formErrors.map((message) =>
+        message.slice(prefixLength + 1),
+      ) as Requirement[];
   }
 };
 

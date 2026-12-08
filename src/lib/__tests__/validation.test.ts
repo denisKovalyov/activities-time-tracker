@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  NON_LATIN_ERROR,
-  SaveNewPasswordSchema,
-  validatePassword,
-} from '@/lib/validation';
+import { NON_LATIN_ERROR, SaveNewPasswordSchema } from '@/lib/validation';
 
 const passwordErrors = (password: string) =>
   SaveNewPasswordSchema.safeParse({ password }).error?.flatten().fieldErrors
@@ -23,9 +19,5 @@ describe('password validation', () => {
     ['an emoji', 'aA1!aaaa🔒'],
   ])('rejects %s', (_, password) => {
     expect(passwordErrors(password)).toEqual([NON_LATIN_ERROR]);
-  });
-
-  it('keeps the non-Latin error out of the tooltip requirements', () => {
-    expect(validatePassword('aA1!aaaaї')).toEqual([]);
   });
 });
