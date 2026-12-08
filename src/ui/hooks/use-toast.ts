@@ -5,8 +5,8 @@ import type { ToastActionElement, ToastProps } from '@/ui/common/toast';
 
 const TOAST_LIMIT = 3;
 const TOAST_REMOVE_DELAY = 1500;
-const SUCCESS_DURATION = 3000;
-const ERROR_DURATION = 5000;
+const SUCCESS_DURATION = 2000;
+const ERROR_DURATION = 4000;
 
 type ToasterToast = ToastProps & {
   id: string;

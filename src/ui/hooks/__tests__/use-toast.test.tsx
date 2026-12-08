@@ -39,20 +39,20 @@ afterEach(() => {
 });
 
 describe('toast', () => {
-  it('shows a success toast for 3 s', () => {
+  it('shows a success toast for 2 s', () => {
     show({ title: 'Saved', variant: 'success' });
 
-    wait(2900);
+    wait(1900);
     expect(screen.queryByText('Saved')).not.toBeNull();
 
     wait(100 + REMOVE_DELAY);
     expect(screen.queryByText('Saved')).toBeNull();
   });
 
-  it('shows an error toast for 5 s', () => {
+  it('shows an error toast for 4 s', () => {
     show({ title: 'Failed', variant: 'destructive' });
 
-    wait(4900);
+    wait(3900);
     expect(screen.queryByText('Failed')).not.toBeNull();
 
     wait(100 + REMOVE_DELAY);
@@ -66,7 +66,7 @@ describe('toast', () => {
     wait(REMOVE_DELAY);
 
     show({ title: 'Second', variant: 'success' });
-    wait(3000 + REMOVE_DELAY);
+    wait(2000 + REMOVE_DELAY);
 
     expect(screen.queryByText('Second')).toBeNull();
   });
