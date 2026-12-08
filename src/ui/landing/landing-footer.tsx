@@ -35,6 +35,8 @@ export const LandingFooter = () => (
         Photo by{' '}
         <a
           href="https://unsplash.com/photos/1kx0SxvMKcc"
+          target="_blank"
+          rel="noopener noreferrer"
           className="underline hover:text-foreground"
         >
           David Becker
@@ -42,6 +44,8 @@ export const LandingFooter = () => (
         on{' '}
         <a
           href="https://unsplash.com"
+          target="_blank"
+          rel="noopener noreferrer"
           className="underline hover:text-foreground"
         >
           Unsplash

@@ -29,7 +29,7 @@ export const Hero = () => (
     <LandingHeader />
 
     <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-wrap items-center gap-12 px-5 pb-20 pt-10 sm:px-8">
-      <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+      <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-7">
         <h1 className="m-0 text-[clamp(40px,4.3vw,62px)] leading-[1.06]">
           <span className="block sm:whitespace-nowrap">Time is priceless.</span>{' '}
           <span className="block sm:whitespace-nowrap">
@@ -40,7 +40,7 @@ export const Hero = () => (
           Create activities, start a timer in one click and see where your hours
           actually go.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <LinkButton href={PUBLIC_ROUTES.signUp}>
             Start tracking for free
           </LinkButton>
@@ -49,7 +49,7 @@ export const Hero = () => (
           </LinkButton>
         </div>
       </div>
-      <div className="min-w-[280px] flex-[0_1_420px]">
+      <div className="mx-auto min-w-[280px] flex-[0_1_420px]">
         <HeroDial />
       </div>
     </div>
