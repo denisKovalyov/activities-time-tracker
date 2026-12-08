@@ -14,7 +14,7 @@ const Step = ({
   text: string;
   children: ReactNode;
 }) => (
-  <li className="flex flex-col gap-4">
+  <li className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
     <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-card text-[17px] font-extrabold text-primary">
       {number}
     </span>
@@ -29,7 +29,7 @@ const chip = 'rounded-full border bg-background px-3.5 py-2 text-[15px]';
 export const Steps = () => (
   <section className="border-y bg-card">
     <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 py-24 sm:px-8">
-      <div className="flex flex-col gap-3.5">
+      <div className="flex flex-col items-center gap-3.5 text-center md:items-start md:text-left">
         <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-tight">
           Set up in a minute.
         </h2>
@@ -50,7 +50,7 @@ export const Steps = () => (
             text="With email or Google. Nothing to install, works on your phone too."
           >
             <div
-              className="flex max-w-[300px] flex-col gap-2 pt-2"
+              className="flex w-full max-w-[300px] flex-col gap-2 pt-2"
               aria-hidden="true"
             >
               <span className="flex min-h-11 items-center justify-center gap-2.5 rounded-xl border bg-background text-[15px] font-semibold">
@@ -67,7 +67,10 @@ export const Steps = () => (
             title="Name what you do"
             text="Work, reading, the gym, a side project. Pick an icon and a color for each."
           >
-            <div className="flex flex-wrap gap-2 pt-2" aria-hidden="true">
+            <div
+              className="flex flex-wrap justify-center gap-2 pt-2 md:justify-start"
+              aria-hidden="true"
+            >
               <span className={chip}>Deep work</span>
               <span className={chip}>Reading</span>
               <span className={chip}>Cycling</span>
@@ -82,7 +85,7 @@ export const Steps = () => (
             text="One timer at a time. Starting another stops the first, so nothing overlaps."
           >
             <div
-              className="flex items-center gap-3.5 rounded-2xl border-[1.5px] border-accent bg-background px-4 py-3.5"
+              className="flex w-full max-w-[360px] items-center gap-3.5 rounded-2xl border-[1.5px] border-accent bg-background px-4 py-3.5 text-left md:max-w-none"
               aria-hidden="true"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent">
