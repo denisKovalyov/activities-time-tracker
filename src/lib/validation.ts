@@ -21,12 +21,12 @@ export const SignInSchema = z.object({
   }),
 });
 
-// Printable ASCII has one byte per symbol, so bcrypt, which ignores everything
-// after the first 72 bytes, always gets the whole password
 export const hasNonLatin = (password: string) =>
   !/^[\x20-\x7E]*$/.test(password);
 
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
+  // With Latin only, one symbol is one byte, so a password is at most 36 bytes
+  // and never hits bcrypt's 72-byte limit
   const length = password.length >= 8 && password.length <= 36;
   const lowerCase = /[a-z]/.test(password);
   const upperCase = /[A-Z]/.test(password);
