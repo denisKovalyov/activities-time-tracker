@@ -5,13 +5,14 @@ import type { ToastActionElement, ToastProps } from '@/ui/common/toast';
 
 const TOAST_LIMIT = 3;
 const TOAST_REMOVE_DELAY = 1500;
+const SUCCESS_DURATION = 2000;
+const ERROR_DURATION = 4000;
 
 type ToasterToast = ToastProps & {
   id: string;
   title?: React.ReactNode;
   description?: React.ReactNode;
   action?: ToastActionElement;
-  autoDismiss?: boolean;
 };
 
 const actionTypes = {
@@ -138,7 +139,7 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, 'id'>;
 
-function toast({ autoDismiss = true, ...props }: Toast) {
+function toast(props: Toast) {
   const id = genId();
 
   const update = (props: ToasterToast) =>
@@ -154,13 +155,19 @@ function toast({ autoDismiss = true, ...props }: Toast) {
       ...props,
       id,
       open: true,
+      // Closed by the timeout below: Radix stops closing toasts for good once
+      // one was closed with the pointer over it
+      duration: Infinity,
       onOpenChange: (open) => {
         if (!open) dismiss();
       },
     },
   });
 
-  if (autoDismiss) addToRemoveQueue(id);
+  setTimeout(
+    dismiss,
+    props.variant === 'destructive' ? ERROR_DURATION : SUCCESS_DURATION,
+  );
 
   return {
     id: id,
