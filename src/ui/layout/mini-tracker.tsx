@@ -38,8 +38,10 @@ const RunTime = () => {
   );
 };
 
-// Shows the full name in a tooltip only when it doesn't fit: on hover, and
-// on a tap, which Radix doesn't handle (it closes the tooltip on press)
+// Shows the full name in a tooltip only when it doesn't fit: on hover, on
+// keyboard focus, and on a tap, which Radix doesn't handle (it closes the
+// tooltip on press). A press doesn't focus the name, or focus would open
+// the tooltip and the tap would close it.
 const ActivityName = ({ name }: { name: string }) => {
   const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>();
   const [open, setOpen] = useState(false);
@@ -55,8 +57,10 @@ const ActivityName = ({ name }: { name: string }) => {
         <TooltipTrigger asChild>
           <span
             ref={ref}
-            className="truncate"
+            className="truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            tabIndex={isTruncated ? 0 : undefined}
             onPointerDown={(event) => event.preventDefault()}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={handleTap}
           >
             {name}
@@ -65,7 +69,7 @@ const ActivityName = ({ name }: { name: string }) => {
         <TooltipContent
           side="top"
           align="start"
-          className="max-w-72"
+          className="max-w-72 break-words"
           // A tap on the name is outside the tooltip; it must only toggle it
           onPointerDownOutside={(event) => {
             if (ref.current?.contains(event.target as Node)) {
