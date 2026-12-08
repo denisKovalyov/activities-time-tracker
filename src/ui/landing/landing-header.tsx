@@ -10,7 +10,7 @@ export const LandingHeader = () => (
       href={PUBLIC_ROUTES.home}
       className="flex items-center gap-2.5 text-foreground"
     >
-      <span className="h-9">
+      <span className="h-9 -translate-y-0.5">
         <Logo intro />
       </span>
       <span className="text-lg font-extrabold max-[399px]:sr-only">
