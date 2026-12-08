@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { Icon } from '@/ui/common/icon';
 import { cn } from '@/lib/utils/common';
 
-// `colorVars` come from `activityColorVars`, computed on the server
+// `colorVars` come from `getActivityColorVars`, computed on the server
 export const ActivityTile = ({
   icon,
   colorVars,

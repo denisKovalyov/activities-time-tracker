@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
 import {
-  activityColorVars,
-  activityIconColor,
+  getActivityColorVars,
+  getActivityIconColor,
   contrastRatio,
   mixColors,
 } from '../activity-color';
@@ -33,19 +33,19 @@ describe('activity-color', () => {
     });
   });
 
-  describe('activityIconColor', () => {
+  describe('getActivityIconColor', () => {
     it('keeps a colour that has enough contrast with the card', () => {
-      expect(activityIconColor('F5B841', 'dark')).toBe('#F5B841');
-      expect(activityIconColor('2d3c92', 'light')).toBe('#2D3C92');
+      expect(getActivityIconColor('F5B841', 'dark')).toBe('#F5B841');
+      expect(getActivityIconColor('2d3c92', 'light')).toBe('#2D3C92');
     });
 
     it('uses the text colour for a dark colour in the dark theme', () => {
-      expect(activityIconColor('2D3C92', 'dark')).toBe('#E6EEF0');
+      expect(getActivityIconColor('2D3C92', 'dark')).toBe('#E6EEF0');
     });
 
     it('darkens a light colour in the light theme just enough', () => {
       const color = 'F7E36B';
-      const icon = activityIconColor(color, 'light');
+      const icon = getActivityIconColor(color, 'light');
 
       expect(contrastRatio(icon, LIGHT_CARD)).toBeGreaterThanOrEqual(3);
       expect(icon).not.toBe(`#${color}`);
@@ -61,24 +61,24 @@ describe('activity-color', () => {
     it('always gives at least 3:1 with the card', () => {
       for (const color of ['FFFFFF', '000000', '9DB5BC', '132A33', 'F2A3B3']) {
         expect(
-          contrastRatio(activityIconColor(color, 'dark'), DARK_CARD),
+          contrastRatio(getActivityIconColor(color, 'dark'), DARK_CARD),
         ).toBeGreaterThanOrEqual(3);
         expect(
-          contrastRatio(activityIconColor(color, 'light'), LIGHT_CARD),
+          contrastRatio(getActivityIconColor(color, 'light'), LIGHT_CARD),
         ).toBeGreaterThanOrEqual(3);
       }
     });
   });
 
-  describe('activityColorVars', () => {
+  describe('getActivityColorVars', () => {
     it('gives tile, ring and icon colours for both themes', () => {
-      expect(activityColorVars('7fd1a8')).toEqual({
+      expect(getActivityColorVars('7fd1a8')).toEqual({
         '--activity-tile-dark': '#7FD1A82E',
         '--activity-ring-dark': '#7FD1A855',
         '--activity-icon-dark': '#7FD1A8',
         '--activity-tile-light': '#7FD1A866',
         '--activity-ring-light': '#7FD1A8B8',
-        '--activity-icon-light': activityIconColor('7FD1A8', 'light'),
+        '--activity-icon-light': getActivityIconColor('7FD1A8', 'light'),
       });
     });
   });

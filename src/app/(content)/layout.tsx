@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 
 import { Logo } from '@/ui/common/logo';
 import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
-import { BarMiniPlayer, SidebarMiniPlayer } from '@/ui/layout/mini-player';
+import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
 import { PageName } from '@/ui/layout/page-name';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
@@ -11,7 +11,7 @@ import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndTotals } from '@/lib/db/time-entries';
 import { dbGetUserById } from '@/lib/db/users';
-import { activityColorVars } from '@/lib/utils/activity-color';
+import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { toDay } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { PROTECTED_ROUTES } from '@/lib/routes';
@@ -33,11 +33,11 @@ export default async function Layout({ children }: { children: ReactNode }) {
   ]);
   if (!user) throw new Error('User not found.');
 
-  const playerActivities = activities.map(({ id, name, icon, color }) => ({
+  const trackerActivities = activities.map(({ id, name, icon, color }) => ({
     id,
     name,
     icon,
-    colorVars: activityColorVars(color),
+    colorVars: getActivityColorVars(color),
   }));
 
   return (
@@ -61,7 +61,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
           </Link>
           <SidebarNavigation />
           <div className="mt-auto flex flex-col gap-3">
-            <SidebarMiniPlayer activities={playerActivities} />
+            <MiniTracker
+              activities={trackerActivities}
+              className="bg-background"
+            />
             <UserBlock name={user.name} email={user.email} />
           </div>
         </aside>
@@ -85,7 +88,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
           </main>
 
           <div className="flex-none md:hidden">
-            <BarMiniPlayer activities={playerActivities} />
+            <MiniTracker
+              activities={trackerActivities}
+              className="mx-2.5 mb-2 bg-card"
+            />
             <BottomNavigation />
           </div>
         </div>
