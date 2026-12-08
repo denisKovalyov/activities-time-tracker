@@ -54,7 +54,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
             href={PROTECTED_ROUTES.dashboard}
             className="flex items-center gap-2.5 px-2"
           >
-            <span className="h-8 w-8">
+            <span className="h-8 w-8 -translate-y-0.5">
               <Logo />
             </span>
             <span className="text-lg font-extrabold">Activities</span>
@@ -70,7 +70,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           <header className="flex flex-none items-center gap-2.5 px-4 pb-2 pt-4 md:hidden">
             <Link
               href={PROTECTED_ROUTES.dashboard}
-              className="h-[30px] w-[30px]"
+              className="h-[30px] w-[30px] -translate-y-0.5"
               aria-label="Dashboard"
             >
               <Logo />
