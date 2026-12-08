@@ -16,7 +16,7 @@ export const Hero = () => (
       priority
       sizes="100vw"
       placeholder="blur"
-      className="-z-20 animate-hero-drift object-cover object-[50%_70%] motion-reduce:animate-none"
+      className="-z-20 animate-hero-drift object-cover object-[50%_70%] [overflow-anchor:none] motion-reduce:animate-none"
     />
     <div
       className="absolute inset-0 -z-10"
