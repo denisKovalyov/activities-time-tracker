@@ -19,6 +19,7 @@ export const authConfig = {
         return false; // Redirect unauthenticated users to login page
       } else if (isLoggedIn) {
         if (
+          nextUrl.pathname === PUBLIC_ROUTES.home ||
           nextUrl.pathname === PUBLIC_ROUTES.signIn ||
           nextUrl.pathname === PUBLIC_ROUTES.signUp
         ) {

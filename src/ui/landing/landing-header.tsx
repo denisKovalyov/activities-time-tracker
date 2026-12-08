@@ -1,0 +1,27 @@
+import Link from 'next/link';
+
+import { Logo } from '@/ui/common/logo';
+import { LinkButton } from '@/ui/landing/link-button';
+import { PUBLIC_ROUTES } from '@/lib/routes';
+
+export const LandingHeader = () => (
+  <header className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+    <Link
+      href={PUBLIC_ROUTES.home}
+      className="flex items-center gap-2.5 text-foreground"
+    >
+      <span className="h-9">
+        <Logo intro />
+      </span>
+      <span className="text-lg font-extrabold">Activities</span>
+    </Link>
+    <nav className="flex items-center gap-3">
+      <LinkButton href={PUBLIC_ROUTES.signIn} variant="ghost" size="sm">
+        Sign in
+      </LinkButton>
+      <LinkButton href={PUBLIC_ROUTES.signUp} size="sm">
+        Sign up
+      </LinkButton>
+    </nav>
+  </header>
+);

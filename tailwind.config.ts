@@ -78,6 +78,13 @@ const config = {
         'fly-in':
           'fly-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s 1 forwards',
         'vertical-shake': 'vertical-shake 0.5s ease-in-out 1',
+        'hero-drift': 'hero-drift 24s ease-in-out infinite alternate',
+        orbit: 'spin 14s linear infinite',
+        'orbit-fast': 'spin 6s linear infinite',
+        'orbit-reverse': 'spin 9s linear infinite reverse',
+        'logo-intro-play': 'logo-intro-play 4.2s ease-in-out 0.6s 1 both',
+        'logo-intro-hand': 'logo-intro-hand 4.2s ease-in-out 0.6s 1 both',
+        'logo-intro-sweep': 'logo-intro-sweep 4.2s ease-in-out 0.6s 1 both',
       },
       keyframes: {
         'fly-in': {
@@ -102,6 +109,22 @@ const config = {
             opacity: '1',
             transform: 'scale3d(1, 1, 1)',
           },
+        },
+        'hero-drift': {
+          from: { transform: 'scale(1.02)' },
+          to: { transform: 'scale(1.08) translateY(-1.5%)' },
+        },
+        'logo-intro-play': {
+          '0%, 8%, 92%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '16%, 84%': { opacity: '0', transform: 'scale(0.2)' },
+        },
+        'logo-intro-hand': {
+          '0%, 12%, 88%, 100%': { opacity: '0' },
+          '20%, 80%': { opacity: '1' },
+        },
+        'logo-intro-sweep': {
+          '0%, 14%': { transform: 'rotate(0deg)' },
+          '86%, 100%': { transform: 'rotate(720deg)' },
         },
         'vertical-shake': {
           '0%, 100%': { transform: 'translateY(0)' },

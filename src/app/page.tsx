@@ -1,16 +1,19 @@
-import Image from 'next/image';
+import { Hero } from '@/ui/landing/hero';
+import { Steps } from '@/ui/landing/steps';
+import { WeekSection } from '@/ui/landing/week-section';
+import { ClosingSection } from '@/ui/landing/closing-section';
+import { LandingFooter } from '@/ui/landing/landing-footer';
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <Image
-        className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-        src="/next.svg"
-        alt="Next.js Logo"
-        width={180}
-        height={37}
-        priority
-      />
-    </main>
+    <>
+      <main>
+        <Hero />
+        <Steps />
+        <WeekSection />
+        <ClosingSection />
+      </main>
+      <LandingFooter />
+    </>
   );
 }

@@ -1,0 +1,52 @@
+import Link from 'next/link';
+
+import { Logo } from '@/ui/common/logo';
+import { PUBLIC_ROUTES } from '@/lib/routes';
+
+const link = 'text-muted-foreground hover:text-foreground';
+
+export const LandingFooter = () => (
+  <footer className="border-t bg-background">
+    <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-sm text-muted-foreground sm:px-8">
+      <div className="flex items-center gap-2.5 text-foreground">
+        <span className="h-6">
+          <Logo />
+        </span>
+        <span className="font-extrabold">Activities</span>
+        <span className="text-muted-foreground">
+          © 2024–{new Date().getFullYear()}
+        </span>
+      </div>
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+        <Link href={PUBLIC_ROUTES.signIn} className={link}>
+          Sign in
+        </Link>
+        <Link href={PUBLIC_ROUTES.signUp} className={link}>
+          Sign up
+        </Link>
+        <Link href={PUBLIC_ROUTES.privacyPolicy} className={link}>
+          Privacy policy
+        </Link>
+        <a href={`mailto:${process.env.APP_SUPPORT_EMAIL}`} className={link}>
+          Support
+        </a>
+      </nav>
+      <span>
+        Photo by{' '}
+        <a
+          href="https://unsplash.com/photos/1kx0SxvMKcc"
+          className="underline hover:text-foreground"
+        >
+          David Becker
+        </a>{' '}
+        on{' '}
+        <a
+          href="https://unsplash.com"
+          className="underline hover:text-foreground"
+        >
+          Unsplash
+        </a>
+      </span>
+    </div>
+  </footer>
+);
