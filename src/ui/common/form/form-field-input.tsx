@@ -26,6 +26,8 @@ export interface FormFieldInputProps extends InputProps {
   type?: HTMLInputTypeAttribute;
   placeholder?: string;
   description?: ReactNode;
+  // Shown where the field error goes, while the field has none
+  message?: ReactNode;
   showTooltip?: boolean;
   inputComponent?: ElementType;
   renderCustomInput?: (className: string) => ReactNode;
@@ -40,6 +42,7 @@ export const FormFieldInput = ({
   placeholder = '',
   type = 'text',
   description,
+  message,
   showTooltip = false,
   inputComponent: InputComponent = Input,
   renderCustomInput,
@@ -108,7 +111,7 @@ export const FormFieldInput = ({
         <FormItem>
           <FormLabel className="text-primary">{label}</FormLabel>
           <FormControl>{renderInput(field)}</FormControl>
-          <FormMessage />
+          <FormMessage>{message}</FormMessage>
           {description && <FormDescription>{description}</FormDescription>}
         </FormItem>
       )}

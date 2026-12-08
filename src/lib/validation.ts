@@ -8,6 +8,7 @@ export const UPPER_LOWER_CASE_REQUIREMENT =
 export const NUMBER_REQUIREMENT = 'at least one number';
 export const SPECIAL_CHAR_REQUIREMENT = 'at least one special character';
 export const ASCII_REQUIREMENT = 'only Latin letters';
+export const ASCII_ERROR = `${ERR0R_PREFIX} ${ASCII_REQUIREMENT}`;
 
 const REQUIRED_MESSAGE = 'Field should not be empty';
 
@@ -35,7 +36,7 @@ const PasswordComplexity = z.string().superRefine((password, ctx) => {
   if (!ascii) {
     ctx.addIssue({
       code: ERROR_CODE_CUSTOM,
-      message: `${ERR0R_PREFIX} ${ASCII_REQUIREMENT}`,
+      message: ASCII_ERROR,
     });
   }
 

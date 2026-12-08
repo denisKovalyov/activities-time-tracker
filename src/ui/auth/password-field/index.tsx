@@ -5,7 +5,11 @@ import { FormFieldInput } from '@/ui/common/form';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { PasswordTooltip } from './password-tooltip';
 import { InputPassword } from '@/ui/common/form/input-password';
-import { validatePassword } from '@/lib/validation';
+import {
+  ASCII_ERROR,
+  ASCII_REQUIREMENT,
+  validatePassword,
+} from '@/lib/validation';
 
 export function PasswordField({
   name = 'password',
@@ -23,9 +27,11 @@ export function PasswordField({
 
   const password = useWatch({ control, name });
 
+  const requirements = validatePassword(password) || [];
+
   const passwordRequirements = (
     <PasswordTooltip
-      requirements={validatePassword(password) || []}
+      requirements={requirements}
       markAsError={Boolean(errors[name])}
     />
   );
@@ -43,6 +49,7 @@ export function PasswordField({
       onBlur={handlePasswordBlur}
       showTooltip={showTooltip}
       tooltipContent={passwordRequirements}
+      message={requirements.includes(ASCII_REQUIREMENT) && ASCII_ERROR}
     />
   );
 }
