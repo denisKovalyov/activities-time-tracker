@@ -38,10 +38,7 @@ const RunTime = () => {
   );
 };
 
-// Shows the full name in a tooltip only when it doesn't fit: on hover, on
-// keyboard focus, and on a tap, which Radix doesn't handle (it closes the
-// tooltip on press). A press doesn't focus the name, or focus would open
-// the tooltip and the tap would close it.
+// Full name in a tooltip, only when it doesn't fit: on hover, focus or tap
 const ActivityName = ({ name }: { name: string }) => {
   const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>();
   const [open, setOpen] = useState(false);
