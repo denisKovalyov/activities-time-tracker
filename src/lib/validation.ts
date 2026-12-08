@@ -21,10 +21,8 @@ export const SignInSchema = z.object({
   }),
 });
 
-export const hasNonLatin = (password: string) =>
-  !/^[\x20-\x7E]*$/.test(password);
-
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
+  const latinOnly = /^[\x20-\x7E]*$/.test(password);
   // With Latin only, one symbol is one byte, so a password is at most 36 bytes
   // and never hits bcrypt's 72-byte limit
   const length = password.length >= 8 && password.length <= 36;
@@ -35,7 +33,7 @@ const PasswordComplexity = z.string().superRefine((password, ctx) => {
     password,
   );
 
-  if (hasNonLatin(password)) {
+  if (!latinOnly) {
     ctx.addIssue({ code: ERROR_CODE_CUSTOM, message: NON_LATIN_ERROR });
   }
 

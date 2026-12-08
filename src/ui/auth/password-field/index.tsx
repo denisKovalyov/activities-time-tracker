@@ -5,11 +5,7 @@ import { FormFieldInput } from '@/ui/common/form';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { PasswordTooltip } from './password-tooltip';
 import { InputPassword } from '@/ui/common/form/input-password';
-import {
-  hasNonLatin,
-  NON_LATIN_ERROR,
-  validatePassword,
-} from '@/lib/validation';
+import { validatePassword } from '@/lib/validation';
 
 export function PasswordField({
   name = 'password',
@@ -47,7 +43,6 @@ export function PasswordField({
       onBlur={handlePasswordBlur}
       showTooltip={showTooltip}
       tooltipContent={passwordRequirements}
-      message={hasNonLatin(password) && NON_LATIN_ERROR}
     />
   );
 }
