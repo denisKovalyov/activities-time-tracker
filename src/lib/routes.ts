@@ -5,6 +5,7 @@ export const PROTECTED_ROUTES = {
 } as const;
 
 export const PUBLIC_ROUTES = {
+  home: '/',
   signIn: '/sign-in',
   signUp: '/sign-up',
   resetPassword: '/reset-password',

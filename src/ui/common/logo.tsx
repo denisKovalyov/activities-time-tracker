@@ -2,11 +2,19 @@ import { useId } from 'react';
 
 import { cn } from '@/lib/utils/common';
 
+// Hidden before and after the intro, and when motion is reduced
+const INTRO_HAND =
+  'animate-logo-intro-hand motion-reduce:animate-none motion-reduce:opacity-0';
+
+// `animate`: a running stopwatch (loader). `intro`: plays once, from play to
+// a running stopwatch and back to play.
 export const Logo = ({
   animate = false,
+  intro = false,
   className,
 }: {
   animate?: boolean;
+  intro?: boolean;
   className?: string;
 }) => {
   const trailId = useId();
@@ -43,6 +51,7 @@ export const Logo = ({
           'origin-[24px_27px]',
           animate &&
             'animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none',
+          intro && 'animate-logo-intro-sweep motion-reduce:animate-none',
         )}
       >
         <circle
@@ -56,7 +65,7 @@ export const Logo = ({
           strokeDasharray="65 200"
           transform="rotate(-250 24 27)"
         />
-        {animate && (
+        {(animate || intro) && (
           <line
             x1="24"
             y1="27"
@@ -65,18 +74,30 @@ export const Logo = ({
             stroke="currentColor"
             strokeWidth="3.5"
             strokeLinecap="round"
+            className={intro ? INTRO_HAND : undefined}
           />
         )}
       </g>
-      {animate ? (
-        <circle cx="24" cy="27" r="3" fill="currentColor" />
-      ) : (
+      {(animate || intro) && (
+        <circle
+          cx="24"
+          cy="27"
+          r="3"
+          fill="currentColor"
+          className={intro ? INTRO_HAND : undefined}
+        />
+      )}
+      {!animate && (
         <path
           d="M20.5 20 L31.5 27 L20.5 34 Z"
           fill="currentColor"
           stroke="currentColor"
           strokeWidth="2.5"
           strokeLinejoin="round"
+          className={cn(
+            'origin-[25px_27px]',
+            intro && 'animate-logo-intro-play motion-reduce:animate-none',
+          )}
         />
       )}
     </svg>
