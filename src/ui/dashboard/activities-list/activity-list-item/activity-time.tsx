@@ -9,7 +9,7 @@ export const ActivityTime = ({ activityId }: { activityId: string }) => {
   );
 
   return (
-    <span className="text-accent-foreground" suppressHydrationWarning>
+    <span className="text-card-foreground" suppressHydrationWarning>
       {`${hours}:${minutes}:${seconds}`}
     </span>
   );

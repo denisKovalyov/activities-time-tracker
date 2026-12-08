@@ -44,7 +44,7 @@ export const ActivityCard = ({
           isRunning={isActive}
           onClick={onRecord}
         />
-        <span className="mx-2 truncate font-semibold text-accent-foreground">
+        <span className="mx-2 truncate font-semibold text-card-foreground">
           {name}
         </span>
         <ActivityIcon className="flex-none" name={icon} color={`#${color}`} />

@@ -42,7 +42,7 @@ export function VerifyEmail() {
   }
 
   return (
-    <div className="w-80 rounded-md bg-white p-6 text-center text-secondary">
+    <div className="w-80 rounded-md bg-card p-6 text-center text-card-foreground">
       <div className="mb-4 flex h-14 justify-center">
         <Logo />
       </div>

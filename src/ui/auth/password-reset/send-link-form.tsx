@@ -48,7 +48,7 @@ export function SendLinkForm() {
   const buttonText = notFoundLink ? 'Resend email' : 'Send email';
 
   return (
-    <div className="relative w-80 rounded-md bg-white p-6 text-secondary">
+    <div className="relative w-80 rounded-md bg-card p-6 text-card-foreground">
       <LoadingOverlay show={isPending} className="rounded-md" />
 
       <div className="prose-lg mb-4 text-center text-primary">{title}</div>

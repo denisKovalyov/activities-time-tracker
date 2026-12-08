@@ -2,68 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Change color schema: https://zippystarter.com/tools/shadcn-ui-theme-generator */
 :root {
-  --background: 130 13% 95%;
-  --foreground: 130 5% 0%;
-  --card: 130 13% 90%;
-  --card-foreground: 130 5% 10%;
-  --popover: 130 13% 95%;
-  --popover-foreground: 130 95% 0%;
-  --primary: 130 44.1% 44.9%;
+  --background: 180 14% 96%;
+  --foreground: 199 50% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 199 50% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 199 50% 9%;
+  --primary: 36 100% 30%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 130 13% 70%;
-  --secondary-foreground: 0 0% 0%;
-  --muted: 120 18.7% 93.7%;
-  --muted-foreground: 130 5% 35%;
-  --border: 130 20% 50%;
-  --input: 130 20% 18%;
-  --ring: 130 44.1% 44.9%;
-  --radius: 0.5rem;
+  --secondary: 189 18% 86%;
+  --secondary-foreground: 199 50% 9%;
+  --muted: 180 14% 96%;
+  --muted-foreground: 198 18% 37%;
+  --border: 189 18% 86%;
+  --input: 189 18% 86%;
+  --ring: 36 100% 30%;
+  --radius: 0.75rem;
 
-  --colored-gray: 92 13% 80%;
-  --colored-gray-foreground: 130 20% 39%;
-  --accent: 246 52.3% 56.5%;
-  --accent-foreground: 246 35% 30%;
-  --success: 145 63% 35%;
-  --success-foreground: 145 40% 93%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --warning: 48 100% 45%;
-  --warning-foreground: 48 100% 87%;
+  --colored-gray: 189 18% 86%;
+  --colored-gray-foreground: 199 50% 9%;
+  --accent: 40 90% 61%;
+  --accent-foreground: 199 50% 9%;
+  --success: 145 63% 32%;
+  --success-foreground: 145 40% 95%;
+  --destructive: 8 72% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --warning: 40 90% 61%;
+  --warning-foreground: 199 50% 9%;
 }
 
 .dark {
-  --background: 130 13% 5%;
-  --foreground: 130 5% 90%;
-  --card: 130 13% 0%;
-  --card-foreground: 130 5% 90%;
-  --popover: 130 13% 5%;
-  --popover-foreground: 130 5% 90%;
-  --primary: 130 44.1% 44.9%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 130 13% 10%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 120 18.7% 20%;
-  --muted-foreground: 130 5% 60%;
-  --border: 130 20% 18%;
-  --input: 130 20% 18%;
-  --ring: 130 44.1% 44.9%;
+  --background: 199 50% 9%;
+  --foreground: 192 21% 92%;
+  --card: 196 46% 14%;
+  --card-foreground: 192 21% 92%;
+  --popover: 196 46% 14%;
+  --popover-foreground: 192 21% 92%;
+  --primary: 40 90% 61%;
+  --primary-foreground: 199 50% 9%;
+  --secondary: 194 36% 22%;
+  --secondary-foreground: 192 21% 92%;
+  --muted: 196 46% 14%;
+  --muted-foreground: 193 16% 68%;
+  --border: 194 36% 22%;
+  --input: 194 36% 22%;
+  --ring: 40 90% 61%;
 
-  --accent-foreground: 246 35% 90%;
-  --colored-gray: 92 22% 22%;
-  --colored-gray-foreground: 130 30% 90%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --warning: 40 100% 21%;
-  --warning-foreground: 48 97% 83%;
+  --colored-gray: 194 36% 22%;
+  --colored-gray-foreground: 192 21% 92%;
+  --accent: 40 90% 61%;
+  --accent-foreground: 199 50% 9%;
+  --success: 145 55% 45%;
+  --success-foreground: 199 50% 9%;
+  --destructive: 10 84% 58%;
+  --destructive-foreground: 199 50% 9%;
+  --warning: 40 90% 61%;
+  --warning-foreground: 199 50% 9%;
 }
 
 @layer components {
   h1,
   h2,
   h3 {
-    font-weight: 500;
-    font-family: theme('fontFamily.header');
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 }

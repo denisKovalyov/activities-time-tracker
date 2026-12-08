@@ -71,7 +71,7 @@ export function PasswordSaveForm() {
   }
 
   return (
-    <div className="relative w-80 rounded-md bg-white p-6 text-secondary">
+    <div className="relative w-80 rounded-md bg-card p-6 text-card-foreground">
       <SyncTimeZoneCookie />
       <LoadingOverlay show={isPending} className="rounded-md" />
 

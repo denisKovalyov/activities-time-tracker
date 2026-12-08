@@ -18,7 +18,7 @@ import { PROTECTED_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
 
 const itemClassNames =
-  'flex h-9 w-9 items-center justify-center text-accent-foreground transition-colors hover:text-accent-foreground/80';
+  'flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-foreground/80';
 
 const MenuItem = ({
   text,
@@ -43,7 +43,10 @@ const MenuItem = ({
         <span className="sr-only">{text}</span>
       </Link>
     </TooltipTrigger>
-    <TooltipContent side="right" className="bg-accent/90">
+    <TooltipContent
+      side="right"
+      className="bg-accent/90 text-accent-foreground"
+    >
       {text}
     </TooltipContent>
   </Tooltip>
@@ -76,7 +79,10 @@ export function MainNavigation() {
                 <span className="sr-only">Log Out</span>
               </span>
             </TooltipTrigger>
-            <TooltipContent side="right" className="bg-accent/90">
+            <TooltipContent
+              side="right"
+              className="bg-accent/90 text-accent-foreground"
+            >
               Log Out
             </TooltipContent>
           </Tooltip>

@@ -19,8 +19,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        header: ['var(--font-montserrat)'],
-        sans: ['var(--font-lato)'],
+        sans: ['var(--font-overpass)', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
