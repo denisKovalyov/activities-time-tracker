@@ -5,13 +5,14 @@ import type { ToastActionElement, ToastProps } from '@/ui/common/toast';
 
 const TOAST_LIMIT = 3;
 const TOAST_REMOVE_DELAY = 1500;
+const SUCCESS_DURATION = 3000;
+const ERROR_DURATION = 5000;
 
 type ToasterToast = ToastProps & {
   id: string;
   title?: React.ReactNode;
   description?: React.ReactNode;
   action?: ToastActionElement;
-  autoDismiss?: boolean;
 };
 
 const actionTypes = {
@@ -138,7 +139,7 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, 'id'>;
 
-function toast({ autoDismiss = true, ...props }: Toast) {
+function toast(props: Toast) {
   const id = genId();
 
   const update = (props: ToasterToast) =>
@@ -151,6 +152,8 @@ function toast({ autoDismiss = true, ...props }: Toast) {
   dispatch({
     type: 'ADD_TOAST',
     toast: {
+      duration:
+        props.variant === 'destructive' ? ERROR_DURATION : SUCCESS_DURATION,
       ...props,
       id,
       open: true,
@@ -159,8 +162,6 @@ function toast({ autoDismiss = true, ...props }: Toast) {
       },
     },
   });
-
-  if (autoDismiss) addToRemoveQueue(id);
 
   return {
     id: id,
