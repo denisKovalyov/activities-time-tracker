@@ -40,7 +40,7 @@ export const Hero = () => (
           Create activities, start a timer in one click and see where your hours
           actually go.
         </p>
-        <div className="flex w-full flex-col gap-3 min-[480px]:w-auto min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:justify-center">
+        <div className="flex w-full flex-col gap-3 xs:w-auto xs:flex-row xs:flex-wrap xs:justify-center">
           <LinkButton href={PUBLIC_ROUTES.signUp}>
             Start tracking for free
           </LinkButton>
