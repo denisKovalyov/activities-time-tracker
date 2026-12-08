@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import { ASCII_REQUIREMENT, validatePassword } from '@/lib/validation';
+import {
+  NON_LATIN_ERROR,
+  SaveNewPasswordSchema,
+  validatePassword,
+} from '@/lib/validation';
 
-describe('validatePassword', () => {
+const passwordErrors = (password: string) =>
+  SaveNewPasswordSchema.safeParse({ password }).error?.flatten().fieldErrors
+    .password;
+
+describe('password validation', () => {
   it('accepts Latin letters, numbers and every special character', () => {
-    expect(validatePassword('aA1 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')).toBe(
-      undefined,
-    );
+    expect(
+      passwordErrors('aA1 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'),
+    ).toBeUndefined();
   });
 
   it.each([
@@ -14,6 +22,10 @@ describe('validatePassword', () => {
     ['Chinese', 'aA1!aaaa界'],
     ['an emoji', 'aA1!aaaa🔒'],
   ])('rejects %s', (_, password) => {
-    expect(validatePassword(password)).toEqual([ASCII_REQUIREMENT]);
+    expect(passwordErrors(password)).toEqual([NON_LATIN_ERROR]);
+  });
+
+  it('keeps the non-Latin error out of the tooltip requirements', () => {
+    expect(validatePassword('aA1!aaaaї')).toEqual([]);
   });
 });

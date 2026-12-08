@@ -7,8 +7,8 @@ export const UPPER_LOWER_CASE_REQUIREMENT =
   'at least one upper and lower case letter';
 export const NUMBER_REQUIREMENT = 'at least one number';
 export const SPECIAL_CHAR_REQUIREMENT = 'at least one special character';
-export const ASCII_REQUIREMENT = 'only Latin letters';
-export const ASCII_ERROR = `${ERR0R_PREFIX} ${ASCII_REQUIREMENT}`;
+export const NON_LATIN_ERROR =
+  'Only Latin letters, numbers and symbols are allowed';
 
 const REQUIRED_MESSAGE = 'Field should not be empty';
 
@@ -21,10 +21,12 @@ export const SignInSchema = z.object({
   }),
 });
 
+// Printable ASCII has one byte per symbol, so bcrypt, which ignores everything
+// after the first 72 bytes, always gets the whole password
+export const hasNonLatin = (password: string) =>
+  !/^[\x20-\x7E]*$/.test(password);
+
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
-  // One byte per symbol, so bcrypt, which ignores everything after the first
-  // 72 bytes, always gets the whole password
-  const ascii = /^[\x20-\x7E]*$/.test(password);
   const length = password.length >= 8 && password.length <= 36;
   const lowerCase = /[a-z]/.test(password);
   const upperCase = /[A-Z]/.test(password);
@@ -33,11 +35,8 @@ const PasswordComplexity = z.string().superRefine((password, ctx) => {
     password,
   );
 
-  if (!ascii) {
-    ctx.addIssue({
-      code: ERROR_CODE_CUSTOM,
-      message: ASCII_ERROR,
-    });
+  if (hasNonLatin(password)) {
+    ctx.addIssue({ code: ERROR_CODE_CUSTOM, message: NON_LATIN_ERROR });
   }
 
   if (!length) {
@@ -80,8 +79,7 @@ export type Requirement =
   | typeof LENGTH_REQUIREMENT
   | typeof UPPER_LOWER_CASE_REQUIREMENT
   | typeof NUMBER_REQUIREMENT
-  | typeof SPECIAL_CHAR_REQUIREMENT
-  | typeof ASCII_REQUIREMENT;
+  | typeof SPECIAL_CHAR_REQUIREMENT;
 
 export const validatePassword = (password: string) => {
   const validatedFields = PasswordComplexity.safeParse(password);
@@ -90,9 +88,8 @@ export const validatePassword = (password: string) => {
     const prefixLength = ERR0R_PREFIX.length;
     return validatedFields.error
       .flatten()
-      .formErrors.map((message) =>
-        message.slice(prefixLength + 1),
-      ) as Requirement[];
+      .formErrors.filter((message) => message.startsWith(ERR0R_PREFIX))
+      .map((message) => message.slice(prefixLength + 1)) as Requirement[];
   }
 };
 

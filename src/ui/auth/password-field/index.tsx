@@ -6,8 +6,8 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { PasswordTooltip } from './password-tooltip';
 import { InputPassword } from '@/ui/common/form/input-password';
 import {
-  ASCII_ERROR,
-  ASCII_REQUIREMENT,
+  hasNonLatin,
+  NON_LATIN_ERROR,
   validatePassword,
 } from '@/lib/validation';
 
@@ -27,11 +27,9 @@ export function PasswordField({
 
   const password = useWatch({ control, name });
 
-  const requirements = validatePassword(password) || [];
-
   const passwordRequirements = (
     <PasswordTooltip
-      requirements={requirements}
+      requirements={validatePassword(password) || []}
       markAsError={Boolean(errors[name])}
     />
   );
@@ -49,7 +47,7 @@ export function PasswordField({
       onBlur={handlePasswordBlur}
       showTooltip={showTooltip}
       tooltipContent={passwordRequirements}
-      message={requirements.includes(ASCII_REQUIREMENT) && ASCII_ERROR}
+      message={hasNonLatin(password) && NON_LATIN_ERROR}
     />
   );
 }
