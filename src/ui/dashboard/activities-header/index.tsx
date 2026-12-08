@@ -62,7 +62,7 @@ const TotalTimeComponent = () => {
 const FLY_IN = 'animate-fly-in opacity-0';
 
 const headerBlockClasses =
-  'flex justify-center items-center w-full py-4 px-4 bg-primary text-white font-bold truncate';
+  'flex justify-center items-center w-full py-4 px-4 bg-primary text-primary-foreground font-bold truncate';
 
 export const ActivitiesHeader = ({
   activities,

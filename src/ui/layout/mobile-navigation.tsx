@@ -7,7 +7,8 @@ import type { Icon } from '@phosphor-icons/react';
 import { MENU_ITEMS } from '@/ui/layout/constants';
 import { cn } from '@/lib/utils/common';
 
-const ITEM_CLASS_NAME = 'flex items-end mx-6 p-4 rounded-full text-white';
+const ITEM_CLASS_NAME =
+  'flex items-end mx-6 p-4 rounded-full text-primary-foreground';
 
 // Mounted when the item becomes active, so the animation starts over
 const ActiveMenuItem = ({ children }: { children: ReactNode }) => {
@@ -19,7 +20,7 @@ const ActiveMenuItem = ({ children }: { children: ReactNode }) => {
     <div
       className={cn(
         ITEM_CLASS_NAME,
-        'relative animate-bounce-finished bg-accent text-white outline outline-8 outline-primary',
+        'relative animate-bounce-finished bg-accent text-accent-foreground outline outline-8 outline-primary',
       )}
       onAnimationEndCapture={handleAnimationEnd}
     >
