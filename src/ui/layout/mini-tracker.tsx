@@ -1,7 +1,6 @@
 'use client';
 
-import { type CSSProperties, useState } from 'react';
-import Link from 'next/link';
+import { type CSSProperties, type MouseEvent, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Stop } from '@phosphor-icons/react';
 
@@ -39,16 +38,27 @@ const RunTime = () => {
   );
 };
 
-// Shows the full name in a tooltip only when it doesn't fit
+// Shows the full name in a tooltip only when it doesn't fit: on hover, and
+// on a tap, which Radix doesn't handle (it closes the tooltip on press)
 const ActivityName = ({ name }: { name: string }) => {
   const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>();
   const [open, setOpen] = useState(false);
+
+  const handleTap = (event: MouseEvent) => {
+    event.preventDefault();
+    setOpen((open) => !open);
+  };
 
   return (
     <TooltipProvider delayDuration={300}>
       <Tooltip open={open && isTruncated} onOpenChange={setOpen}>
         <TooltipTrigger asChild>
-          <span ref={ref} className="truncate">
+          <span
+            ref={ref}
+            className="truncate"
+            onPointerDown={(event) => event.preventDefault()}
+            onClick={handleTap}
+          >
             {name}
           </span>
         </TooltipTrigger>
@@ -60,8 +70,7 @@ const ActivityName = ({ name }: { name: string }) => {
   );
 };
 
-// The running timer on pages other than the dashboard, which shows it
-// itself. A tap on the activity opens the dashboard.
+// The running timer on pages other than the dashboard, which shows it itself
 export const MiniTracker = ({
   activities,
   className,
@@ -83,10 +92,7 @@ export const MiniTracker = ({
         className,
       )}
     >
-      <Link
-        href={PROTECTED_ROUTES.dashboard}
-        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <ActivityTile
           icon={activity.icon}
           colorVars={activity.colorVars}
@@ -100,7 +106,7 @@ export const MiniTracker = ({
           </span>
           <RunTime />
         </span>
-      </Link>
+      </div>
       <Button
         size="icon"
         className="h-11 w-11 flex-none rounded-full"
