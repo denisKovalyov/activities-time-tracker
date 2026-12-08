@@ -7,6 +7,8 @@ export const UPPER_LOWER_CASE_REQUIREMENT =
   'at least one upper and lower case letter';
 export const NUMBER_REQUIREMENT = 'at least one number';
 export const SPECIAL_CHAR_REQUIREMENT = 'at least one special character';
+export const NON_LATIN_ERROR =
+  'Only Latin letters, numbers and symbols are allowed';
 
 const REQUIRED_MESSAGE = 'Field should not be empty';
 
@@ -20,18 +22,20 @@ export const SignInSchema = z.object({
 });
 
 const PasswordComplexity = z.string().superRefine((password, ctx) => {
-  // bcrypt ignores everything after the first 72 bytes, which 36 symbols can
-  // exceed only with characters taking 3-4 bytes in UTF-8
-  const length =
-    password.length >= 8 &&
-    password.length <= 36 &&
-    new TextEncoder().encode(password).length <= 72;
+  const latinOnly = /^[\x20-\x7E]*$/.test(password);
+  // With Latin only, one symbol is one byte, so a password is at most 36 bytes
+  // and never hits bcrypt's 72-byte limit
+  const length = password.length >= 8 && password.length <= 36;
   const lowerCase = /[a-z]/.test(password);
   const upperCase = /[A-Z]/.test(password);
   const number = /[0-9]/.test(password);
   const specialCharacters = /[`!@#$%^&*()_\-+=\[\]{};':"\\|,.<>\/?~ ]/.test(
     password,
   );
+
+  if (!latinOnly) {
+    ctx.addIssue({ code: ERROR_CODE_CUSTOM, message: NON_LATIN_ERROR });
+  }
 
   if (!length) {
     ctx.addIssue({

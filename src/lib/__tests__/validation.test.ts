@@ -1,19 +1,23 @@
 import { describe, expect, it } from 'vitest';
 
-import { LENGTH_REQUIREMENT, validatePassword } from '@/lib/validation';
+import { NON_LATIN_ERROR, SaveNewPasswordSchema } from '@/lib/validation';
 
-describe('validatePassword', () => {
-  it('accepts 36 Cyrillic and Latin symbols', () => {
-    expect(validatePassword('aA1!' + 'ї'.repeat(32))).toBeUndefined();
+const passwordErrors = (password: string) =>
+  SaveNewPasswordSchema.safeParse({ password }).error?.flatten().fieldErrors
+    .password;
+
+describe('password validation', () => {
+  it('accepts Latin letters, numbers and every special character', () => {
+    expect(
+      passwordErrors('aA1 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'),
+    ).toBeUndefined();
   });
 
-  it('accepts a password of 72 bytes', () => {
-    expect(validatePassword('aA1!' + '界'.repeat(22) + 'XY')).toBeUndefined();
-  });
-
-  it('rejects a password over 72 bytes, which bcrypt would cut', () => {
-    expect(validatePassword('aA1!' + '界'.repeat(23) + 'X')).toContain(
-      LENGTH_REQUIREMENT,
-    );
+  it.each([
+    ['Cyrillic', 'aA1!aaaaї'],
+    ['Chinese', 'aA1!aaaa界'],
+    ['an emoji', 'aA1!aaaa🔒'],
+  ])('rejects %s', (_, password) => {
+    expect(passwordErrors(password)).toEqual([NON_LATIN_ERROR]);
   });
 });
