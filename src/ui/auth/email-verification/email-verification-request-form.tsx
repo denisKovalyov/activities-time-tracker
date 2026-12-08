@@ -24,7 +24,7 @@ export function EmailVerificationRequestForm() {
   const successMessage = formState?.success && formState?.message;
 
   return (
-    <div className="relative w-80 rounded-md bg-white p-6 text-center text-secondary">
+    <div className="relative w-80 rounded-md bg-card p-6 text-center text-card-foreground">
       <div className="mb-2 flex h-14 justify-center">
         <Logo />
       </div>

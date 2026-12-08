@@ -3,7 +3,8 @@ import { ReactNode } from 'react';
 
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@/ui/common/toaster';
-import { montserrat, lato } from '@/app/fonts';
+import { overpass } from '@/app/fonts';
+import { getAppUrl } from '@/lib/actions/auth/utils/get-app-url';
 import '../globals.css';
 
 export const metadata: Metadata = {
@@ -15,14 +16,12 @@ export const metadata: Metadata = {
     icon: '/logo.svg',
   },
   description: `${process.env.APP_DESCRIPTION}`,
-  metadataBase: new URL('https://next-learn-dashboard.vercel.sh'),
+  metadataBase: new URL(getAppUrl()),
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -32,12 +31,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${lato.variable} ${montserrat.variable} bg-muted font-sans`}
-      >
+      <body className={`${overpass.variable} bg-background font-sans`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
