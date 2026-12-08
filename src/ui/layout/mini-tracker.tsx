@@ -62,7 +62,17 @@ const ActivityName = ({ name }: { name: string }) => {
             {name}
           </span>
         </TooltipTrigger>
-        <TooltipContent side="top" align="start" className="max-w-72">
+        <TooltipContent
+          side="top"
+          align="start"
+          className="max-w-72"
+          // A tap on the name is outside the tooltip; it must only toggle it
+          onPointerDownOutside={(event) => {
+            if (ref.current?.contains(event.target as Node)) {
+              event.preventDefault();
+            }
+          }}
+        >
           {name}
         </TooltipContent>
       </Tooltip>
@@ -100,7 +110,7 @@ export const MiniTracker = ({
           className="h-10 w-10 rounded-xl"
         />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-center gap-1.5 text-sm font-extrabold">
+          <span className="flex items-center gap-1.5 text-[15px] font-bold leading-tight">
             <span className="h-[7px] w-[7px] flex-none animate-pulse rounded-full bg-accent motion-reduce:animate-none" />
             <ActivityName name={activity.name} />
           </span>
