@@ -16,7 +16,7 @@ const InputPassword = ({ className, ...props }: InputProps) => {
   return (
     <div className="relative">
       <Input
-        className={cn('pr-9', className)}
+        className={cn('pr-11', className)}
         {...props}
         type={isVisible ? 'text' : 'password'}
       />
@@ -24,10 +24,10 @@ const InputPassword = ({ className, ...props }: InputProps) => {
         type="button"
         variant="ghost"
         size="icon"
-        className="absolute right-0 top-0"
+        className="absolute right-1 top-1"
         onClick={togglePasswordVisibility}
       >
-        <Icon weight="duotone" size="16" className="text-primary" />
+        <Icon weight="duotone" size="16" />
       </Button>
     </div>
   );

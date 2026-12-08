@@ -11,7 +11,6 @@ export const AddActivityButton = () => {
 
   return (
     <Button
-      variant="accent"
       className="relative flex-none rounded-full text-lg"
       size="iconLg"
       onClick={handleClick}

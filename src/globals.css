@@ -18,6 +18,8 @@
   --border: 189 18% 86%;
   --input: 189 18% 86%;
   --ring: 36 100% 30%;
+  --raised: 180 14% 96%;
+  --active: 192 25% 92%;
   --radius: 0.75rem;
 
   --colored-gray: 189 18% 86%;
@@ -26,7 +28,7 @@
   --accent-foreground: 199 50% 9%;
   --success: 145 63% 32%;
   --success-foreground: 145 40% 95%;
-  --destructive: 8 72% 46%;
+  --destructive: 17 88% 40%;
   --destructive-foreground: 0 0% 100%;
   --warning: 40 90% 61%;
   --warning-foreground: 199 50% 9%;
@@ -48,6 +50,8 @@
   --border: 194 36% 22%;
   --input: 194 36% 22%;
   --ring: 40 90% 61%;
+  --raised: 198 46% 11%;
+  --active: 196 41% 18%;
 
   --colored-gray: 194 36% 22%;
   --colored-gray-foreground: 192 21% 92%;
@@ -55,10 +59,16 @@
   --accent-foreground: 199 50% 9%;
   --success: 145 55% 45%;
   --success-foreground: 199 50% 9%;
-  --destructive: 10 84% 58%;
+  --destructive: 11 85% 65%;
   --destructive-foreground: 199 50% 9%;
   --warning: 40 90% 61%;
   --warning-foreground: 199 50% 9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
 }
 
 @layer components {

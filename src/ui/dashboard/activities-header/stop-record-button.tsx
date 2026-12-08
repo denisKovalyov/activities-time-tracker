@@ -4,7 +4,6 @@ import { Button } from '@/ui/common/button';
 
 export const StopRecordButton = ({ onClick }: { onClick: () => void }) => (
   <Button
-    variant="accent"
     className="relative flex-none rounded-full text-lg"
     size="iconLg"
     onClick={onClick}

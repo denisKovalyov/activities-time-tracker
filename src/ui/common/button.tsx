@@ -4,30 +4,23 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/common';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow hover:bg-primary/90',
-        accent: 'bg-accent text-accent-foreground shadow hover:bg-accent/80',
-        warning: 'bg-warning text-warning-foreground hover:bg-warning/80',
+        default: 'bg-accent text-accent-foreground hover:bg-accent/85',
+        outline: 'border-1.5 bg-transparent text-foreground hover:bg-active',
+        ghost: 'text-muted-foreground hover:bg-active hover:text-foreground',
         destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90',
-        outline:
-          'border border-input bg-background text-primary shadow-sm hover:bg-primary/50 hover:text-primary-foreground',
-        secondary:
-          'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
-        ghost: 'hover:bg-primary/40 hover:text-primary-foreground',
+          'bg-destructive text-destructive-foreground hover:bg-destructive/85',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 rounded-md px-3 text-xs',
-        lg: 'h-10 rounded-md px-8',
-        icon: 'h-9 w-9',
-        iconSm: 'p-1',
-        iconLg: 'h-14 w-14',
+        default: 'h-10 px-[18px] text-[15px]',
+        sm: 'h-8 px-3.5 text-[13px]',
+        lg: 'h-12 px-[22px] text-base',
+        icon: 'h-9 w-9 rounded-[10px]',
+        iconLg: 'h-16 w-16',
       },
     },
     defaultVariants: {

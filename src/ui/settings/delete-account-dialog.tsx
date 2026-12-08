@@ -1,8 +1,6 @@
 import { useTransition } from 'react';
-import { User } from '@phosphor-icons/react';
 
-import { DialogWrapper } from '@/ui/common/dialog';
-import { Button } from '@/ui/common/button';
+import { ConfirmDialog } from '@/ui/common/confirm-dialog';
 import { deleteUserData } from '@/lib/actions/auth/delete-user-data';
 import { signOut } from '@/lib/actions/auth/sign-out';
 import { requestFailed } from '@/lib/actions/utils/result';
@@ -40,31 +38,14 @@ export const DeleteAccountDialog = ({
     });
 
   return (
-    <DialogWrapper
-      show={show}
+    <ConfirmDialog
+      open={show}
       onOpenChange={onOpenChange}
-      header={
-        <span className="prose-xl flex items-center justify-center text-primary">
-          Delete Account
-          <User size={18} weight="bold" className="ml-2" />
-        </span>
-      }
-      fullScreenMobile={false}
-      content={
-        <div className="text-center">
-          Are you sure you want to delete your account and all its data?
-        </div>
-      }
-      footer={
-        <div className="flex w-full justify-end">
-          <Button variant="outline" onClick={onOpenChange}>
-            Cancel
-          </Button>
-          <Button className="ml-2" loading={isPending} onClick={handleConfirm}>
-            Ok
-          </Button>
-        </div>
-      }
+      title="Delete your account?"
+      description="Your activities and all tracked time are deleted with it."
+      confirmLabel="Delete account"
+      onConfirm={handleConfirm}
+      pending={isPending}
     />
   );
 };

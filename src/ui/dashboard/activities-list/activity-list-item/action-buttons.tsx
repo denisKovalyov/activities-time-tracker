@@ -17,8 +17,8 @@ type ActionButtonProps = {
 
 const ReorderButton = ({ onClick }: { onClick: () => void }) => (
   <Button
-    className={`${buttonClassNames} border-secondary`}
-    variant="secondary"
+    className={`${buttonClassNames} border-secondary bg-secondary`}
+    variant="outline"
     onClick={onClick}
   >
     <ArrowsDownUp size="30" />
@@ -33,7 +33,6 @@ const EditButton = ({ applyTransition, onClick, style }: ActionButtonProps) => (
         'duration-300': applyTransition,
       },
     )}
-    variant="warning"
     onClick={onClick}
     style={style}
   >

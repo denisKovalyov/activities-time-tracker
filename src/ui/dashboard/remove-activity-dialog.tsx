@@ -2,9 +2,7 @@
 
 import { useTransition } from 'react';
 
-import { DialogWrapper } from '@/ui/common/dialog';
-import { Button } from '@/ui/common/button';
-import { ActivityIcon } from '@/ui/dashboard/activity-icon';
+import { ConfirmDialog } from '@/ui/common/confirm-dialog';
 import { deleteActivity } from '@/lib/actions/activities';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { toast } from '@/ui/hooks/use-toast';
@@ -31,7 +29,7 @@ export const RemoveActivityDialog = ({
 
       toast({
         title: result.ok
-          ? 'Activity was successfully removed!'
+          ? 'Activity was successfully deleted!'
           : result.message,
         variant: result.ok ? 'success' : 'destructive',
       });
@@ -42,37 +40,14 @@ export const RemoveActivityDialog = ({
   if (!activity) return;
 
   return (
-    <DialogWrapper
-      show={showDialog}
+    <ConfirmDialog
+      open={showDialog}
       onOpenChange={redirect}
-      header={
-        <span className="prose-xl flex justify-center text-primary">
-          Remove Activity
-        </span>
-      }
-      fullScreenMobile={false}
-      content={
-        <div className="flex flex-wrap items-center justify-center">
-          <span>Remove&nbsp;</span>
-          <span className="font-semibold">{activity.name}</span>
-          <ActivityIcon
-            className="mx-1"
-            name={activity.icon}
-            color={`#${activity.color}`}
-          />
-          <span>{'activity?'}</span>
-        </div>
-      }
-      footer={
-        <div className="flex w-full justify-end">
-          <Button variant="outline" onClick={redirect}>
-            Cancel
-          </Button>
-          <Button onClick={handleConfirm} className="ml-2" loading={isPending}>
-            Ok
-          </Button>
-        </div>
-      }
+      title={`Delete “${activity.name}”?`}
+      description="All time tracked for it is deleted too."
+      confirmLabel="Delete activity"
+      onConfirm={handleConfirm}
+      pending={isPending}
     />
   );
 };
