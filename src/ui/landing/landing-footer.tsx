@@ -6,7 +6,7 @@ import { PUBLIC_ROUTES } from '@/lib/routes';
 const link = 'text-muted-foreground hover:text-foreground';
 
 export const LandingFooter = () => (
-  <footer className="border-t bg-background">
+  <footer className="border-t border-border bg-background">
     <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-sm text-muted-foreground sm:px-8">
       <div className="flex items-center gap-2.5 text-foreground">
         <span className="h-6">

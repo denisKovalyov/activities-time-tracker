@@ -15,7 +15,8 @@ const TOTALS = [
   { name: 'Reading', time: '3 h 15', color: '#8FC1D4' },
 ];
 
-const row = 'flex items-center gap-2.5 rounded-xl border bg-card p-3';
+const row =
+  'flex items-center gap-2.5 rounded-xl border border-border bg-card p-3';
 
 const Tablet = () => (
   <div className="aspect-[4/3] rounded-[28px] border-[12px] border-[#1B323C] bg-background p-[6%] shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]">
@@ -74,9 +75,9 @@ const Phone = () => (
 );
 
 export const ClosingSection = () => (
-  <section className="border-t bg-card">
-    <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-14 px-5 py-24 sm:px-8">
-      <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-6">
+  <section className="border-t border-border bg-card">
+    <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-14 px-5 py-24 text-center sm:px-8 lg:flex-row lg:text-left">
+      <div className="flex min-w-0 flex-col items-center gap-6 lg:flex-1 lg:items-start">
         <h2 className="m-0 text-[clamp(40px,5.4vw,72px)] leading-[1.02]">
           Every minute, in motion.
         </h2>
@@ -89,7 +90,7 @@ export const ClosingSection = () => (
         </LinkButton>
       </div>
       <div
-        className="relative min-w-0 flex-[1_1_520px] pb-12 pr-[8%]"
+        className="relative w-full min-w-0 max-w-[640px] pb-12 pr-[8%] text-left lg:flex-[1_1_520px]"
         aria-hidden="true"
       >
         <Tablet />

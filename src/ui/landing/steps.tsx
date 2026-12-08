@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { GoogleLogo } from '@/ui/common/google-logo';
 import { DemoClock } from '@/ui/landing/demo-clock';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 const Step = ({
   number,
@@ -24,10 +26,14 @@ const Step = ({
   </li>
 );
 
-const chip = 'rounded-full border bg-background px-3.5 py-2 text-[15px]';
+const authLink =
+  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-border text-[15px] leading-none transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
+const chip =
+  'rounded-full border border-border bg-background px-3.5 py-2 text-[15px]';
 
 export const Steps = () => (
-  <section className="border-y bg-card">
+  <section className="border-y border-border bg-card">
     <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 py-24 sm:px-8">
       <div className="flex flex-col items-center gap-3.5 text-center md:items-start md:text-left">
         <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-tight">
@@ -49,17 +55,20 @@ export const Steps = () => (
             title="Sign up"
             text="With email or Google. Nothing to install, works on your phone too."
           >
-            <div
-              className="flex w-full max-w-[300px] flex-col gap-2 pt-2"
-              aria-hidden="true"
-            >
-              <span className="flex min-h-11 items-center justify-center gap-2.5 rounded-xl border bg-background text-[15px] font-semibold">
-                <GoogleLogo />
-                Continue with Google
-              </span>
-              <span className="flex min-h-11 items-center justify-center rounded-xl border text-[15px] text-muted-foreground">
-                Sign up with email
-              </span>
+            <div className="flex w-full max-w-[300px] flex-col gap-2 pt-2">
+              <Link
+                href={PUBLIC_ROUTES.signUp}
+                className={`${authLink} bg-background font-semibold`}
+              >
+                <GoogleLogo className="shrink-0" />
+                <span className="pt-0.5">Continue with Google</span>
+              </Link>
+              <Link
+                href={PUBLIC_ROUTES.signUp}
+                className={`${authLink} text-muted-foreground hover:text-foreground`}
+              >
+                <span className="pt-0.5">Sign up with email</span>
+              </Link>
             </div>
           </Step>
           <Step
