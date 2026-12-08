@@ -152,16 +152,22 @@ function toast(props: Toast) {
   dispatch({
     type: 'ADD_TOAST',
     toast: {
-      duration:
-        props.variant === 'destructive' ? ERROR_DURATION : SUCCESS_DURATION,
       ...props,
       id,
       open: true,
+      // Closed by the timeout below: Radix stops closing toasts for good once
+      // one was closed with the pointer over it
+      duration: Infinity,
       onOpenChange: (open) => {
         if (!open) dismiss();
       },
     },
   });
+
+  setTimeout(
+    dismiss,
+    props.variant === 'destructive' ? ERROR_DURATION : SUCCESS_DURATION,
+  );
 
   return {
     id: id,
