@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 import {
   addDays,
   formatReadableDate,
+  formatWeekday,
   getMonthStart,
   getWeekStart,
   isValidTimeZone,
@@ -73,6 +74,12 @@ describe('day', () => {
       expect(isValidTimeZone('Europe/Kyiv')).toBe(true);
       expect(isValidTimeZone('UTC')).toBe(true);
       expect(isValidTimeZone('Mars/Olympus')).toBe(false);
+    });
+  });
+
+  describe('formatWeekday', () => {
+    it('shows the weekday, day and month of the calendar day', () => {
+      expect(formatWeekday('2026-12-08')).toBe('Tuesday 8 December');
     });
   });
 });

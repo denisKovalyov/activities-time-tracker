@@ -8,14 +8,14 @@ import { toast } from '@/ui/hooks/use-toast';
 
 // Shows the new activities order right away: while dragging and after a drop
 // until the server saves it
-export const useActivitiesOrder = (activities: Activity[]) => {
+export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   const [optimisticList, setOptimisticList] = useOptimistic(activities);
-  const [draggedList, setDraggedList] = useState<Activity[] | null>(null);
+  const [draggedList, setDraggedList] = useState<T[] | null>(null);
   const [isSaving, startTransition] = useTransition();
 
   const activitiesList = draggedList ?? optimisticList;
 
-  const handleReorder = (reordered: Activity[]) => setDraggedList(reordered);
+  const handleReorder = (reordered: T[]) => setDraggedList(reordered);
 
   const handleDrop = () => {
     if (!draggedList) return;

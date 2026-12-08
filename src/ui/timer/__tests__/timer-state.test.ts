@@ -17,6 +17,7 @@ const running: TimerState = {
   currentRunStartedAt: 40 * SECOND,
   totals: { a: 300, b: 50 },
   totalsCountedAt: 100 * SECOND,
+  lastStopped: { activityId: 'b', at: 30 * SECOND },
 };
 
 const stopped: TimerState = {
@@ -24,6 +25,7 @@ const stopped: TimerState = {
   currentRunStartedAt: null,
   totals: { a: 300, b: 50 },
   totalsCountedAt: 100 * SECOND,
+  lastStopped: { activityId: 'b', at: 30 * SECOND },
 };
 
 describe('getUncountedRunSeconds', () => {
@@ -94,6 +96,30 @@ describe('timerReducer', () => {
 
     expect(getActivitySeconds(state, 'a', 140 * SECOND)).toBe(330);
     expect(getActivitySeconds(state, 'b', 140 * SECOND)).toBe(60);
+  });
+
+  it('remembers the stopped run, also when switching', () => {
+    expect(
+      timerReducer(running, { type: 'stop', atTimestamp: 130 * SECOND })
+        .lastStopped,
+    ).toEqual({ activityId: 'a', at: 130 * SECOND });
+    expect(
+      timerReducer(running, {
+        type: 'start',
+        activityId: 'b',
+        atTimestamp: 130 * SECOND,
+      }).lastStopped,
+    ).toEqual({ activityId: 'a', at: 130 * SECOND });
+  });
+
+  it('keeps the last stopped run when starting from idle', () => {
+    expect(
+      timerReducer(stopped, {
+        type: 'start',
+        activityId: 'a',
+        atTimestamp: 130 * SECOND,
+      }).lastStopped,
+    ).toBe(stopped.lastStopped);
   });
 
   it('ignores starting the running activity again', () => {

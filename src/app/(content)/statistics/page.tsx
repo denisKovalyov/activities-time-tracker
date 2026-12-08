@@ -1,4 +1,5 @@
 import { TimeChart } from '@/ui/statistics/time-chart';
+import { PageTitle } from '@/ui/layout/page-title';
 import {
   getActivitiesChartData,
   getDaysChartData,
@@ -47,18 +48,21 @@ export default async function Statistics() {
   ] as const;
 
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:gap-8 xl:h-full [&>div]:w-full [&>div]:sm:w-[calc(50%-0.5rem)] [&>div]:lg:w-[calc(50%-1rem)]">
-      {charts.map(({ period, data }) => (
-        <TimeChart
-          key={period}
-          period={period}
-          data={data}
-          timer={timer}
-          totalsCountedAt={now.getTime()}
-          runningActivity={runningActivity}
-          today={today}
-        />
-      ))}
-    </div>
+    <>
+      <PageTitle>Statistics</PageTitle>
+      <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:gap-8 xl:h-full [&>div]:w-full [&>div]:sm:w-[calc(50%-0.5rem)] [&>div]:lg:w-[calc(50%-1rem)]">
+        {charts.map(({ period, data }) => (
+          <TimeChart
+            key={period}
+            period={period}
+            data={data}
+            timer={timer}
+            totalsCountedAt={now.getTime()}
+            runningActivity={runningActivity}
+            today={today}
+          />
+        ))}
+      </div>
+    </>
   );
 }

@@ -2,7 +2,12 @@ import 'server-only';
 import type { VercelPoolClient } from '@vercel/postgres';
 
 import { withSnapshot, withUserLock } from '@/lib/db/transaction';
-import type { DayTotal, RunningTimer, TimeTotals } from '@/lib/types';
+import type {
+  DayTotal,
+  RunningTimer,
+  StoppedTimer,
+  TimeTotals,
+} from '@/lib/types';
 
 // Calendar days (inclusive) in the user's time zone. A running timer is
 // counted up to `now`.
@@ -70,6 +75,23 @@ const queryRunningTimer = async (client: VercelPoolClient, userId: string) => {
     [userId],
   );
   return toRunningTimer(result.rows[0]);
+};
+
+const queryLastStopped = async (
+  client: VercelPoolClient,
+  userId: string,
+): Promise<StoppedTimer | null> => {
+  const result = await client.query<{ activity_id: string; ended_at: Date }>(
+    // Entries don't overlap, so the latest started one also ended last; this
+    // order uses the (user_id, started_at) index
+    `SELECT activity_id, ended_at FROM time_entry
+    WHERE user_id=$1 AND ended_at IS NOT NULL
+    ORDER BY started_at DESC
+    LIMIT 1`,
+    [userId],
+  );
+  const row = result.rows[0];
+  return row ? { activityId: row.activity_id, stoppedAt: row.ended_at } : null;
 };
 
 // Starting the activity that is already running changes nothing
@@ -218,9 +240,14 @@ async function readFromSnapshot<T>(
 export const dbReadTimerAndTotals = (
   userId: string,
   range: DayRange,
-): Promise<{ timer: RunningTimer | null; totals: TimeTotals }> =>
+): Promise<{
+  timer: RunningTimer | null;
+  lastStopped: StoppedTimer | null;
+  totals: TimeTotals;
+}> =>
   readFromSnapshot(async (client) => ({
     timer: await queryRunningTimer(client, userId),
+    lastStopped: await queryLastStopped(client, userId),
     totals: await queryTotalsByActivity(client, userId, range),
   }));
 

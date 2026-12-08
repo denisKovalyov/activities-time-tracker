@@ -8,6 +8,8 @@ export type TimerState = {
   // `totalsCountedAt` (ms)
   totals: TimeTotals;
   totalsCountedAt: number;
+  // The latest stopped run: activity id and when it stopped (ms)
+  lastStopped: { activityId: string; at: number } | null;
 };
 
 export type TimerAction =
@@ -82,5 +84,8 @@ export const timerReducer = (
     currentRunStartedAt: isStartAction ? action.atTimestamp : null,
     totalsCountedAt: action.atTimestamp,
     totals,
+    lastStopped: state.activeId
+      ? { activityId: state.activeId, at: action.atTimestamp }
+      : state.lastStopped,
   };
 };

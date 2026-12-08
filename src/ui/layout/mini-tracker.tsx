@@ -1,84 +1,21 @@
 'use client';
 
-import { type CSSProperties, type MouseEvent, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { usePathname } from 'next/navigation';
 import { Stop } from '@phosphor-icons/react';
 
+import { ActivityName } from '@/ui/common/activity-name';
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/ui/common/tooltip';
-import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
-import { useIsTruncated } from '@/ui/hooks/use-is-truncated';
-import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
+import { LiveDot } from '@/ui/common/live-dot';
+import { RunTime } from '@/ui/timer/run-time';
+import { useTimer } from '@/ui/timer/timer-provider';
 import { PROTECTED_ROUTES } from '@/lib/routes';
 import type { Activity } from '@/lib/types';
 import { cn } from '@/lib/utils/common';
 
 export type MiniTrackerActivity = Pick<Activity, 'id' | 'name' | 'icon'> & {
   colorVars: CSSProperties;
-};
-
-const RunTime = () => {
-  const [hours, minutes, seconds] = useCalculateTimeValues(
-    useRunningActivitySeconds(),
-  );
-
-  return (
-    <span
-      className="text-lg font-light tabular-nums leading-tight text-primary"
-      suppressHydrationWarning
-    >
-      {`${hours}:${minutes}:${seconds}`}
-    </span>
-  );
-};
-
-// Full name in a tooltip, only when it doesn't fit: on hover, focus or tap
-const ActivityName = ({ name }: { name: string }) => {
-  const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>();
-  const [open, setOpen] = useState(false);
-
-  const handleTap = (event: MouseEvent) => {
-    event.preventDefault();
-    setOpen((open) => !open);
-  };
-
-  return (
-    <TooltipProvider delayDuration={300}>
-      <Tooltip open={open && isTruncated} onOpenChange={setOpen}>
-        <TooltipTrigger asChild>
-          <span
-            ref={ref}
-            className="truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            tabIndex={isTruncated ? 0 : undefined}
-            onPointerDown={(event) => event.preventDefault()}
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={handleTap}
-          >
-            {name}
-          </span>
-        </TooltipTrigger>
-        <TooltipContent
-          side="top"
-          align="start"
-          className="max-w-72 break-words"
-          // A tap on the name is outside the tooltip; it must only toggle it
-          onPointerDownOutside={(event) => {
-            if (ref.current?.contains(event.target as Node)) {
-              event.preventDefault();
-            }
-          }}
-        >
-          {name}
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
-  );
 };
 
 // The running timer on pages other than the dashboard, which shows it itself
@@ -112,10 +49,10 @@ export const MiniTracker = ({
         />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex items-center gap-1.5 text-[15px] font-bold leading-tight">
-            <span className="h-[7px] w-[7px] flex-none animate-pulse rounded-full bg-accent motion-reduce:animate-none" />
+            <LiveDot />
             <ActivityName name={activity.name} />
           </span>
-          <RunTime />
+          <RunTime className="text-lg leading-tight" />
         </span>
       </div>
       <Button

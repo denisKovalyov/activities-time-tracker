@@ -5,8 +5,10 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useOptimistic,
+  useState,
   useTransition,
 } from 'react';
 import { useRouter } from 'next/navigation';
@@ -14,7 +16,7 @@ import { useRouter } from 'next/navigation';
 import { startTimer, stopTimer } from '@/lib/actions/timer';
 import type { ActionResult } from '@/lib/actions/utils/result';
 import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
-import type { RunningTimer, TimeTotals } from '@/lib/types';
+import type { RunningTimer, StoppedTimer, TimeTotals } from '@/lib/types';
 import { toast } from '@/ui/hooks/use-toast';
 import { useNow } from '@/ui/timer/use-now';
 import {
@@ -36,15 +38,17 @@ const TimerContext = createContext<TimerContextValue | null>(null);
 
 const showError = (title: string) => toast({ title, variant: 'destructive' });
 
-// `timer` and `totals` come from the server. A click updates the state
+// `timer`, `lastStopped` and `totals` come from the server. A click updates the state
 // optimistically until the completion of the action and re-rendering with fresh data.
 export const TimerProvider = ({
   timer,
+  lastStopped = null,
   totals,
   totalsCountedAt,
   children,
 }: {
   timer: RunningTimer | null;
+  lastStopped?: StoppedTimer | null;
   totals: TimeTotals;
   totalsCountedAt: number;
   children: ReactNode;
@@ -55,8 +59,12 @@ export const TimerProvider = ({
       currentRunStartedAt: timer?.startedAt.getTime() ?? null,
       totals,
       totalsCountedAt,
+      lastStopped: lastStopped && {
+        activityId: lastStopped.activityId,
+        at: lastStopped.stoppedAt.getTime(),
+      },
     }),
-    [timer, totals, totalsCountedAt],
+    [timer, lastStopped, totals, totalsCountedAt],
   );
   const [state, updateOptimistically] = useOptimistic(
     serverState,
@@ -137,6 +145,30 @@ export const useTotalSeconds = () => {
   const { state } = useTimerContext();
   const now = useNow(state.activeId !== null);
   return getTotalSeconds(state, now);
+};
+
+const MINUTE_CLOCK_MS = 30_000;
+
+// The latest stopped run while nothing runs, and the time (ms) to measure
+// "N min ago" from. It only needs minutes, so it doesn't use the fast clock;
+// on the server and during hydration it's when the totals were counted.
+export const useLastStopped = () => {
+  const { state } = useTimerContext();
+  const idle = state.activeId === null;
+  const [now, setNow] = useState(state.totalsCountedAt);
+
+  useEffect(() => {
+    if (!idle) return;
+    const update = () => setNow(Date.now());
+    const timeoutId = setTimeout(update);
+    const intervalId = setInterval(update, MINUTE_CLOCK_MS);
+    return () => {
+      clearTimeout(timeoutId);
+      clearInterval(intervalId);
+    };
+  }, [idle]);
+
+  return { lastStopped: idle ? state.lastStopped : null, now };
 };
 
 // Length of the current run in seconds
