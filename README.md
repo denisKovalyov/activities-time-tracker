@@ -1,33 +1,86 @@
-# activities-time-tracker
+<div align="center">
+  <img src="public/logo.svg" alt="Activities Time Tracker logo" width="120" />
 
-Web application to track time spent on various activities
+  <h1>Activities Time Tracker</h1>
 
-## Tests
+  <p>Track how much time you spend on your activities, with one click.</p>
 
-```sh
-npm test                         # unit tests, no database needed
-npm run test:integration:docker  # integration tests in Docker
+  <p><a href="https://activities-time-tracker.pp.ua"><strong>Live demo →</strong></a></p>
+</div>
+
+## About
+
+Create activities with a name, color and icon, start a timer on one of them, and
+switch between them as your day goes. The app keeps the totals for today and
+shows charts for the day, the last 7 days, the week and the month.
+
+- **One-click timer.** Starting an activity stops the running one at the same
+  moment, so time is never counted twice. The UI updates instantly while the
+  server saves the change.
+- **Statistics.** Charts per day, last 7 days, week and month, including the
+  timer that is still running.
+- **Activities.** Name, color and icon, search, drag-and-drop reordering.
+- **Accounts.** Sign up with email and password (with email verification) or
+  with Google, reset a forgotten password, change your name and password,
+  delete the account with all its data.
+- **Time zones.** Days follow the user's time zone, so "today" always means the
+  user's today.
+- **Responsive.** Works on desktop and mobile, with light and dark themes that follow the system.
+
+## Tech stack
+
+| Area      | Tools                                                                                  |
+| --------- | -------------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, server actions), React 19, TypeScript    |
+| UI        | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) on Radix UI, Recharts, Phosphor Icons |
+| Forms     | React Hook Form, Zod (the same schemas validate on the client and the server)          |
+| Data      | PostgreSQL via `@vercel/postgres`, raw SQL, no ORM                                     |
+| Auth      | Auth.js (NextAuth v5): email and password with bcrypt, Google OAuth                    |
+| Email     | React Email templates, sent with Brevo                                                 |
+| Testing   | Vitest, Testing Library, integration tests against a real Postgres                     |
+| Tooling   | ESLint, Prettier, Husky with lint-staged, GitHub Actions CI, Vercel                    |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser<br/>client components,<br/>optimistic UI"]
+    Proxy["proxy.ts<br/>route protection"]
+    Pages["Server components<br/>(app/)"]
+    Actions["Server actions<br/>(lib/actions)<br/>session user, Zod"]
+    DB["DB layer<br/>(lib/db)<br/>raw SQL, transactions"]
+    PG[("PostgreSQL")]
+    Email["Brevo<br/>email"]
+
+    Browser --> Proxy --> Pages
+    Browser -- "mutations" --> Actions
+    Pages -- "reads" --> DB
+    Actions --> DB --> PG
+    Actions --> Email
 ```
 
-### Integration tests
+- **Pages** are server components. They read the user and their time zone,
+  query the database and pass the data to client components.
+- **Server actions** are the only way the client changes data. They take the
+  user from the session (never from arguments), validate input with Zod, call
+  the DB layer and revalidate the pages that show the data.
+- **The DB layer** holds all SQL. Writes that must not race for one user run in
+  a transaction that locks the user row; reads that must agree with each other
+  run in one repeatable-read snapshot.
 
-They test the data layer (`src/lib/db`) against a real Postgres. The tests
-drop and recreate all tables, so they refuse to run against anything but a
-database on `localhost`.
+### A few details worth a look
 
-`npm run test:integration:docker` needs a running Docker. It starts Postgres 16
-in a container on port 54329, runs the tests and removes the container, also
-when the tests fail.
+- **Accurate timer.** The stop time is the moment of the click, not the moment
+  the request reaches the database. Totals keep fractions of a second all the
+  way to the UI and are rounded once, when shown, so the timer never lags.
+- **Time zones in SQL.** Days are `YYYY-MM-DD` strings in the user's time zone,
+  and SQL turns them into exact boundaries, splitting entries that run past
+  midnight between the two days.
+- **Optimistic UI.** Starting, stopping and reordering update the screen
+  immediately with `useOptimistic` and roll back if the server fails.
+- **Safe auth tokens.** Email verification and password reset tokens are stored
+  hashed, expire, and work only once.
 
-To run the tests several times against the same container:
+## Development
 
-```sh
-npm run db:test:start      # start Postgres
-npm run test:integration   # run as often as needed
-npm run db:test:stop       # stop and remove the container
-```
-
-To use another local database, set `TEST_DATABASE_URL` (by default
-`postgres://postgres@localhost:54329/postgres`).
-
-In CI the tests run against a Postgres service container.
+Setup, scripts and tests are described in [DEVELOPMENT.md](DEVELOPMENT.md).

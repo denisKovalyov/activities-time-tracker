@@ -1,0 +1,68 @@
+# Development
+
+## Prerequisites
+
+- Node.js 22
+- A PostgreSQL database (for example [Neon](https://neon.tech) or Vercel
+  Postgres)
+- Docker, only for the integration tests
+
+## Setup
+
+```sh
+npm install
+cp .env.example .env   # then fill in the values
+npm run db:setup       # create the tables
+npm run dev            # http://localhost:4000
+```
+
+The essential variables are `POSTGRES_URL` and `AUTH_SECRET`
+(`openssl rand -base64 32`). Google sign-in needs `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET`. Outside production, emails are not sent but printed to
+the server console, so you can follow the verification and reset links locally.
+
+## Scripts
+
+```sh
+npm run dev               # dev server on http://localhost:4000
+npm run build             # production build
+npm run lint              # ESLint
+npm run prettier:check    # formatting check (npm run prettier writes)
+npm run typecheck         # TypeScript
+npm run db:setup          # create the tables
+npm run db:restart        # drop and recreate everything
+```
+
+## Tests
+
+```sh
+npm test                         # unit tests, no database needed
+npm run test:integration:docker  # integration tests in Docker
+```
+
+Unit tests cover the timer state, reordering, statistics, date handling and
+hooks. A pre-commit hook runs lint, formatting, type and unit test checks, and
+CI runs the same checks plus the integration tests.
+
+### Integration tests
+
+They test the data layer (`src/lib/db`) against a real Postgres. The tests
+drop and recreate all tables, so they refuse to run against anything but a
+database on `localhost`.
+
+`npm run test:integration:docker` needs a running Docker. It starts Postgres 16
+in a container on port 54329, runs the tests and removes the container, also
+when the tests fail.
+
+To run the tests several times against the same container:
+
+```sh
+npm run db:test:start      # start Postgres
+npm run test:integration   # run as often as needed
+npm run db:test:stop       # stop and remove the container
+```
+
+To use another local database, set `TEST_DATABASE_URL` (by default
+`postgres://postgres@localhost:54329/postgres`).
+
+In CI the tests run against a Postgres service container.
