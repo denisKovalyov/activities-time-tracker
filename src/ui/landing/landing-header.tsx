@@ -5,7 +5,7 @@ import { LinkButton } from '@/ui/landing/link-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export const LandingHeader = () => (
-  <header className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+  <header className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
     <Link
       href={PUBLIC_ROUTES.home}
       className="flex items-center gap-2.5 text-foreground"

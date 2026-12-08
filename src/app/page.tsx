@@ -1,7 +1,7 @@
 import { Hero } from '@/ui/landing/hero';
 import { Steps } from '@/ui/landing/steps';
-import { WeekSection } from '@/ui/landing/week-section';
-import { ClosingSection } from '@/ui/landing/closing-section';
+import { StatsSection } from '@/ui/landing/stats-section';
+import { CTASection } from '@/ui/landing/cta-section';
 import { LandingFooter } from '@/ui/landing/landing-footer';
 
 export default function Home() {
@@ -10,8 +10,8 @@ export default function Home() {
       <main>
         <Hero />
         <Steps />
-        <WeekSection />
-        <ClosingSection />
+        <StatsSection />
+        <CTASection />
       </main>
       <LandingFooter />
     </>

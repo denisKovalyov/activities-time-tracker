@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils/common';
 const VARIANTS = {
   primary: 'bg-accent text-accent-foreground hover:brightness-110',
   ghost:
-    'border-[1.5px] border-foreground/35 bg-background/35 text-foreground hover:border-foreground',
+    'border-1.5 border-foreground/35 bg-background/35 text-foreground hover:border-foreground',
 };
 
 export const LinkButton = ({
@@ -21,7 +21,7 @@ export const LinkButton = ({
   <Link
     className={cn(
       'inline-flex items-center justify-center rounded-full font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-      size === 'sm' ? 'min-h-11 px-5 text-base' : 'min-h-12 px-6 text-[17px]',
+      size === 'sm' ? 'min-h-11 px-5 text-base' : 'min-h-12 px-6 text-lg',
       VARIANTS[variant],
       className,
     )}

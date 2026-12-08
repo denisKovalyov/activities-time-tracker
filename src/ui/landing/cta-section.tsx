@@ -1,6 +1,6 @@
 import { DemoClock } from '@/ui/landing/demo-clock';
 import { LinkButton } from '@/ui/landing/link-button';
-import { WeekBars } from '@/ui/landing/week-section';
+import { WeekBars } from '@/ui/landing/stats-section';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 const ACTIVITIES = [
@@ -11,7 +11,7 @@ const ACTIVITIES = [
 
 const TOTALS = [
   { name: 'Deep work', time: '9 h 05', color: '#EF5B3A' },
-  { name: 'Cycling', time: '4 h 50', color: '#F5B841' },
+  { name: 'Commute', time: '4 h 50', color: '#F5B841' },
   { name: 'Reading', time: '3 h 15', color: '#8FC1D4' },
 ];
 
@@ -51,9 +51,9 @@ const Phone = () => (
       </span>
     </div>
     <div className="flex flex-col gap-1.5 px-2">
-      <div className={`${row} border-[1.5px] border-accent p-2`}>
+      <div className={`${row} border-1.5 border-accent p-2`}>
         <span className="h-5 w-5 shrink-0 rounded-md bg-accent" />
-        <span className="flex-1 truncate text-xs font-bold">Cycling</span>
+        <span className="flex-1 truncate text-xs font-bold">Commute</span>
         <span className="text-xs text-primary">
           <DemoClock startSeconds={2533} />
         </span>
@@ -74,14 +74,14 @@ const Phone = () => (
   </div>
 );
 
-export const ClosingSection = () => (
+export const CTASection = () => (
   <section className="border-t border-border bg-card">
-    <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-14 px-5 py-24 text-center sm:px-8 lg:flex-row lg:text-left">
+    <div className="mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24 text-center sm:px-8 lg:flex-row lg:text-left">
       <div className="flex min-w-0 flex-col items-center gap-6 lg:flex-1 lg:items-start">
         <h2 className="m-0 text-[clamp(40px,5.4vw,72px)] leading-[1.02]">
           Every minute, in motion.
         </h2>
-        <p className="max-w-[440px] text-lg leading-relaxed text-muted-foreground">
+        <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
           Start the timer on your laptop, stop it from your phone on the way
           home. Your day stays in one place.
         </p>
@@ -90,7 +90,7 @@ export const ClosingSection = () => (
         </LinkButton>
       </div>
       <div
-        className="relative w-full min-w-0 max-w-[640px] pb-12 pr-[8%] text-left lg:flex-[1_1_520px]"
+        className="relative w-full min-w-0 max-w-2xl pb-12 pr-[8%] text-left lg:flex-[1_1_520px]"
         aria-hidden="true"
       >
         <Tablet />

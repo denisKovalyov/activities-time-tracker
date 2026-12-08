@@ -17,29 +17,29 @@ const Step = ({
   children: ReactNode;
 }) => (
   <li className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
-    <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-card text-[17px] font-extrabold text-primary">
+    <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-card text-base font-extrabold text-primary">
       {number}
     </span>
     <h3 className="m-0 text-2xl">{title}</h3>
-    <p className="text-[17px] leading-relaxed text-muted-foreground">{text}</p>
+    <p className="text-base leading-relaxed text-muted-foreground">{text}</p>
     {children}
   </li>
 );
 
 const authLink =
-  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-border text-[15px] transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-border text-sm transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 const chip =
-  'rounded-full border border-border bg-background px-3.5 py-2 text-[15px]';
+  'rounded-full border border-border bg-background px-3.5 py-2 text-sm';
 
 export const Steps = () => (
   <section className="border-y border-border bg-card">
-    <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-5 py-24 sm:px-8">
+    <div className="mx-auto flex max-w-content flex-col gap-14 px-5 py-24 sm:px-8">
       <div className="flex flex-col items-center gap-3.5 text-center md:items-start md:text-left">
         <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-tight">
           Set up in a minute.
         </h2>
-        <p className="max-w-[560px] text-lg leading-relaxed text-muted-foreground">
+        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
           No templates, no onboarding tour. Three short steps and the clock is
           yours.
         </p>
@@ -55,7 +55,7 @@ export const Steps = () => (
             title="Sign up"
             text="With email or Google. Nothing to install, works on your phone too."
           >
-            <div className="flex w-full max-w-[300px] flex-col gap-2 pt-2">
+            <div className="flex w-full max-w-xs flex-col gap-2 pt-2">
               <Link
                 href={PUBLIC_ROUTES.signUp}
                 className={`${authLink} bg-background font-semibold`}
@@ -94,13 +94,13 @@ export const Steps = () => (
             text="One timer at a time. Starting another stops the first, so nothing overlaps."
           >
             <div
-              className="flex w-full max-w-[360px] items-center gap-3.5 rounded-2xl border-[1.5px] border-accent bg-background px-4 py-3.5 text-left md:max-w-none"
+              className="flex w-full max-w-sm items-center gap-3.5 rounded-2xl border-1.5 border-accent bg-background px-4 py-3.5 text-left md:max-w-none"
               aria-hidden="true"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent">
                 <span className="h-2.5 w-2.5 rounded-sm bg-accent-foreground" />
               </span>
-              <span className="flex-1 text-[17px] font-semibold">Reading</span>
+              <span className="flex-1 text-base font-semibold">Reading</span>
               <span className="text-xl text-primary">
                 <DemoClock startSeconds={833} showHours={false} />
               </span>

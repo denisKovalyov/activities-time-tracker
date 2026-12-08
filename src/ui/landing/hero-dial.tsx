@@ -22,7 +22,7 @@ const TRAILS = [
 ];
 
 export const HeroDial = () => (
-  <div className="relative mx-auto aspect-square w-full max-w-[420px]">
+  <div className="relative aspect-square w-full">
     <svg
       viewBox="0 0 520 520"
       className="absolute inset-0 h-full w-full"
@@ -74,12 +74,12 @@ export const HeroDial = () => (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
       <span className="inline-flex items-center gap-2 text-base text-foreground/80">
         <span className="h-2 w-2 rounded-full bg-accent" />
-        Cycling
+        Commute
       </span>
       <span className="text-[clamp(36px,4vw,52px)] font-light leading-tight text-accent">
         <DemoClock startSeconds={2533} />
       </span>
-      <span className="text-[15px] text-foreground/80">Today 3 h 12 min</span>
+      <span className="text-sm text-foreground/80">Today 3 h 12 min</span>
     </div>
   </div>
 );

@@ -23,6 +23,12 @@ const config = {
       },
     },
     extend: {
+      maxWidth: {
+        content: '1240px',
+      },
+      borderWidth: {
+        1.5: '1.5px',
+      },
       fontFamily: {
         sans: ['var(--font-overpass)', 'system-ui', 'sans-serif'],
       },

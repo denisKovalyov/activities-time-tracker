@@ -2,6 +2,10 @@ import { useId } from 'react';
 
 import { cn } from '@/lib/utils/common';
 
+// Hidden before and after the intro, and when motion is reduced
+const INTRO_HAND =
+  'animate-logo-intro-hand motion-reduce:animate-none motion-reduce:opacity-0';
+
 // `animate`: a running stopwatch (loader). `intro`: plays once, from play to
 // a running stopwatch and back to play.
 export const Logo = ({
@@ -14,8 +18,6 @@ export const Logo = ({
   className?: string;
 }) => {
   const trailId = useId();
-  const introClass = (name: string) =>
-    intro && cn(name, 'motion-reduce:animate-none');
 
   return (
     <svg
@@ -49,7 +51,7 @@ export const Logo = ({
           'origin-[24px_27px]',
           animate &&
             'animate-[spin_1.6s_linear_infinite] motion-reduce:animate-none',
-          introClass('animate-logo-intro-sweep'),
+          intro && 'animate-logo-intro-sweep motion-reduce:animate-none',
         )}
       >
         <circle
@@ -72,10 +74,7 @@ export const Logo = ({
             stroke="currentColor"
             strokeWidth="3.5"
             strokeLinecap="round"
-            className={cn(
-              introClass('animate-logo-intro-hand'),
-              intro && 'motion-reduce:opacity-0',
-            )}
+            className={intro ? INTRO_HAND : undefined}
           />
         )}
       </g>
@@ -85,10 +84,7 @@ export const Logo = ({
           cy="27"
           r="3"
           fill="currentColor"
-          className={cn(
-            introClass('animate-logo-intro-hand'),
-            intro && 'motion-reduce:opacity-0',
-          )}
+          className={intro ? INTRO_HAND : undefined}
         />
       )}
       {!animate && (
@@ -100,7 +96,7 @@ export const Logo = ({
           strokeLinejoin="round"
           className={cn(
             'origin-[25px_27px]',
-            introClass('animate-logo-intro-play'),
+            intro && 'animate-logo-intro-play motion-reduce:animate-none',
           )}
         />
       )}

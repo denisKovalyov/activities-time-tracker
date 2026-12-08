@@ -17,13 +17,13 @@ export const WeekBars = ({ className }: { className?: string }) => (
   </div>
 );
 
-export const WeekSection = () => (
-  <section className="mx-auto flex max-w-[1240px] flex-col items-center gap-12 px-5 py-24 text-center sm:px-8 md:flex-row md:text-left">
+export const StatsSection = () => (
+  <section className="mx-auto flex max-w-content flex-col items-center gap-12 px-5 py-24 text-center sm:px-8 md:flex-row md:text-left">
     <div className="flex min-w-0 flex-col items-center gap-4 md:flex-1 md:items-start">
       <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-tight">
         Then look back at the week.
       </h2>
-      <p className="max-w-[460px] text-lg leading-relaxed text-muted-foreground">
+      <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
         Totals per day and per activity, split correctly at midnight in your
         time zone. Spot the days that slipped and the habits that stuck.
       </p>

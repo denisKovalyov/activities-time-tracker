@@ -3,11 +3,18 @@ import Link from 'next/link';
 import { Logo } from '@/ui/common/logo';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
+const FOOTER_LINKS = [
+  { name: 'Sign in', href: PUBLIC_ROUTES.signIn },
+  { name: 'Sign up', href: PUBLIC_ROUTES.signUp },
+  { name: 'Privacy policy', href: PUBLIC_ROUTES.privacyPolicy },
+  { name: 'Support', href: `mailto:${process.env.APP_SUPPORT_EMAIL}` },
+];
+
 const link = 'text-muted-foreground hover:text-foreground';
 
 export const LandingFooter = () => (
   <footer className="border-t border-border bg-background">
-    <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-sm text-muted-foreground sm:px-8">
+    <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-sm text-muted-foreground sm:px-8">
       <div className="flex items-center gap-2.5 text-foreground">
         <span className="h-6">
           <Logo />
@@ -18,18 +25,11 @@ export const LandingFooter = () => (
         </span>
       </div>
       <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-        <Link href={PUBLIC_ROUTES.signIn} className={link}>
-          Sign in
-        </Link>
-        <Link href={PUBLIC_ROUTES.signUp} className={link}>
-          Sign up
-        </Link>
-        <Link href={PUBLIC_ROUTES.privacyPolicy} className={link}>
-          Privacy policy
-        </Link>
-        <a href={`mailto:${process.env.APP_SUPPORT_EMAIL}`} className={link}>
-          Support
-        </a>
+        {FOOTER_LINKS.map(({ name, href }) => (
+          <Link key={name} href={href} className={link}>
+            {name}
+          </Link>
+        ))}
       </nav>
       <span>
         Photo by{' '}
