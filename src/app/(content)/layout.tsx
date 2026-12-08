@@ -76,7 +76,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
               <Logo />
             </Link>
             <PageName className="flex-1 truncate text-[22px] leading-tight" />
-            <SignOutIconButton />
+            <SignOutIconButton variant="outline" />
           </header>
 
           <main className="flex-1 overflow-auto px-4 pb-4 pt-2 md:px-10 md:pb-12 md:pt-8">
