@@ -15,7 +15,7 @@ const ToastViewport = ({
 }: React.ComponentProps<typeof ToastPrimitives.Viewport>) => (
   <ToastPrimitives.Viewport
     className={cn(
-      'fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]',
+      'fixed top-14 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 md:bottom-0 md:right-0 md:top-auto md:max-w-[420px] md:flex-col',
       className,
     )}
     {...props}
@@ -23,15 +23,14 @@ const ToastViewport = ({
 );
 
 const toastVariants = cva(
-  'opacity-80 pointer-events-auto relative flex w-full items-center justify-between space-x-2 overflow-hidden rounded-md border p-4 pr-6 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full',
+  'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-[14px] border bg-popover p-3 pr-11 text-[15px] font-semibold text-popover-foreground shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:md:slide-in-from-bottom-full',
   {
     variants: {
       variant: {
-        default: 'border bg-background text-foreground',
-        success:
-          'border-success bg-success text-success-foreground [&>.close-button:hover]:opacity-50',
+        default: '',
+        success: '[&_.toast-tile]:bg-success/15 [&_.toast-tile]:text-success',
         destructive:
-          'border-destructive bg-destructive text-destructive-foreground [&>.close-button:hover]:opacity-50',
+          '[&_.toast-tile]:bg-destructive/15 [&_.toast-tile]:text-destructive',
       },
     },
     defaultVariants: {
@@ -73,13 +72,14 @@ const ToastClose = ({
 }: React.ComponentProps<typeof ToastPrimitives.Close>) => (
   <ToastPrimitives.Close
     className={cn(
-      'close-button absolute right-1 top-1 rounded-md p-1 transition-colors focus:outline-none',
+      'absolute right-2 top-1/2 inline-flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-active hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
       className,
     )}
     toast-close=""
     {...props}
   >
     <X className="h-4 w-4" />
+    <span className="sr-only">Close</span>
   </ToastPrimitives.Close>
 );
 
@@ -88,7 +88,7 @@ const ToastTitle = ({
   ...props
 }: React.ComponentProps<typeof ToastPrimitives.Title>) => (
   <ToastPrimitives.Title
-    className={cn('text-sm font-semibold [&+div]:text-xs', className)}
+    className={cn('[&+div]:text-sm', className)}
     {...props}
   />
 );
@@ -98,7 +98,7 @@ const ToastDescription = ({
   ...props
 }: React.ComponentProps<typeof ToastPrimitives.Description>) => (
   <ToastPrimitives.Description
-    className={cn('text-sm opacity-90', className)}
+    className={cn('text-sm font-normal text-muted-foreground', className)}
     {...props}
   />
 );
