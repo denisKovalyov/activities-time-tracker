@@ -11,7 +11,7 @@ const ACTIVITIES = [
 
 const TOTALS = [
   { name: 'Deep work', time: '9 h 05', color: '#EF5B3A' },
-  { name: 'Commute', time: '4 h 50', color: '#F5B841' },
+  { name: 'Way home', time: '4 h 50', color: '#F5B841' },
   { name: 'Reading', time: '3 h 15', color: '#8FC1D4' },
 ];
 
@@ -53,7 +53,7 @@ const Phone = () => (
     <div className="flex flex-col gap-1.5 px-2">
       <div className={`${row} border-1.5 border-accent p-2`}>
         <span className="h-5 w-5 shrink-0 rounded-md bg-accent" />
-        <span className="flex-1 truncate text-xs font-bold">Commute</span>
+        <span className="flex-1 truncate text-xs font-bold">Way home</span>
         <span className="text-xs text-primary">
           <DemoClock startSeconds={2533} />
         </span>

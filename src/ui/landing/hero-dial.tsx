@@ -74,7 +74,7 @@ export const HeroDial = () => (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
       <span className="inline-flex items-center gap-2 text-base text-foreground/80">
         <span className="h-2 w-2 rounded-full bg-accent" />
-        Commute
+        Way home
       </span>
       <span className="text-[clamp(36px,4vw,52px)] font-light leading-tight text-accent">
         <DemoClock startSeconds={2533} />
