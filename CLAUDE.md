@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev                      # dev server on http://localhost:4000
 npm run lint                     # eslint
 npm run prettier:check           # formatting check (npm run prettier writes)
-npm run typecheck                # tsc --noEmit
+npm run typecheck                # next typegen + tsc --noEmit
 npm test                         # unit tests (vitest), no database
 npm run test:integration:docker  # src/lib/db against Postgres 16 in Docker
 ```
