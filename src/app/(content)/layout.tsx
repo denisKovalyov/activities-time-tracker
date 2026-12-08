@@ -6,8 +6,7 @@ import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { BarMiniPlayer, SidebarMiniPlayer } from '@/ui/layout/mini-player';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
 import { PageName } from '@/ui/layout/page-name';
-import { UserBlock } from '@/ui/layout/user-block';
-import { UserMenu } from '@/ui/layout/user-menu';
+import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndTotals } from '@/lib/db/time-entries';
@@ -77,7 +76,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
               <Logo />
             </Link>
             <PageName className="flex-1 truncate text-[22px] leading-tight" />
-            <UserMenu name={user.name} email={user.email} />
+            <SignOutIconButton />
           </header>
 
           <main className="flex-1 overflow-auto px-4 pb-4 pt-2 md:px-10 md:pb-12 md:pt-8">
