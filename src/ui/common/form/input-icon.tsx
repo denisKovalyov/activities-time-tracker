@@ -18,12 +18,12 @@ const InputIcon = ({
 }: InputIconProps) => {
   return (
     <div className="relative">
-      <Input className={cn('pr-9', className)} {...props} autoComplete="off" />
+      <Input className={cn('pr-11', className)} {...props} autoComplete="off" />
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className={cn('absolute right-0 top-0', {
+        className={cn('absolute right-1 top-1', {
           'pointer-events-none': !onButtonClick,
         })}
         onClick={onButtonClick}

@@ -15,7 +15,6 @@ export const PlayPauseButton = ({
 
   return (
     <Button
-      variant="accent"
       size="icon"
       className={cn('rounded-full', className)}
       onClick={onClick}

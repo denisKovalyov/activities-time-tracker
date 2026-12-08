@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils/common';
 const Card = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div
     className={cn(
-      'rounded-md border bg-card text-card-foreground shadow',
+      'rounded-card border bg-card text-card-foreground',
       className,
     )}
     {...props}
@@ -18,7 +18,7 @@ const CardHeader = ({ className, ...props }: React.ComponentProps<'div'>) => (
 
 const CardTitle = ({ className, ...props }: React.ComponentProps<'h3'>) => (
   <h3
-    className={cn('font-semibold leading-none tracking-tight', className)}
+    className={cn('text-lg font-extrabold leading-tight', className)}
     {...props}
   />
 );

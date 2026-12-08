@@ -36,6 +36,8 @@ const config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        raised: 'hsl(var(--raised))',
+        active: 'hsl(var(--active))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
@@ -83,6 +85,10 @@ const config = {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+        card: '1.125rem',
+      },
+      boxShadow: {
+        dialog: '0 30px 80px -30px rgb(0 0 0 / 0.6)',
       },
       animation: {
         'bounce-finished': 'bounce 1s cubic-bezier(0.25, 1, 0.5, 1)',

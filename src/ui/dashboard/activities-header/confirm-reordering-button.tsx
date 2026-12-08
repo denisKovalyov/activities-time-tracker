@@ -16,7 +16,6 @@ export const ConfirmReorderingButton = () => {
 
   return (
     <Button
-      variant="accent"
       className={cn('relative flex-none rounded-full', {
         'animate-fly-in opacity-0': !animationCompleted,
       })}

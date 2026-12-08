@@ -106,7 +106,7 @@ export const FormFieldInput = ({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel className="text-primary">{label}</FormLabel>
+          <FormLabel>{label}</FormLabel>
           <FormControl>{renderInput(field)}</FormControl>
           <FormMessage />
           {description && <FormDescription>{description}</FormDescription>}
