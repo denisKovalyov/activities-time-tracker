@@ -78,13 +78,8 @@ export const NameForm = ({ name }: { name: string }) => {
               showInput
                 ? undefined
                 : () => (
-                    <div
-                      className={cn(
-                        inputStyles,
-                        'block truncate leading-7 opacity-50',
-                      )}
-                    >
-                      {savedName}
+                    <div className={cn(inputStyles, 'items-center opacity-50')}>
+                      <span className="truncate">{savedName}</span>
                     </div>
                   )
             }
@@ -94,7 +89,7 @@ export const NameForm = ({ name }: { name: string }) => {
           <>
             <Button
               type="submit"
-              className="mt-8"
+              className="mt-[22px] h-11"
               loading={isPending}
               disabled={!form.formState.isDirty}
             >
@@ -105,7 +100,7 @@ export const NameForm = ({ name }: { name: string }) => {
                 type="button"
                 variant="outline"
                 size="icon"
-                className="mt-8"
+                className="mt-[22px] h-11 w-11 rounded-xl"
                 aria-label="Cancel"
                 disabled={isPending}
                 onClick={handleCancel}
@@ -119,7 +114,7 @@ export const NameForm = ({ name }: { name: string }) => {
             type="button"
             variant="outline"
             size="icon"
-            className="mt-8"
+            className="mt-[22px] h-11 w-11 rounded-xl"
             aria-label="Edit name"
             onClick={() => setIsEditing(true)}
           >

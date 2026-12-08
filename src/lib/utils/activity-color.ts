@@ -43,7 +43,7 @@ export function mixColors(from: string, to: string, amount: number) {
     .toUpperCase()}`;
 }
 
-export function activityIconColor(color: string, theme: Theme) {
+export function getActivityIconColor(color: string, theme: Theme) {
   const hex = toHex(color);
   const card = CARD[theme];
 
@@ -61,14 +61,14 @@ export function activityIconColor(color: string, theme: Theme) {
 
 // CSS variables for both themes, so the server can render them before the
 // client knows the theme
-export function activityColorVars(color: string) {
+export function getActivityColorVars(color: string) {
   const hex = toHex(color);
   const vars: Record<string, string> = {};
 
   for (const theme of ['dark', 'light'] as const) {
     vars[`--activity-tile-${theme}`] = hex + TILE_ALPHA[theme];
     vars[`--activity-ring-${theme}`] = hex + RING_ALPHA[theme];
-    vars[`--activity-icon-${theme}`] = activityIconColor(hex, theme);
+    vars[`--activity-icon-${theme}`] = getActivityIconColor(hex, theme);
   }
   return vars as CSSProperties;
 }

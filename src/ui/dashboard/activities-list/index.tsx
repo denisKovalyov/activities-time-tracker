@@ -12,27 +12,15 @@ export const ActivitiesList = ({ activities }: { activities: Activity[] }) => {
   const { router, pathname, searchParams, stringifyQueryParams } =
     useNavigation();
   const reorderMode = Boolean(searchParams.get('reorder'));
-  const search = reorderMode
-    ? undefined
-    : searchParams.get('search')?.toLowerCase();
 
   const { activitiesList, isSaving, handleReorder, handleDrop } =
     useActivitiesOrder(activities);
 
-  const visibleActivities = search
-    ? activitiesList.filter(({ name }) => name.toLowerCase().includes(search))
-    : activitiesList;
-
   const handleSwipe = (id: string) => setSwiped(id);
   const handleSwipeCancel = () => setSwiped(() => null);
 
-  // Activities are reordered in the full list, so the search is cleared
-  const handleReorderMode = () => {
-    const params = new URLSearchParams(searchParams);
-    params.delete('search');
-    params.set('reorder', 'true');
-    router.push(`${pathname}?${params}`);
-  };
+  const handleReorderMode = () =>
+    router.push(`${pathname}?${stringifyQueryParams({ reorder: 'true' })}`);
 
   const handleEdit = (id: string) =>
     router.push(`${pathname}?${stringifyQueryParams({ editActivity: id })}`);
@@ -47,7 +35,7 @@ export const ActivitiesList = ({ activities }: { activities: Activity[] }) => {
         values={activitiesList}
         layoutScroll
       >
-        {visibleActivities.map((activity) => (
+        {activitiesList.map((activity) => (
           <ActivityListItem
             key={activity.id}
             activity={activity}

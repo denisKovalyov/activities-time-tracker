@@ -89,6 +89,7 @@ const config = {
       },
       boxShadow: {
         dialog: '0 30px 80px -30px rgb(0 0 0 / 0.6)',
+        running: '0 0 0 4px hsl(var(--accent) / var(--glow-opacity))',
       },
       animation: {
         'bounce-finished': 'bounce 1s cubic-bezier(0.25, 1, 0.5, 1)',
