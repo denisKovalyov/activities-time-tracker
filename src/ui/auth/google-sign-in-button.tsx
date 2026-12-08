@@ -11,7 +11,7 @@ export function GoogleSignInButton() {
       className="w-full dark:text-white"
       loading={pending}
     >
-      <GoogleLogo className="-mt-1 mr-2.5" />
+      <GoogleLogo className="mr-2.5" />
       <span>Sign in with Google</span>
     </Button>
   );

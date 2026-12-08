@@ -27,7 +27,7 @@ const Step = ({
 );
 
 const authLink =
-  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-border text-[15px] leading-none transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-border text-[15px] transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 const chip =
   'rounded-full border border-border bg-background px-3.5 py-2 text-[15px]';
@@ -61,13 +61,13 @@ export const Steps = () => (
                 className={`${authLink} bg-background font-semibold`}
               >
                 <GoogleLogo className="shrink-0" />
-                <span className="pt-0.5">Continue with Google</span>
+                Continue with Google
               </Link>
               <Link
                 href={PUBLIC_ROUTES.signUp}
                 className={`${authLink} text-muted-foreground hover:text-foreground`}
               >
-                <span className="pt-0.5">Sign up with email</span>
+                Sign up with email
               </Link>
             </div>
           </Step>
