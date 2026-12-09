@@ -1,68 +1,99 @@
-import { FormFieldInput } from '@/ui/common/form';
-import { InputIcon } from '@/ui/common/form/input-icon';
-import { Palette } from '@phosphor-icons/react';
-import { HexColorPicker } from 'react-colorful';
-import { getRandomValue } from '@/lib/utils/common';
+'use client';
 
-const BASIC_COLORS = [
-  '#FF5733', // Bright Orange
-  '#33FF57', // Lime Green
-  '#3357FF', // Bright Blue
-  '#FF33A1', // Hot Pink
-  '#33FFF5', // Aqua
-  '#FFB833', // Golden Yellow
-  '#8033FF', // Purple
-  '#33FF83', // Light Green
-  '#FF3333', // Red
-  '#33A1FF', // Sky Blue
-  '#FF7F50', // Coral
-  '#A833FF', // Violet
-  '#FFD633', // Sunflower Yellow
-  '#FF33B8', // Pink
-  '#33FFAD', // Mint Green
+import { HexColorPicker } from 'react-colorful';
+
+import { Input } from '@/ui/common/form/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/ui/common/popover';
+import { getRandomValue } from '@/lib/utils/common';
+import { cn } from '@/lib/utils/common';
+
+// Without "#", like in the form
+const COLORS = [
+  'F5B841',
+  'EF5B3A',
+  'F2A3B3',
+  'B7A6E8',
+  '2D3C92',
+  '8FC1D4',
+  '7FD1A8',
+  '3F8F5A',
+  'F7E36B',
+  '9DB5BC',
 ];
 
-// The color of a new activity, without "#" like in the form
-export const getRandomColor = () => getRandomValue(BASIC_COLORS).slice(1);
+export const getRandomColor = () => getRandomValue(COLORS);
+
+const SWATCH =
+  'h-[34px] w-[34px] rounded-full transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card';
+const SELECTED =
+  'shadow-[0_0_0_3px_hsl(var(--card)),0_0_0_5px_hsl(var(--foreground))]';
 
 export function ColorPicker({
-  name,
-  label,
   value,
-  onColorChange,
+  onChange,
 }: {
-  name: string;
-  label: string;
   value: string;
-  onColorChange: (color: string) => void;
+  onChange: (color: string) => void;
 }) {
-  const selectedColorPicker = value.length === 6 ? value : '';
+  const hex = value.toUpperCase();
+  const isCustom = !COLORS.includes(hex);
 
   return (
-    <>
-      <FormFieldInput
-        name={name}
-        label={label}
-        maxLength={6}
-        allowedSymbols={/^[a-fA-F0-9]*$/}
-        inputComponent={InputIcon}
-        inputProps={{
-          icon: (
-            <Palette
-              size="16"
-              weight="fill"
-              style={{
-                color: value.length === 6 ? `#${value}` : '#000000',
-              }}
-            />
-          ),
-        }}
-      />
-      <HexColorPicker
-        className="hexColorPicker"
-        color={selectedColorPicker}
-        onChange={onColorChange}
-      />
-    </>
+    <div
+      role="radiogroup"
+      aria-label="Colour"
+      className="flex flex-wrap items-center gap-2.5"
+    >
+      {COLORS.map((color) => (
+        <button
+          key={color}
+          type="button"
+          role="radio"
+          aria-checked={hex === color}
+          aria-label={`#${color}`}
+          className={cn(SWATCH, hex === color && SELECTED)}
+          style={{ background: `#${color}` }}
+          onClick={() => onChange(color)}
+        />
+      ))}
+      <Popover>
+        <PopoverTrigger asChild>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={isCustom}
+            aria-label="Custom colour"
+            className={cn(
+              SWATCH,
+              'border-1.5 border-dashed',
+              isCustom && SELECTED,
+            )}
+            style={{
+              background:
+                isCustom && hex.length === 6
+                  ? `#${hex}`
+                  : 'conic-gradient(#EF5B3A, #F5B841, #7FD1A8, #8FC1D4, #B7A6E8, #EF5B3A)',
+            }}
+          />
+        </PopoverTrigger>
+        <PopoverContent align="start" className="flex w-60 flex-col gap-3">
+          <HexColorPicker
+            className="!h-36 !w-full"
+            color={hex.length === 6 ? `#${hex}` : '#000000'}
+            onChange={(color) => onChange(color.slice(1).toUpperCase())}
+          />
+          <Input
+            aria-label="Hex colour"
+            value={hex}
+            maxLength={6}
+            onChange={(event) =>
+              onChange(
+                event.target.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase(),
+              )
+            }
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
   );
 }

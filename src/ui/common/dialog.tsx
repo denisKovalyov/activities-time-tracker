@@ -103,43 +103,6 @@ const DialogDescription = ({
   />
 );
 
-function DialogWrapper({
-  show,
-  onOpenChange,
-  trigger,
-  header,
-  content,
-  subheader,
-  footer,
-  fullScreenMobile = true,
-}: {
-  show: boolean;
-  onOpenChange: (state: boolean) => void;
-  header: React.ReactNode;
-  content: React.ReactNode;
-  trigger?: React.ReactNode;
-  subheader?: React.ReactNode;
-  footer?: React.ReactNode;
-  fullScreenMobile?: boolean;
-}) {
-  return (
-    <Dialog open={show} onOpenChange={onOpenChange}>
-      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent
-        className="sm:max-w-[425px]"
-        fullScreenMobile={fullScreenMobile}
-      >
-        <DialogHeader>
-          <DialogTitle>{header}</DialogTitle>
-          {subheader && <DialogDescription>{subheader}</DialogDescription>}
-        </DialogHeader>
-        {content}
-        {footer && <DialogFooter>{footer}</DialogFooter>}
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 export {
   Dialog,
   DialogPortal,
@@ -151,5 +114,4 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-  DialogWrapper,
 };

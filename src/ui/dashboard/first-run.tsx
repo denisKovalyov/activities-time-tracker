@@ -1,0 +1,89 @@
+'use client';
+
+import { useTransition } from 'react';
+import { Plus } from '@phosphor-icons/react';
+
+import { ActivityTile } from '@/ui/common/activity-tile';
+import { Button } from '@/ui/common/button';
+import { Logo } from '@/ui/common/logo';
+import { useNavigation } from '@/ui/hooks/use-navigation';
+import { toast } from '@/ui/hooks/use-toast';
+import { createActivity } from '@/lib/actions/activities';
+import { requestFailed } from '@/lib/actions/utils/result';
+import { getActivityColorVars } from '@/lib/utils/activity-color';
+
+const STARTERS = [
+  { name: 'Deep work', icon: 'Briefcase', color: 'EF5B3A' },
+  { name: 'Reading', icon: 'BookOpen', color: '8FC1D4' },
+  { name: 'Workout', icon: 'Barbell', color: 'F2A3B3' },
+  { name: 'Learning', icon: 'Pen', color: 'B7A6E8' },
+].map((starter) => ({
+  ...starter,
+  colorVars: getActivityColorVars(starter.color),
+}));
+
+// The dashboard before the first activity
+export const FirstRun = () => {
+  const { router, pathname, stringifyQueryParams } = useNavigation();
+  const [isPending, startTransition] = useTransition();
+
+  const create = ({ name, icon, color }: (typeof STARTERS)[number]) =>
+    startTransition(async () => {
+      const result = await createActivity({ name, icon, color }).catch(() =>
+        requestFailed(),
+      );
+      if (!result.ok) toast({ title: result.message, variant: 'destructive' });
+    });
+
+  return (
+    <section className="flex flex-col items-start gap-5 rounded-card border bg-card p-6 md:p-10">
+      <span className="h-16 w-16 text-muted-foreground">
+        <Logo className="text-muted-foreground" />
+      </span>
+      <div className="flex max-w-xl flex-col gap-2">
+        <h2 className="text-2xl leading-tight md:text-[28px]">
+          Create your first activity
+        </h2>
+        <p className="text-base leading-relaxed text-muted-foreground md:text-[17px]">
+          Name something you spend time on, then press play on it. You can add
+          more any time.
+        </p>
+      </div>
+      <Button
+        size="lg"
+        onClick={() =>
+          router.push(
+            `${pathname}?${stringifyQueryParams({ addActivity: 'true' })}`,
+          )
+        }
+      >
+        <Plus weight="bold" size={16} />
+        New activity
+      </Button>
+      <div className="flex flex-col gap-3 pt-2">
+        <span className="text-sm text-muted-foreground">
+          Or start with one of these:
+        </span>
+        <div className="flex flex-wrap gap-2.5">
+          {STARTERS.map((starter) => (
+            <button
+              key={starter.name}
+              type="button"
+              disabled={isPending}
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              onClick={() => create(starter)}
+            >
+              <ActivityTile
+                icon={starter.icon}
+                colorVars={starter.colorVars}
+                iconSize={20}
+                className="h-9 w-9 rounded-full"
+              />
+              {starter.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

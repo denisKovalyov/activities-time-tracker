@@ -1,145 +1,131 @@
-import React, { useState } from 'react';
-import { useMediaQuery } from 'usehooks-ts';
-import { CaretUpDown } from '@phosphor-icons/react';
+'use client';
 
-import { Button } from '@/ui/common/button';
-import {
-  Command,
-  CommandEmpty,
-  CommandInput,
-  CommandGroup,
-  CommandItem,
-  CommandList,
-} from '@/ui/common/command';
-import { Drawer, DrawerContent, DrawerTrigger } from '@/ui/common/drawer';
-import { Popover, PopoverContent, PopoverTrigger } from '@/ui/common/popover';
+import { type KeyboardEvent, memo, useRef, useState } from 'react';
+import { MagnifyingGlass } from '@phosphor-icons/react';
+
+import { Input } from '@/ui/common/form/input';
 import { Icon, icons as iconsMap } from '@/ui/common/icon';
 import { cn } from '@/lib/utils/common';
 
-const icons: string[] = Object.keys(iconsMap);
+const ICONS = Object.keys(iconsMap);
+
+// "PersonSimpleRun" → "Person simple run"
+const toLabel = (name: string) =>
+  name
+    .replace(/(?<=[a-z0-9])(?=[A-Z])/g, ' ')
+    .replace(/ \w/g, (s) => s.toLowerCase());
+
+const matches = (name: string, query: string) =>
+  name.toLowerCase().includes(query.toLowerCase().replace(/\s+/g, ''));
+
+const ARROWS: Record<string, (columns: number) => number> = {
+  ArrowLeft: () => -1,
+  ArrowRight: () => 1,
+  ArrowUp: (columns) => -columns,
+  ArrowDown: (columns) => columns,
+};
+
+const IconOption = memo(function IconOption({
+  name,
+  selected,
+  focusable,
+  onSelect,
+}: {
+  name: string;
+  selected: boolean;
+  focusable: boolean;
+  onSelect: (name: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      aria-label={toLabel(name)}
+      tabIndex={focusable ? 0 : -1}
+      className={cn(
+        'flex h-12 items-center justify-center rounded-xl border text-foreground transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        selected && 'border-1.5 border-accent bg-active',
+      )}
+      onClick={() => onSelect(name)}
+    >
+      <Icon name={name} size={24} />
+    </button>
+  );
+});
 
 export function IconPicker({
   selected,
   onSelect,
-  className,
+  invalid,
 }: {
   selected: string;
   onSelect: (icon: string) => void;
-  className?: string;
+  invalid?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const isDesktop = useMediaQuery('(min-width: 640px)');
+  const [query, setQuery] = useState('');
+  const grid = useRef<HTMLDivElement>(null);
 
-  const TriggerButton = (
-    <Button
-      variant="outline"
-      className={cn('w-full justify-start px-3', className)}
-    >
-      {selected ? (
-        <>
-          <span className="mr-2">Selected icon:</span>
-          <Icon name={selected} size="18" />
-        </>
-      ) : (
-        <span>Select icon</span>
-      )}
-      <CaretUpDown weight="fill" className="ml-auto" />
-    </Button>
-  );
+  const found = query ? ICONS.filter((name) => matches(name, query)) : ICONS;
+  // Tab reaches the grid once, on the selected icon or the first one
+  const focusable = found.includes(selected) ? selected : found[0];
 
-  if (isDesktop) {
-    return (
-      <Popover open={open} onOpenChange={setOpen} modal>
-        <PopoverTrigger asChild>{TriggerButton}</PopoverTrigger>
-        <PopoverContent className="w-[256px] p-0" align="start" side="top">
-          <IconGrid
-            setOpen={setOpen}
-            onSelect={onSelect}
-            selectedIcon={selected}
-            iconSize="20"
-          />
-        </PopoverContent>
-      </Popover>
-    );
-  }
+  // Arrows move between icons; the column count comes from the layout
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = ARROWS[event.key];
+    const buttons = [...(grid.current?.querySelectorAll('button') ?? [])];
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (!step || index < 0) return;
 
-  return (
-    <Drawer open={open} onOpenChange={setOpen}>
-      <DrawerTrigger asChild>{TriggerButton}</DrawerTrigger>
-      <DrawerContent>
-        <div className="mt-4 border-t">
-          <IconGrid
-            setOpen={setOpen}
-            onSelect={onSelect}
-            selectedIcon={selected}
-            iconSize="26"
-          />
-        </div>
-      </DrawerContent>
-    </Drawer>
-  );
-}
+    const columns = buttons.filter(
+      (button) => button.offsetTop === buttons[0].offsetTop,
+    ).length;
+    const next = buttons[index + step(columns)];
+    if (!next) return;
 
-function IconGrid({
-  setOpen,
-  onSelect,
-  selectedIcon,
-  iconSize,
-}: {
-  setOpen: (open: boolean) => void;
-  onSelect: (icon: string) => void;
-  selectedIcon: string;
-  iconSize: string;
-}) {
-  return (
-    <Command>
-      <CommandInput autoFocus placeholder="Search icon..." />
-      <CommandList>
-        <CommandEmpty>No icons found.</CommandEmpty>
-        <CommandGroup className="[&>div]:flex [&>div]:flex-wrap [&>div]:gap-2 [&>div]:sm:gap-4">
-          {icons.map((name) => (
-            <IconGridItem
-              key={name}
-              name={name}
-              selected={selectedIcon === name}
-              size={iconSize}
-              onSelect={onSelect}
-              setOpen={setOpen}
-            />
-          ))}
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  );
-}
-
-const IconGridItem = React.memo(function IconGridItem({
-  name,
-  size,
-  selected,
-  onSelect,
-  setOpen,
-}: {
-  name: string;
-  size: string;
-  selected: boolean;
-  onSelect: (icon: string) => void;
-  setOpen: (open: boolean) => void;
-}) {
-  const handleSelect = () => {
-    onSelect(name);
-    setOpen(false);
+    event.preventDefault();
+    next.focus();
   };
 
   return (
-    <CommandItem
-      value={name}
-      onSelect={handleSelect}
-      className={cn('cursor-pointer p-2', {
-        'bg-grayColored': selected,
-      })}
-    >
-      <Icon name={name} size={size} />
-    </CommandItem>
+    <div className="flex flex-col gap-2">
+      <div className="relative">
+        <MagnifyingGlass
+          size={16}
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+        />
+        <Input
+          type="search"
+          aria-label="Search icons"
+          placeholder="Search icons"
+          className={cn('pl-10', invalid && 'border-destructive')}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
+      {found.length ? (
+        <div
+          ref={grid}
+          role="radiogroup"
+          aria-label="Icon"
+          className="grid max-h-52 grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5 overflow-y-auto p-0.5 sm:max-h-40"
+          onKeyDown={handleKeyDown}
+        >
+          {found.map((name) => (
+            <IconOption
+              key={name}
+              name={name}
+              selected={name === selected}
+              focusable={name === focusable}
+              onSelect={onSelect}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="py-6 text-center text-sm text-muted-foreground">
+          No icons for “{query}”
+        </p>
+      )}
+    </div>
   );
-});
+}
