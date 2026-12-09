@@ -149,9 +149,9 @@ export const useTotalSeconds = () => {
 
 const MINUTE_CLOCK_MS = 30_000;
 
-// The last stopped run (only while nothing runs) and the current time to
-// show how long ago it stopped. The time starts as `totalsCountedAt`, so the
-// server and the first render in the browser show the same text.
+// The last stopped run if nothing is running. Updates every 30 s to show how
+// long ago it stopped; starts from `totalsCountedAt`, so the server and the
+// browser render the same text.
 export const useLastStopped = () => {
   const { state } = useTimerContext();
   const idle = state.activeId === null;

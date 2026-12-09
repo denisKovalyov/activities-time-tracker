@@ -9,21 +9,21 @@ import {
   ReorderableActivity,
 } from '@/ui/dashboard/activities-list/activity-card';
 import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
-import type { DashboardActivity } from '@/ui/dashboard/types';
+import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 
 export const ActivitiesList = ({
   activities,
   reorderMode,
 }: {
-  activities: DashboardActivity[];
+  activities: ActivityView[];
   reorderMode: boolean;
 }) => {
   const { router, pathname, stringifyQueryParams } = useNavigation();
   const { activitiesList, isSaving, handleReorder, handleDrop } =
     useActivitiesOrder(activities);
 
-  const [actionsFor, setActionsFor] = useState<DashboardActivity | null>(null);
+  const [actionsFor, setActionsFor] = useState<ActivityView | null>(null);
   // The sheet isn't opened by its own trigger, so focus goes back by hand
   const actionsOpener = useRef<HTMLButtonElement | null>(null);
 

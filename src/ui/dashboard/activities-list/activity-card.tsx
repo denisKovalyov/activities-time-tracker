@@ -8,7 +8,7 @@ import { ActivityName } from '@/ui/common/activity-name';
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
 import { ActivityMenu } from '@/ui/dashboard/activities-list/activity-menu';
-import type { DashboardActivity } from '@/ui/dashboard/types';
+import type { ActivityView } from '@/ui/types';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
 import { cn } from '@/lib/utils/common';
@@ -71,7 +71,7 @@ export const ActivityCard = ({
   onRemove,
   onOpenActions,
 }: {
-  activity: DashboardActivity;
+  activity: ActivityView;
   onEdit: () => void;
   onReorder: () => void;
   onRemove: () => void;
@@ -159,7 +159,7 @@ export const ReorderableActivity = ({
   dragDisabled,
   onDrop,
 }: {
-  activity: DashboardActivity;
+  activity: ActivityView;
   dragDisabled: boolean;
   onDrop: () => void;
 }) => {

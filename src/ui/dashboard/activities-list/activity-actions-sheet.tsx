@@ -9,7 +9,7 @@ import {
   DrawerDescription,
   DrawerTitle,
 } from '@/ui/common/drawer';
-import type { DashboardActivity } from '@/ui/dashboard/types';
+import type { ActivityView } from '@/ui/types';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useActivitySeconds } from '@/ui/timer/timer-provider';
 import { cn } from '@/lib/utils/common';
@@ -31,7 +31,7 @@ export const ActivityActionsSheet = ({
   onReorder,
   onRemove,
 }: {
-  activity: DashboardActivity | null;
+  activity: ActivityView | null;
   onClose: () => void;
   onCloseAutoFocus: () => void;
   onEdit: (id: string) => void;

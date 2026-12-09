@@ -1,6 +1,5 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import { Play, Stop } from '@phosphor-icons/react';
 
 import { ActivityName } from '@/ui/common/activity-name';
@@ -9,12 +8,13 @@ import { Button } from '@/ui/common/button';
 import { LiveDot } from '@/ui/common/live-dot';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
-import type { Activity } from '@/lib/types';
+import type { ActivityView } from '@/ui/types';
 import { cn } from '@/lib/utils/common';
 
-export type TrackerActivity = Pick<Activity, 'id' | 'name' | 'icon'> & {
-  colorVars: CSSProperties;
-};
+export type TrackerActivity = Pick<
+  ActivityView,
+  'id' | 'name' | 'icon' | 'colorVars'
+>;
 
 // Sizes of the large tracker, shared with the idle one, so the card keeps
 // its size when a timer starts or stops
