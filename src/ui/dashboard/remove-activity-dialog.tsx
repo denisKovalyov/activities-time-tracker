@@ -5,6 +5,7 @@ import { useTransition } from 'react';
 import { ConfirmDialog } from '@/ui/common/confirm-dialog';
 import { deleteActivity } from '@/lib/actions/activities';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { useUrlDialog } from '@/ui/hooks/use-url-dialog';
 import { toast } from '@/ui/hooks/use-toast';
 import type { Activity } from '@/lib/types';
 
@@ -15,13 +16,11 @@ export const RemoveActivityDialog = ({
 }) => {
   // Pending until the dialog is closed
   const [isPending, startTransition] = useTransition();
-  const { router, pathname, searchParams } = useNavigation();
+  const { searchParams } = useNavigation();
 
   const activityId = searchParams.get('removeActivity');
-  const showDialog = Boolean(activityId);
   const activity = activities.find(({ id }) => id === activityId);
-
-  const redirect = () => router.push(pathname);
+  const { open, close } = useUrlDialog(activityId);
 
   const handleConfirm = () =>
     startTransition(async () => {
@@ -34,15 +33,15 @@ export const RemoveActivityDialog = ({
         variant: result.ok ? 'success' : 'destructive',
       });
 
-      redirect();
+      close();
     });
 
   if (!activity) return;
 
   return (
     <ConfirmDialog
-      open={showDialog}
-      onOpenChange={redirect}
+      open={open}
+      onOpenChange={close}
       title={`Delete “${activity.name}”?`}
       description="All time tracked for it is deleted too."
       confirmLabel="Delete activity"

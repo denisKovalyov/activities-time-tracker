@@ -29,14 +29,15 @@ export const FirstRun = () => {
   const [isPending, startTransition] = useTransition();
   const [creating, setCreating] = useState<string | null>(null);
 
-  const create = ({ name, icon, color }: (typeof STARTERS)[number]) =>
+  const create = ({ name, icon, color }: (typeof STARTERS)[number]) => {
+    setCreating(name);
     startTransition(async () => {
-      setCreating(name);
       const result = await createActivity({ name, icon, color }).catch(() =>
         requestFailed(),
       );
       if (!result.ok) toast({ title: result.message, variant: 'destructive' });
     });
+  };
 
   return (
     <section className="flex flex-col items-start gap-5 rounded-card border bg-card p-6 md:p-10">
@@ -74,7 +75,7 @@ export const FirstRun = () => {
               type="button"
               disabled={isPending}
               aria-busy={creating === starter.name && isPending}
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-busy:opacity-100"
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-busy:opacity-100"
               onClick={() => create(starter)}
             >
               {creating === starter.name && isPending ? (

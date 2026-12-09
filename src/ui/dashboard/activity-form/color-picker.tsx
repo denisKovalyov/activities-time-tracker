@@ -51,7 +51,7 @@ export function ColorPicker({
     <div
       role="radiogroup"
       aria-label="Colour"
-      className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start"
+      className="flex flex-wrap items-center gap-2.5"
     >
       {COLORS.map((color) => (
         <button

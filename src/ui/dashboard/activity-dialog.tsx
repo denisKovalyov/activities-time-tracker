@@ -9,17 +9,18 @@ import {
 } from '@/ui/common/dialog';
 import { ActivityForm } from '@/ui/dashboard/activity-form/activity-form';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { useUrlDialog } from '@/ui/hooks/use-url-dialog';
 import type { Activity } from '@/lib/types';
 
 export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
-  const { router, pathname, searchParams } = useNavigation();
+  const { searchParams } = useNavigation();
 
   const addActivity = searchParams.get('addActivity');
   const editActivityId = searchParams.get('editActivity');
-  const close = () => router.push(pathname);
-
   const editable = activities.find(({ id }) => id === editActivityId);
-  const open = Boolean(addActivity || editable);
+  const { open, close } = useUrlDialog(
+    addActivity ? 'add' : (editable?.id ?? null),
+  );
 
   return (
     <Dialog open={open} onOpenChange={close}>
