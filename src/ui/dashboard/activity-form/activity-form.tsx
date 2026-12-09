@@ -8,6 +8,7 @@ import { ActivitySchema } from '@/lib/validation';
 import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
 import {
+  FormControl,
   FormField,
   FormItem,
   FormLabel,
@@ -145,11 +146,13 @@ export function ActivityForm({
           render={({ fieldState }) => (
             <FormItem>
               <FormLabel>Icon</FormLabel>
-              <IconPicker
-                selected={icon}
-                onSelect={handleIconChange}
-                invalid={Boolean(fieldState.error)}
-              />
+              <FormControl>
+                <IconPicker
+                  selected={icon}
+                  onSelect={handleIconChange}
+                  invalid={Boolean(fieldState.error)}
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
@@ -161,7 +164,9 @@ export function ActivityForm({
           render={() => (
             <FormItem>
               <FormLabel>Colour</FormLabel>
-              <ColorPicker value={color} onChange={handleColorChange} />
+              <FormControl>
+                <ColorPicker value={color} onChange={handleColorChange} />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}

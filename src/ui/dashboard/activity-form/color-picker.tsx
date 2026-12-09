@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type ComponentProps, type KeyboardEvent, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import { Eyedropper } from '@phosphor-icons/react';
 
@@ -30,10 +30,12 @@ const SWATCH =
 const SELECTED =
   'shadow-[0_0_0_3px_hsl(var(--card)),0_0_0_5px_hsl(var(--foreground))]';
 
+// Other props (the label's id, error references) go to the radio group
 export function ColorPicker({
   value,
   onChange,
-}: {
+  ...groupProps
+}: Omit<ComponentProps<'div'>, 'onChange'> & {
   value: string;
   onChange: (color: string) => void;
 }) {
@@ -47,11 +49,31 @@ export function ColorPicker({
     onChange(color);
   };
 
+  // A radio group: one Tab stop, arrows select the previous or next colour
+  const options = [...COLORS, custom];
+  const current = isCustom ? COLORS.length : COLORS.indexOf(hex);
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[
+      event.key
+    ];
+    if (!step) return;
+    event.preventDefault();
+
+    let next = (current + step + options.length) % options.length;
+    if (!options[next]) next = (next + step + options.length) % options.length;
+    onChange(options[next]!);
+    event.currentTarget
+      .querySelectorAll<HTMLButtonElement>('[role="radio"]')
+      [next].focus();
+  };
+
   return (
     <div
+      {...groupProps}
       role="radiogroup"
       aria-label="Colour"
       className="flex flex-wrap items-center gap-2.5"
+      onKeyDown={handleKeyDown}
     >
       {COLORS.map((color) => (
         <button
@@ -60,6 +82,7 @@ export function ColorPicker({
           role="radio"
           aria-checked={hex === color}
           aria-label={`#${color}`}
+          tabIndex={hex === color ? 0 : -1}
           className={cn(SWATCH, hex === color && SELECTED)}
           style={{ background: `#${color}` }}
           onClick={() => onChange(color)}
@@ -72,6 +95,7 @@ export function ColorPicker({
             role="radio"
             aria-checked={isCustom}
             aria-label="Custom colour"
+            tabIndex={isCustom ? 0 : -1}
             className={cn(SWATCH, 'relative', isCustom && SELECTED)}
             style={{
               background:

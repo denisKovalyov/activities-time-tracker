@@ -1,6 +1,12 @@
 'use client';
 
-import { type KeyboardEvent, memo, useRef, useState } from 'react';
+import {
+  type ComponentProps,
+  type KeyboardEvent,
+  memo,
+  useRef,
+  useState,
+} from 'react';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 
 import { Input } from '@/ui/common/form/input';
@@ -42,6 +48,7 @@ const IconOption = memo(function IconOption({
       role="radio"
       aria-checked={selected}
       aria-label={toLabel(name)}
+      data-icon={name}
       tabIndex={focusable ? 0 : -1}
       className={cn(
         'flex h-12 items-center justify-center rounded-xl border text-foreground transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -54,11 +61,13 @@ const IconOption = memo(function IconOption({
   );
 });
 
+// Other props (the label's id, error references) go to the search field
 export function IconPicker({
   selected,
   onSelect,
   invalid,
-}: {
+  ...inputProps
+}: Omit<ComponentProps<'input'>, 'onSelect'> & {
   selected: string;
   onSelect: (icon: string) => void;
   invalid?: boolean;
@@ -70,7 +79,8 @@ export function IconPicker({
   // Tab reaches the grid once, on the selected icon or the first one
   const focusable = found.includes(selected) ? selected : found[0];
 
-  // Arrows move between icons; the column count comes from the layout
+  // Arrows select the next icon, as in a radio group; the column count
+  // comes from the layout
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = ARROWS[event.key];
     const buttons = [...(grid.current?.querySelectorAll('button') ?? [])];
@@ -85,6 +95,7 @@ export function IconPicker({
 
     event.preventDefault();
     next.focus();
+    onSelect(next.dataset.icon!);
   };
 
   return (
@@ -95,12 +106,15 @@ export function IconPicker({
           className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
         />
         <Input
+          {...inputProps}
           type="search"
           aria-label="Search icons"
           placeholder="Search icons"
           className={cn('pl-10', invalid && 'border-destructive')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
+          // Enter in the search must not submit the activity
+          onKeyDown={(event) => event.key === 'Enter' && event.preventDefault()}
         />
       </div>
       {found.length ? (
