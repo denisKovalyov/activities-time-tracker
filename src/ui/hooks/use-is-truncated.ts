@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Whether the element's text is cut off (e.g. by `truncate`), updated when
-// its size changes
-export const useIsTruncated = <T extends HTMLElement>() => {
+// its size or `text` changes
+export const useIsTruncated = <T extends HTMLElement>(text: string) => {
   const ref = useRef<T>(null);
   const [isTruncated, setIsTruncated] = useState(false);
 
@@ -16,7 +16,7 @@ export const useIsTruncated = <T extends HTMLElement>() => {
     observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [text]);
 
   return { ref, isTruncated };
 };

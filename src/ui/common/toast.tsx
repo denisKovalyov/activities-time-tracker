@@ -23,14 +23,15 @@ const ToastViewport = ({
 );
 
 const toastVariants = cva(
-  'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-[14px] border bg-popover p-3 pr-11 text-[15px] font-semibold text-popover-foreground shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:md:slide-in-from-bottom-full',
+  'pointer-events-auto relative flex w-full items-center gap-3 overflow-hidden rounded-[14px] border-1.5 bg-popover p-3 pr-11 text-[15px] font-semibold text-popover-foreground shadow-dialog transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:md:slide-in-from-bottom-full',
   {
     variants: {
       variant: {
         default: '',
-        success: '[&_.toast-tile]:bg-success/15 [&_.toast-tile]:text-success',
+        success:
+          'border-success/60 [&_.toast-tile]:bg-success/15 [&_.toast-tile]:text-success',
         destructive:
-          '[&_.toast-tile]:bg-destructive/15 [&_.toast-tile]:text-destructive',
+          'border-destructive/60 [&_.toast-tile]:bg-destructive/15 [&_.toast-tile]:text-destructive',
       },
     },
     defaultVariants: {

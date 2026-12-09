@@ -312,6 +312,48 @@ describe('dbReadTimerAndTotals', () => {
     });
     expect(totals).toEqual({ [a.id]: 1800 });
   });
+
+  it('reads the latest stopped entry of the user', async () => {
+    const a = await create('A');
+    const b = await create('B');
+    const other = await create('O', otherUserId);
+    await addEntry(a.id, '2026-11-15T08:00:00Z', '2026-11-15T09:00:00Z');
+    await addEntry(b.id, '2026-11-15T09:00:00Z', '2026-11-15T09:30:00Z');
+    await addEntry(a.id, '2026-11-15T10:00:00Z');
+    await addEntry(
+      other.id,
+      '2026-11-15T09:40:00Z',
+      '2026-11-15T09:50:00Z',
+      otherUserId,
+    );
+
+    const { lastStopped } = await dbReadTimerAndTotals(userId, range({}));
+
+    expect(lastStopped).toEqual({
+      activityId: b.id,
+      stoppedAt: at('2026-11-15T09:30:00Z'),
+    });
+  });
+
+  it('picks the later end when stopped entries start at the same time', async () => {
+    const a = await create('A');
+    const b = await create('B');
+    await addEntry(a.id, '2026-11-15T09:00:00Z', '2026-11-15T09:00:00Z');
+    await addEntry(b.id, '2026-11-15T09:00:00Z', '2026-11-15T09:00:03Z');
+
+    const { lastStopped } = await dbReadTimerAndTotals(userId, range({}));
+
+    expect(lastStopped?.activityId).toBe(b.id);
+  });
+
+  it('reads no stopped entry before the first stop', async () => {
+    const a = await create('A');
+    await addEntry(a.id, '2026-11-15T10:00:00Z');
+
+    const { lastStopped } = await dbReadTimerAndTotals(userId, range({}));
+
+    expect(lastStopped).toBeNull();
+  });
 });
 
 describe('dbReadTimerAndStatistics', () => {

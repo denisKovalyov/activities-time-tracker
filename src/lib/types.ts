@@ -39,6 +39,12 @@ export type RunningTimer = {
   startedAt: Date;
 };
 
+// The latest finished entry
+export type StoppedTimer = {
+  activityId: string;
+  stoppedAt: Date;
+};
+
 // Seconds (with fractions) spent per activity id
 export type TimeTotals = Record<string, number>;
 

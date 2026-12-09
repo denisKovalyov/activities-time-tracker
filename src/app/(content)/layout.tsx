@@ -26,7 +26,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const now = new Date();
   const today = toDay(now, timeZone);
 
-  const [user, activities, { timer, totals }] = await Promise.all([
+  const [user, activities, { timer, lastStopped, totals }] = await Promise.all([
     dbGetUserById(userId),
     dbListActivities(userId),
     dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
@@ -43,6 +43,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   return (
     <TimerProvider
       timer={timer}
+      lastStopped={lastStopped}
       totals={totals}
       totalsCountedAt={now.getTime()}
     >
@@ -78,12 +79,11 @@ export default async function Layout({ children }: { children: ReactNode }) {
             >
               <Logo />
             </Link>
-            <PageName className="flex-1 truncate text-[22px] leading-tight" />
+            <PageName className="flex-1 truncate text-[22px] font-extrabold leading-tight" />
             <SignOutIconButton variant="outline" />
           </header>
 
           <main className="flex-1 overflow-auto px-4 pb-4 pt-2 md:px-10 md:pb-12 md:pt-8">
-            <PageName className="mb-7 hidden text-[34px] leading-tight md:block" />
             {children}
           </main>
 

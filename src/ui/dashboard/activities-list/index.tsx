@@ -1,56 +1,84 @@
-import { useState } from 'react';
-import { useNavigation } from '@/ui/hooks/use-navigation';
+'use client';
+
+import { useRef, useState } from 'react';
 import { Reorder } from 'framer-motion';
 
-import { ActivityListItem } from '@/ui/dashboard/activities-list/activity-list-item';
+import { ActivityActionsSheet } from '@/ui/dashboard/activities-list/activity-actions-sheet';
+import {
+  ActivityCard,
+  ReorderableActivity,
+} from '@/ui/dashboard/activities-list/activity-card';
 import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
-import type { Activity } from '@/lib/types';
+import type { ActivityView } from '@/ui/types';
+import { useNavigation } from '@/ui/hooks/use-navigation';
 
-export const ActivitiesList = ({ activities }: { activities: Activity[] }) => {
-  const [swiped, setSwiped] = useState<string | null>(null);
-
-  const { router, pathname, searchParams, stringifyQueryParams } =
-    useNavigation();
-  const reorderMode = Boolean(searchParams.get('reorder'));
-
+export const ActivitiesList = ({
+  activities,
+  reorderMode,
+}: {
+  activities: ActivityView[];
+  reorderMode: boolean;
+}) => {
+  const { router, pathname, stringifyQueryParams } = useNavigation();
   const { activitiesList, isSaving, handleReorder, handleDrop } =
     useActivitiesOrder(activities);
 
-  const handleSwipe = (id: string) => setSwiped(id);
-  const handleSwipeCancel = () => setSwiped(() => null);
+  const [actionsFor, setActionsFor] = useState<ActivityView | null>(null);
+  // The sheet isn't opened by its own trigger, so focus goes back by hand
+  const actionsOpener = useRef<HTMLButtonElement | null>(null);
 
-  const handleReorderMode = () =>
-    router.push(`${pathname}?${stringifyQueryParams({ reorder: 'true' })}`);
+  const open = (param: string, value: string) =>
+    router.push(`${pathname}?${stringifyQueryParams({ [param]: value })}`);
+  const edit = (id: string) => open('editActivity', id);
+  const reorder = () => open('reorder', 'true');
+  const remove = (id: string) => open('removeActivity', id);
 
-  const handleEdit = (id: string) =>
-    router.push(`${pathname}?${stringifyQueryParams({ editActivity: id })}`);
-
-  const handleRemove = (id: string) =>
-    router.push(`${pathname}?${stringifyQueryParams({ removeActivity: id })}`);
-
-  return (
-    <div className="mx-auto mt-4 h-full w-full max-w-3xl overflow-x-hidden">
+  // framer-motion reorders along one axis only, so the grid becomes a column
+  if (reorderMode) {
+    return (
       <Reorder.Group
-        onReorder={handleReorder}
         values={activitiesList}
+        onReorder={handleReorder}
         layoutScroll
+        className="flex max-w-2xl flex-col gap-2"
       >
         {activitiesList.map((activity) => (
-          <ActivityListItem
+          <ReorderableActivity
             key={activity.id}
             activity={activity}
-            swiped={swiped === activity.id}
-            reorderMode={reorderMode}
             dragDisabled={isSaving}
-            onSwipe={handleSwipe}
-            onCancelSwipe={handleSwipeCancel}
-            onEdit={handleEdit}
-            onRemove={handleRemove}
-            onReorder={handleReorderMode}
             onDrop={handleDrop}
           />
         ))}
       </Reorder.Group>
-    </div>
+    );
+  }
+
+  return (
+    <>
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4">
+        {activitiesList.map((activity) => (
+          <ActivityCard
+            key={activity.id}
+            activity={activity}
+            onEdit={() => edit(activity.id)}
+            onReorder={reorder}
+            onRemove={() => remove(activity.id)}
+            onOpenActions={(opener) => {
+              actionsOpener.current = opener;
+              setActionsFor(activity);
+            }}
+          />
+        ))}
+      </ul>
+      <ActivityActionsSheet
+        activity={actionsFor}
+        onClose={() => setActionsFor(null)}
+        onCloseAutoFocus={() => actionsOpener.current?.focus()}
+        onEdit={edit}
+        onReorder={reorder}
+        onRemove={remove}
+      />
+    </>
   );
 };

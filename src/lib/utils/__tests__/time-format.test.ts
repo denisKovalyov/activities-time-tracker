@@ -1,0 +1,34 @@
+import { describe, it, expect } from 'vitest';
+
+import { formatDuration, formatTimeAgo } from '../time-format';
+
+const MINUTE = 60;
+const HOUR = 60 * MINUTE;
+
+describe('time-format', () => {
+  describe('formatDuration', () => {
+    it('shows minutes under an hour', () => {
+      expect(formatDuration(0)).toBe('0 min');
+      expect(formatDuration(5 * MINUTE + 59.9)).toBe('5 min');
+    });
+
+    it('shows hours and padded minutes from an hour', () => {
+      expect(formatDuration(HOUR)).toBe('1 h 00 min');
+      expect(formatDuration(25 * HOUR + 5 * MINUTE)).toBe('25 h 05 min');
+    });
+  });
+
+  describe('formatTimeAgo', () => {
+    it('is "just now" under a minute and for a time in the future', () => {
+      expect(formatTimeAgo(59_999)).toBe('just now');
+      expect(formatTimeAgo(-5000)).toBe('just now');
+    });
+
+    it('counts minutes, hours and days, rounded down', () => {
+      expect(formatTimeAgo(25 * MINUTE * 1000)).toBe('25 min ago');
+      expect(formatTimeAgo((2 * HOUR - 1) * 1000)).toBe('1 h ago');
+      expect(formatTimeAgo(30 * HOUR * 1000)).toBe('yesterday');
+      expect(formatTimeAgo(72 * HOUR * 1000)).toBe('3 days ago');
+    });
+  });
+});

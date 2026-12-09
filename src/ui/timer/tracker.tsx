@@ -1,0 +1,183 @@
+'use client';
+
+import { Play, Stop } from '@phosphor-icons/react';
+
+import { ActivityName } from '@/ui/common/activity-name';
+import { ActivityTile } from '@/ui/common/activity-tile';
+import { Button } from '@/ui/common/button';
+import { LiveDot } from '@/ui/common/live-dot';
+import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
+import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
+import type { ActivityView } from '@/ui/types';
+import { cn } from '@/lib/utils/common';
+
+export type TrackerActivity = Pick<
+  ActivityView,
+  'id' | 'name' | 'icon' | 'colorVars'
+>;
+
+// Sizes of the large tracker, shared with the idle one, so the card keeps
+// its size when a timer starts or stops
+const LARGE = {
+  card: 'gap-3 rounded-card border-1.5 p-4 md:gap-5 md:px-7 md:py-6',
+  tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
+  label: 'hidden items-center gap-2 text-sm font-bold lg:flex',
+  name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl lg:text-2xl',
+  time: 'font-light tabular-nums leading-none',
+  timeBelowName: 'text-[26px] xs:text-[34px] md:text-[40px] lg:hidden',
+  timeBesideName: 'hidden text-[56px] lg:block',
+  button: 'h-12 w-12 flex-none rounded-full xs:h-14 xs:w-14 md:h-16 md:w-16',
+};
+
+// Length of the current run, live
+const RunTime = ({ className }: { className: string }) => {
+  const [hours, minutes, seconds] = useCalculateTimeValues(
+    useRunningActivitySeconds(),
+  );
+
+  return (
+    <span
+      className={cn('font-light tabular-nums text-primary', className)}
+      suppressHydrationWarning
+    >
+      {`${hours}:${minutes}:${seconds}`}
+    </span>
+  );
+};
+
+// The running timer: compact in the sidebar and above the navigation on
+// mobile devices, large on the dashboard
+export const Tracker = ({
+  activity,
+  size,
+  className,
+}: {
+  activity: TrackerActivity;
+  size: 'compact' | 'large';
+  className?: string;
+}) => {
+  const { stop } = useTimer();
+  const isLarge = size === 'large';
+
+  return (
+    <section
+      aria-label="Running timer"
+      className={cn(
+        'flex items-center border-accent shadow-running',
+        isLarge ? LARGE.card : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
+        className,
+      )}
+    >
+      <ActivityTile
+        icon={activity.icon}
+        colorVars={activity.colorVars}
+        iconSize={isLarge ? 28 : 22}
+        className={isLarge ? LARGE.tile : 'h-10 w-10 rounded-xl'}
+      />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        {isLarge && (
+          <span className={cn(LARGE.label, 'text-primary')}>
+            <LiveDot />
+            Running
+          </span>
+        )}
+        <span
+          className={
+            isLarge
+              ? LARGE.name
+              : 'flex items-center gap-1.5 text-[15px] font-bold leading-tight'
+          }
+        >
+          <span className={cn('flex', isLarge && 'lg:hidden')}>
+            <LiveDot />
+          </span>
+          <ActivityName name={activity.name} />
+        </span>
+        <RunTime
+          className={
+            isLarge
+              ? cn(LARGE.time, LARGE.timeBelowName)
+              : 'text-lg leading-tight'
+          }
+        />
+      </div>
+      {isLarge && <RunTime className={cn(LARGE.time, LARGE.timeBesideName)} />}
+      <Button
+        size="icon"
+        className={isLarge ? LARGE.button : 'h-11 w-11 flex-none rounded-full'}
+        aria-label={`Stop ${activity.name}`}
+        onClick={stop}
+      >
+        <Stop weight="fill" size={isLarge ? 20 : 14} />
+      </Button>
+    </section>
+  );
+};
+
+// The large tracker while nothing runs: the last stopped activity, how long
+// ago it stopped in place of the time, and play to continue it
+export const IdleTracker = ({
+  activity,
+  stoppedAgo,
+  onContinue,
+}: {
+  activity: TrackerActivity | undefined;
+  stoppedAgo: string;
+  onContinue: () => void;
+}) => (
+  <section
+    aria-label="Timer"
+    className={cn('flex items-center bg-card', LARGE.card)}
+  >
+    {activity && (
+      <ActivityTile
+        icon={activity.icon}
+        colorVars={activity.colorVars}
+        iconSize={28}
+        className={cn(LARGE.tile, 'opacity-85')}
+      />
+    )}
+    <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <span className={cn(LARGE.label, 'text-muted-foreground')}>
+        Nothing is running
+      </span>
+      <span className={LARGE.name}>
+        {activity ? (
+          <>
+            <span className="flex-none">Last:</span>
+            <ActivityName name={activity.name} />
+          </>
+        ) : (
+          'Nothing is running'
+        )}
+      </span>
+      <span
+        className={cn(LARGE.time, LARGE.timeBelowName, 'text-muted-foreground')}
+      >
+        {activity ? stoppedAgo : 'Start one below'}
+      </span>
+    </div>
+    {activity && (
+      <>
+        <span
+          className={cn(
+            LARGE.time,
+            LARGE.timeBesideName,
+            'text-muted-foreground',
+          )}
+        >
+          {stoppedAgo}
+        </span>
+        <Button
+          variant="outline"
+          size="icon"
+          className={LARGE.button}
+          aria-label={`Continue ${activity.name}`}
+          onClick={onContinue}
+        >
+          <Play weight="fill" size={20} />
+        </Button>
+      </>
+    )}
+  </section>
+);

@@ -1,6 +1,7 @@
 import { dbGetUserById } from '@/lib/db/users';
 import { toDay } from '@/lib/utils/day';
 import { SettingsTabs } from '@/ui/settings/tabs';
+import { PageTitle } from '@/ui/layout/page-title';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 
@@ -24,5 +25,10 @@ export default async function Settings() {
     updatedDay: toDay(user.updated_at, timeZone),
   };
 
-  return <SettingsTabs account={account} />;
+  return (
+    <>
+      <PageTitle>Settings</PageTitle>
+      <SettingsTabs account={account} />
+    </>
+  );
 }
