@@ -173,11 +173,11 @@ export const IdleTracker = ({
         <Button
           variant="outline"
           size="lg"
-          className="hidden max-w-[16rem] lg:inline-flex"
+          className="hidden lg:inline-flex"
           onClick={onContinue}
         >
-          <Play weight="fill" size={14} className="flex-none" />
-          <span className="truncate">Continue {activity.name}</span>
+          <Play weight="fill" size={14} />
+          Continue
         </Button>
       </>
     )}
