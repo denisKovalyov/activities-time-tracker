@@ -51,6 +51,8 @@ const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
   );
 };
 
+const UNKNOWN_ACTIVITY = { name: 'Running timer', icon: '', colorVars: {} };
+
 // Stays at the top on phones while the list scrolls
 export const RunningCard = ({
   activities,
@@ -68,11 +70,14 @@ export const RunningCard = ({
     if (missing) router.refresh();
   }, [missing, router]);
 
-  if (!running) return <IdleCard activities={activities} />;
+  if (activeId === null) {
+    return activities.length ? <IdleCard activities={activities} /> : null;
+  }
 
+  // Until the refresh brings the activity, the timer can still be stopped
   return (
     <Tracker
-      activity={running}
+      activity={running ?? { ...UNKNOWN_ACTIVITY, id: activeId }}
       size="large"
       className="z-10 bg-card max-md:sticky max-md:top-1"
     />
