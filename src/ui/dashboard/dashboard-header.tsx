@@ -18,7 +18,8 @@ export const DashboardHeader = ({ today }: { today: Day }) => (
     <div className="flex flex-col gap-1">
       <h1 className="text-[28px] leading-tight md:text-[34px]">Today</h1>
       <span className="text-[15px] text-muted-foreground">
-        {formatWeekday(today)}
+        <span className="xs:hidden">{formatWeekday(today, 'short')}</span>
+        <span className="hidden xs:inline">{formatWeekday(today)}</span>
       </span>
     </div>
     <div className="ml-auto flex flex-col items-end gap-0.5">

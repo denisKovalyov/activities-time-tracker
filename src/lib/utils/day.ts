@@ -55,11 +55,11 @@ export const formatReadableDate = (
     parseUtcDay(day),
   );
 
-// "Tuesday, December 8"
-export const formatWeekday = (day: Day) =>
+// "Tuesday, December 8", or "Dec 8" when short
+export const formatWeekday = (day: Day, length: 'long' | 'short' = 'long') =>
   new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
+    weekday: length === 'long' ? 'long' : undefined,
     day: 'numeric',
-    month: 'long',
+    month: length,
     timeZone: 'UTC',
   }).format(parseUtcDay(day));
