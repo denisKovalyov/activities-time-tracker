@@ -53,7 +53,6 @@ export function ColorPicker({
   // Without a custom colour yet, the custom swatch only takes focus, so
   // Enter can open its picker.
   const options = [...COLORS, custom];
-  const current = isCustom ? COLORS.length : COLORS.indexOf(hex);
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[
       event.key
@@ -61,11 +60,15 @@ export function ColorPicker({
     if (!step) return;
     event.preventDefault();
 
-    const next = (current + step + options.length) % options.length;
+    const radios = [
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        '[role="radio"]',
+      ),
+    ];
+    const focused = radios.indexOf(document.activeElement as HTMLButtonElement);
+    const next = (focused + step + options.length) % options.length;
     if (options[next]) onChange(options[next]);
-    event.currentTarget
-      .querySelectorAll<HTMLButtonElement>('[role="radio"]')
-      [next].focus();
+    radios[next].focus();
   };
 
   return (
