@@ -12,7 +12,7 @@ import type { DashboardActivity } from '@/ui/dashboard/types';
 import { formatTimeAgo } from '@/lib/utils/time-format';
 
 const CARD = 'rounded-card bg-card p-4 md:px-7 md:py-6';
-const TILE = 'hidden h-14 w-14 rounded-2xl md:flex';
+const TILE = 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl';
 
 const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
   const { toggle } = useTimer();
@@ -26,7 +26,7 @@ const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
           <ActivityTile
             icon={last.icon}
             colorVars={last.colorVars}
-            iconSize={32}
+            iconSize={28}
             className={`${TILE} opacity-85`}
           />
         )}
@@ -41,14 +41,9 @@ const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
           </span>
         </div>
         {last && (
-          <Button
-            variant="outline"
-            size="lg"
-            className="max-w-full"
-            onClick={() => toggle(last.id)}
-          >
-            <Play weight="fill" size={14} className="flex-none" />
-            <span className="truncate">Continue {last.name}</span>
+          <Button variant="outline" size="lg" onClick={() => toggle(last.id)}>
+            <Play weight="fill" size={14} />
+            Continue
           </Button>
         )}
       </div>
@@ -76,7 +71,7 @@ export const RunningCard = ({
         <ActivityTile
           icon={running.icon}
           colorVars={running.colorVars}
-          iconSize={32}
+          iconSize={28}
           className={TILE}
         />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 md:gap-1">
@@ -88,9 +83,9 @@ export const RunningCard = ({
             name={running.name}
             className="block text-[17px] font-extrabold md:text-2xl"
           />
-          <RunTime className="text-[34px] leading-tight md:hidden" />
+          <RunTime className="text-[34px] leading-tight md:text-[40px] lg:hidden" />
         </div>
-        <RunTime className="hidden text-[56px] leading-none md:block" />
+        <RunTime className="hidden text-[56px] leading-none lg:block" />
         <Button
           size="icon"
           className="h-14 w-14 flex-none rounded-full md:h-16 md:w-16"

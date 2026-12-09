@@ -55,9 +55,9 @@ export const formatReadableDate = (
     parseUtcDay(day),
   );
 
-// "Tuesday 8 December"
+// "Tuesday, December 8"
 export const formatWeekday = (day: Day) =>
-  new Intl.DateTimeFormat('en-GB', {
+  new Intl.DateTimeFormat('en-US', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

@@ -79,7 +79,7 @@ describe('day', () => {
 
   describe('formatWeekday', () => {
     it('shows the weekday, day and month of the calendar day', () => {
-      expect(formatWeekday('2026-12-08')).toBe('Tuesday 8 December');
+      expect(formatWeekday('2026-12-08')).toBe('Tuesday, December 8');
     });
   });
 });

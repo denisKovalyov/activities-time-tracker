@@ -53,7 +53,12 @@ const renderTimer = (timer: RunningTimer | null, totals: TimeTotals) => {
     return null;
   };
   const ui = (timer: RunningTimer | null, totals: TimeTotals) => (
-    <TimerProvider timer={timer} totals={totals} totalsCountedAt={Date.now()}>
+    <TimerProvider
+      timer={timer}
+      lastStopped={null}
+      totals={totals}
+      totalsCountedAt={Date.now()}
+    >
       <Probe />
     </TimerProvider>
   );

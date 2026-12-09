@@ -42,13 +42,13 @@ const showError = (title: string) => toast({ title, variant: 'destructive' });
 // optimistically until the completion of the action and re-rendering with fresh data.
 export const TimerProvider = ({
   timer,
-  lastStopped = null,
+  lastStopped,
   totals,
   totalsCountedAt,
   children,
 }: {
   timer: RunningTimer | null;
-  lastStopped?: StoppedTimer | null;
+  lastStopped: StoppedTimer | null;
   totals: TimeTotals;
   totalsCountedAt: number;
   children: ReactNode;
