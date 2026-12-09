@@ -23,10 +23,11 @@ const LARGE = {
   card: 'min-h-[87px] gap-3 rounded-card border-1.5 p-4 xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6 lg:min-h-[115px]',
   tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
   label: 'hidden items-center gap-2 text-sm font-bold lg:flex',
-  name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl lg:text-2xl',
-  time: 'font-light tabular-nums leading-none',
-  timeBelowName: 'text-[26px] xs:text-[34px] md:text-[40px] lg:hidden',
-  timeBesideName: 'hidden text-[56px] lg:block',
+  name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl md:leading-tight lg:text-2xl lg:leading-tight',
+  // Line heights go after the sizes: tailwind-merge drops them before a size
+  timeBelowName:
+    'text-[26px] leading-none xs:text-[34px] md:text-[40px] lg:hidden',
+  timeBesideName: 'hidden text-[56px] leading-none lg:block',
   button: 'h-12 w-12 flex-none rounded-full xs:h-14 xs:w-14 md:h-16 md:w-16',
 };
 
@@ -95,14 +96,10 @@ export const Tracker = ({
           <ActivityName name={activity.name} />
         </span>
         <RunTime
-          className={
-            isLarge
-              ? cn(LARGE.time, LARGE.timeBelowName)
-              : 'text-lg leading-tight'
-          }
+          className={isLarge ? LARGE.timeBelowName : 'text-lg leading-tight'}
         />
       </div>
-      {isLarge && <RunTime className={cn(LARGE.time, LARGE.timeBesideName)} />}
+      {isLarge && <RunTime className={LARGE.timeBesideName} />}
       <Button
         size="icon"
         className={isLarge ? LARGE.button : 'h-11 w-11 flex-none rounded-full'}
@@ -151,8 +148,10 @@ export const IdleTracker = ({
           <span className="text-[15px] text-muted-foreground lg:hidden">
             Stopped {stoppedAgo}
           </span>
-          <span className="hidden break-words text-xl font-extrabold leading-tight lg:block">
-            Last: {activity.name}, stopped {stoppedAgo}
+          <span className="hidden whitespace-pre text-xl font-extrabold leading-tight lg:flex">
+            <span className="flex-none">Last: </span>
+            <ActivityName name={activity.name} />
+            <span className="flex-none">, stopped {stoppedAgo}</span>
           </span>
         </>
       ) : (
