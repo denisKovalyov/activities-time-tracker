@@ -72,10 +72,11 @@ export const Tracker = ({
           <ActivityName name={activity.name} />
         </span>
         <RunTime
-          className={cn(
-            'leading-tight',
-            large ? 'text-[34px] md:text-[40px] lg:hidden' : 'text-lg',
-          )}
+          className={
+            large
+              ? 'text-[26px] leading-none xs:text-[34px] md:text-[40px] lg:hidden'
+              : 'text-lg leading-tight'
+          }
         />
       </div>
       {large && (
@@ -85,7 +86,7 @@ export const Tracker = ({
         size="icon"
         className={cn(
           'flex-none rounded-full',
-          large ? 'h-14 w-14 md:h-16 md:w-16' : 'h-11 w-11',
+          large ? 'h-12 w-12 xs:h-14 xs:w-14 md:h-16 md:w-16' : 'h-11 w-11',
         )}
         aria-label={`Stop ${activity.name}`}
         onClick={stop}

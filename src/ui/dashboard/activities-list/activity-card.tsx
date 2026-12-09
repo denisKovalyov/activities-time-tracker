@@ -133,7 +133,7 @@ export const ActivityCard = ({
           </h3>
           <ActivityMenu
             name={name}
-            className="reveal-on-hover"
+            className="reveal-on-hover h-11 w-11"
             onEdit={onEdit}
             onReorder={onReorder}
             onRemove={onRemove}

@@ -21,16 +21,18 @@ export const ActivitiesToolbar = ({
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-        <h2 className="text-[17px] md:text-xl">Activities</h2>
-        {reorderMode ? (
-          <span className="text-sm text-muted-foreground">Drag to reorder</span>
-        ) : (
+      {reorderMode ? (
+        <p className="min-w-0 flex-1 text-[15px] text-muted-foreground">
+          Drag to reorder
+        </p>
+      ) : (
+        <div className="flex min-w-0 flex-1 flex-col">
+          <h2 className="text-[17px] md:text-xl">Activities</h2>
           <span className="text-[13px] text-muted-foreground sm:hidden">
             Tap an activity to edit it
           </span>
-        )}
-      </div>
+        </div>
+      )}
       {reorderMode ? (
         <Button onClick={finishReordering}>
           <Check weight="bold" size={16} />
