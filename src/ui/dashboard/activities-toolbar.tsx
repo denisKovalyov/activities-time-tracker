@@ -22,7 +22,7 @@ export const ActivitiesToolbar = ({
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       {reorderMode ? (
-        <p className="min-w-0 flex-1 text-[15px] text-muted-foreground">
+        <p className="min-w-0 flex-1 text-[17px] text-muted-foreground md:text-xl">
           Drag to reorder
         </p>
       ) : (

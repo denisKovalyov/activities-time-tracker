@@ -1,6 +1,6 @@
 import {
   ArrowsDownUp,
-  DotsThree,
+  DotsThreeVertical,
   PencilSimple,
   Trash,
 } from '@phosphor-icons/react';
@@ -35,7 +35,7 @@ export const ActivityMenu = ({
         className={className}
         aria-label={`More actions for ${name}`}
       >
-        <DotsThree weight="bold" size={20} />
+        <DotsThreeVertical weight="bold" size={20} />
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
