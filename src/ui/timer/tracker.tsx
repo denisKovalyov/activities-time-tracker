@@ -19,6 +19,10 @@ export type TrackerActivity = Pick<
 // Sizes of the large tracker, shared with the idle one; the minimum heights
 // are the running card's, so the card keeps its size when a timer starts or
 // stops
+// Fades in the text that changes between the running and the idle tracker
+const SWAP_IN =
+  'animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:animate-none';
+
 const LARGE = {
   card: 'min-h-[87px] gap-3 rounded-card border-1.5 p-4 xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6 lg:min-h-[115px]',
   tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
@@ -66,7 +70,9 @@ export const Tracker = ({
       aria-label="Running timer"
       className={cn(
         'flex items-center border-accent shadow-running',
-        isLarge ? LARGE.card : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
+        isLarge
+          ? cn(LARGE.card, 'animate-tracker-start motion-reduce:animate-none')
+          : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
         className,
       )}
     >
@@ -78,7 +84,7 @@ export const Tracker = ({
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {isLarge && (
-          <span className={cn(LARGE.label, 'text-primary')}>
+          <span className={cn(LARGE.label, SWAP_IN, 'text-primary')}>
             <LiveDot />
             Running
           </span>
@@ -96,10 +102,14 @@ export const Tracker = ({
           <ActivityName name={activity.name} />
         </span>
         <RunTime
-          className={isLarge ? LARGE.timeBelowName : 'text-lg leading-tight'}
+          className={
+            isLarge
+              ? cn(LARGE.timeBelowName, SWAP_IN, 'duration-300')
+              : 'text-lg leading-tight'
+          }
         />
       </div>
-      {isLarge && <RunTime className={LARGE.timeBesideName} />}
+      {isLarge && <RunTime className={cn(LARGE.timeBesideName, SWAP_IN)} />}
       <Button
         size="icon"
         className={isLarge ? LARGE.button : 'h-11 w-11 flex-none rounded-full'}
@@ -125,7 +135,10 @@ export const IdleTracker = ({
 }) => (
   <section
     aria-label="Timer"
-    className={cn('flex items-center bg-card', LARGE.card)}
+    className={cn(
+      'flex animate-tracker-stop items-center bg-card motion-reduce:animate-none',
+      LARGE.card,
+    )}
   >
     {activity && (
       <ActivityTile
@@ -141,7 +154,13 @@ export const IdleTracker = ({
           <span className={cn(LARGE.name, 'text-muted-foreground')}>
             <ActivityName name={activity.name} />
           </span>
-          <span className="text-[15px] text-muted-foreground lg:order-first lg:text-sm lg:font-bold">
+          <span
+            className={cn(
+              'text-[15px] text-muted-foreground lg:order-first lg:text-sm lg:font-bold',
+              SWAP_IN,
+              'duration-300 lg:duration-200',
+            )}
+          >
             Stopped {stoppedAgo}
           </span>
         </>
