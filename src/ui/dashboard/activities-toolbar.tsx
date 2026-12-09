@@ -20,10 +20,17 @@ export const ActivitiesToolbar = ({
   const finishReordering = () => router.push(pathname);
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <h2 className="text-[17px] md:text-xl">Activities</h2>
-      <span className="text-sm text-muted-foreground">{count}</span>
-      <span className="flex-1" />
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
+        <h2 className="text-[17px] md:text-xl">Activities</h2>
+        {reorderMode ? (
+          <span className="text-sm text-muted-foreground">Drag to reorder</span>
+        ) : (
+          <span className="text-[13px] text-muted-foreground sm:hidden">
+            Tap an activity to edit it
+          </span>
+        )}
+      </div>
       {reorderMode ? (
         <Button onClick={finishReordering}>
           <Check weight="bold" size={16} />

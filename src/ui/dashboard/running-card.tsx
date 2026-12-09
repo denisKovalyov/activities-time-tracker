@@ -1,18 +1,13 @@
 'use client';
 
-import { Play, Stop } from '@phosphor-icons/react';
+import { Play } from '@phosphor-icons/react';
 
-import { ActivityName } from '@/ui/common/activity-name';
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
-import { LiveDot } from '@/ui/common/live-dot';
-import { RunTime } from '@/ui/timer/run-time';
+import { Tracker } from '@/ui/timer/tracker';
 import { useLastStopped, useTimer } from '@/ui/timer/timer-provider';
 import type { DashboardActivity } from '@/ui/dashboard/types';
 import { formatTimeAgo } from '@/lib/utils/time-format';
-
-const CARD = 'rounded-card bg-card p-4 md:px-7 md:py-6';
-const TILE = 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl';
 
 const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
   const { toggle } = useTimer();
@@ -20,14 +15,17 @@ const IdleCard = ({ activities }: { activities: DashboardActivity[] }) => {
   const last = activities.find(({ id }) => id === lastStopped?.activityId);
 
   return (
-    <section aria-label="Timer" className={`${CARD} border`}>
+    <section
+      aria-label="Timer"
+      className="rounded-card border bg-card p-4 md:px-7 md:py-6"
+    >
       <div className="flex flex-wrap items-center gap-3 md:gap-5">
         {last && (
           <ActivityTile
             icon={last.icon}
             colorVars={last.colorVars}
             iconSize={28}
-            className={`${TILE} opacity-85`}
+            className="h-12 w-12 rounded-[14px] opacity-85 md:h-14 md:w-14 md:rounded-2xl"
           />
         )}
         <div className="flex min-w-[180px] flex-1 flex-col gap-1">
@@ -57,44 +55,16 @@ export const RunningCard = ({
 }: {
   activities: DashboardActivity[];
 }) => {
-  const { activeId, stop } = useTimer();
+  const { activeId } = useTimer();
   const running = activities.find(({ id }) => id === activeId);
 
   if (!running) return <IdleCard activities={activities} />;
 
   return (
-    <section
-      aria-label="Running timer"
-      className={`${CARD} z-10 border-1.5 border-accent shadow-running max-md:sticky max-md:top-1`}
-    >
-      <div className="flex items-center gap-3 md:gap-5">
-        <ActivityTile
-          icon={running.icon}
-          colorVars={running.colorVars}
-          iconSize={28}
-          className={TILE}
-        />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5 md:gap-1">
-          <span className="flex items-center gap-2 text-xs font-bold text-primary md:text-sm">
-            <LiveDot />
-            Running
-          </span>
-          <ActivityName
-            name={running.name}
-            className="block text-[17px] font-extrabold md:text-2xl"
-          />
-          <RunTime className="text-[34px] leading-tight md:text-[40px] lg:hidden" />
-        </div>
-        <RunTime className="hidden text-[56px] leading-none lg:block" />
-        <Button
-          size="icon"
-          className="h-14 w-14 flex-none rounded-full md:h-16 md:w-16"
-          aria-label={`Stop ${running.name}`}
-          onClick={stop}
-        >
-          <Stop weight="fill" size={20} />
-        </Button>
-      </div>
-    </section>
+    <Tracker
+      activity={running}
+      size="large"
+      className="z-10 bg-card max-md:sticky max-md:top-1"
+    />
   );
 };

@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { Reorder } from 'framer-motion';
 
+import { ActivityActionsSheet } from '@/ui/dashboard/activities-list/activity-actions-sheet';
 import {
   ActivityCard,
   ReorderableActivity,
@@ -21,8 +23,13 @@ export const ActivitiesList = ({
   const { activitiesList, isSaving, handleReorder, handleDrop } =
     useActivitiesOrder(activities);
 
+  const [actionsFor, setActionsFor] = useState<DashboardActivity | null>(null);
+
   const open = (param: string, value: string) =>
     router.push(`${pathname}?${stringifyQueryParams({ [param]: value })}`);
+  const edit = (id: string) => open('editActivity', id);
+  const reorder = () => open('reorder', 'true');
+  const remove = (id: string) => open('removeActivity', id);
 
   // framer-motion reorders along one axis only, so the grid becomes a column
   if (reorderMode) {
@@ -46,16 +53,26 @@ export const ActivitiesList = ({
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4">
-      {activitiesList.map((activity) => (
-        <ActivityCard
-          key={activity.id}
-          activity={activity}
-          onEdit={() => open('editActivity', activity.id)}
-          onReorder={() => open('reorder', 'true')}
-          onRemove={() => open('removeActivity', activity.id)}
-        />
-      ))}
-    </ul>
+    <>
+      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4">
+        {activitiesList.map((activity) => (
+          <ActivityCard
+            key={activity.id}
+            activity={activity}
+            onEdit={() => edit(activity.id)}
+            onReorder={reorder}
+            onRemove={() => remove(activity.id)}
+            onOpenActions={() => setActionsFor(activity)}
+          />
+        ))}
+      </ul>
+      <ActivityActionsSheet
+        activity={actionsFor}
+        onClose={() => setActionsFor(null)}
+        onEdit={edit}
+        onReorder={reorder}
+        onRemove={remove}
+      />
+    </>
   );
 };

@@ -27,7 +27,7 @@ const ActivityTime = ({
   return (
     <span
       className={cn(
-        'text-[15px] tabular-nums sm:text-[26px] sm:font-light',
+        'flex-none text-[15px] tabular-nums sm:text-[26px] sm:font-light',
         running ? 'text-primary' : seconds < 1 && 'text-muted-foreground',
       )}
       suppressHydrationWarning
@@ -37,63 +37,117 @@ const ActivityTime = ({
   );
 };
 
+const ToggleButton = ({
+  name,
+  running,
+  onClick,
+  className,
+}: {
+  name: string;
+  running: boolean;
+  onClick: () => void;
+  className: string;
+}) => (
+  <Button
+    variant={running ? 'default' : 'outline'}
+    size="icon"
+    className={cn('flex-none rounded-full', className)}
+    aria-label={`${running ? 'Stop' : 'Start'} ${name}`}
+    onClick={onClick}
+  >
+    {running ? (
+      <Stop weight="fill" size={14} />
+    ) : (
+      <Play weight="fill" size={14} />
+    )}
+  </Button>
+);
+
+// A card from sm, a row with the actions behind a tap on phones
 export const ActivityCard = ({
   activity,
   onEdit,
   onReorder,
   onRemove,
+  onOpenActions,
 }: {
   activity: DashboardActivity;
   onEdit: () => void;
   onReorder: () => void;
   onRemove: () => void;
+  onOpenActions: () => void;
 }) => {
   const { id, name, icon, colorVars } = activity;
   const { activeId, toggle } = useTimer();
   const running = activeId === id;
+  const border = running ? 'border-1.5 border-accent shadow-running' : 'border';
 
-  // Phones: one row. From sm: a card with two rows; `contents` lets the rows'
-  // children join the single row on phones.
   return (
-    <li
-      className={cn(
-        'flex items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3 sm:flex-col sm:items-stretch sm:gap-[18px] sm:rounded-card sm:p-[18px]',
-        running && 'border-1.5 border-accent shadow-running',
-      )}
-    >
-      <div className="contents sm:flex sm:items-center sm:gap-3">
-        <ActivityTile
-          icon={icon}
-          colorVars={colorVars}
-          iconSize={30}
-          className="h-12 w-12 rounded-[14px] sm:h-[52px] sm:w-[52px] sm:rounded-[15px]"
-        />
-        <h3 className="min-w-0 flex-1 text-[15px] font-bold sm:text-[17px]">
-          <ActivityName name={name} className="block" />
-        </h3>
-        <ActivityMenu
+    <li>
+      <div
+        className={cn(
+          'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden',
+          border,
+        )}
+      >
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          onClick={onOpenActions}
+        >
+          <ActivityTile
+            icon={icon}
+            colorVars={colorVars}
+            iconSize={26}
+            className="h-12 w-12 rounded-[14px]"
+          />
+          <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
+            {name}
+          </span>
+          <ActivityTime activityId={id} running={running} />
+        </button>
+        <ToggleButton
           name={name}
-          className="order-last sm:order-none"
-          onEdit={onEdit}
-          onReorder={onReorder}
-          onRemove={onRemove}
+          running={running}
+          className="h-10 w-10"
+          onClick={() => toggle(id)}
         />
       </div>
-      <div className="contents sm:flex sm:items-center sm:justify-between sm:gap-3">
-        <ActivityTime activityId={id} running={running} />
-        <Button
-          variant={running ? 'default' : 'outline'}
-          size="icon"
-          className="h-10 w-10 flex-none rounded-full sm:h-11 sm:w-11"
-          aria-label={`${running ? 'Stop' : 'Start'} ${name}`}
-          onClick={() => toggle(id)}
-        >
-          {running ? (
-            <Stop weight="fill" size={14} />
-          ) : (
-            <Play weight="fill" size={14} />
-          )}
-        </Button>
+
+      <div
+        className={cn(
+          'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px] sm:flex',
+          border,
+        )}
+      >
+        <div className="flex items-center gap-3">
+          <ActivityTile
+            icon={icon}
+            colorVars={colorVars}
+            iconSize={30}
+            className="h-[52px] w-[52px] rounded-[15px]"
+          />
+          <h3 className="min-w-0 flex-1 text-[17px] font-bold">
+            <ActivityName name={name} className="block" />
+          </h3>
+          <ActivityMenu
+            name={name}
+            className="reveal-on-hover"
+            onEdit={onEdit}
+            onReorder={onReorder}
+            onRemove={onRemove}
+          />
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <ActivityTime activityId={id} running={running} />
+          <ToggleButton
+            name={name}
+            running={running}
+            className="h-11 w-11"
+            onClick={() => toggle(id)}
+          />
+        </div>
       </div>
     </li>
   );

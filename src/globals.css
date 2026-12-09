@@ -81,3 +81,15 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* Shown on hover or keyboard focus inside a `.group`, on devices with a
+   pointer that can hover; always shown on touch screens */
+@media (hover: hover) {
+  .reveal-on-hover:not([data-state='open']) {
+    opacity: 0;
+  }
+  .group:hover .reveal-on-hover,
+  .group:focus-within .reveal-on-hover {
+    opacity: 1;
+  }
+}
