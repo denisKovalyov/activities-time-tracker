@@ -136,22 +136,14 @@ export const IdleTracker = ({
       />
     )}
     <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className={cn(LARGE.label, 'text-muted-foreground')}>
-        Nothing is running
-      </span>
       {activity ? (
         <>
-          <span className={cn(LARGE.name, 'lg:hidden')}>
+          <span className={LARGE.name}>
             <span className="flex-none">Last:</span>
-            <ActivityName name={activity.name} />
+            <ActivityName name={activity.name} className="lg:max-w-[18ch]" />
           </span>
-          <span className="text-[15px] text-muted-foreground lg:hidden">
+          <span className="text-[15px] text-muted-foreground">
             Stopped {stoppedAgo}
-          </span>
-          <span className="hidden text-xl font-extrabold leading-tight lg:flex">
-            <span className="flex-none">Last:&nbsp;</span>
-            <ActivityName name={activity.name} className="max-w-[18ch]" />
-            <span className="flex-none">,&nbsp;stopped {stoppedAgo}</span>
           </span>
         </>
       ) : (
