@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useTransition } from 'react';
+import { useCallback, useId, useMemo, useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useForm, useWatch } from 'react-hook-form';
@@ -44,6 +44,7 @@ export function ActivityForm({
   activityId: string | null;
 }) {
   const [isPending, startTransition] = useTransition();
+  const colourLabelId = useId();
 
   const editable = activityId
     ? activities.find(({ id }) => id === activityId)
@@ -163,9 +164,13 @@ export function ActivityForm({
           name="color"
           render={() => (
             <FormItem>
-              <FormLabel>Colour</FormLabel>
+              <FormLabel id={colourLabelId}>Colour</FormLabel>
               <FormControl>
-                <ColorPicker value={color} onChange={handleColorChange} />
+                <ColorPicker
+                  aria-labelledby={colourLabelId}
+                  value={color}
+                  onChange={handleColorChange}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

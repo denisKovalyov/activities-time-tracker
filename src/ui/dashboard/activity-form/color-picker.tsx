@@ -49,7 +49,9 @@ export function ColorPicker({
     onChange(color);
   };
 
-  // A radio group: one Tab stop, arrows select the previous or next colour
+  // A radio group: one Tab stop, arrows select the previous or next colour.
+  // Without a custom colour yet, the custom swatch only takes focus, so
+  // Enter can open its picker.
   const options = [...COLORS, custom];
   const current = isCustom ? COLORS.length : COLORS.indexOf(hex);
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -59,9 +61,8 @@ export function ColorPicker({
     if (!step) return;
     event.preventDefault();
 
-    let next = (current + step + options.length) % options.length;
-    if (!options[next]) next = (next + step + options.length) % options.length;
-    onChange(options[next]!);
+    const next = (current + step + options.length) % options.length;
+    if (options[next]) onChange(options[next]);
     event.currentTarget
       .querySelectorAll<HTMLButtonElement>('[role="radio"]')
       [next].focus();
@@ -71,7 +72,7 @@ export function ColorPicker({
     <div
       {...groupProps}
       role="radiogroup"
-      aria-label="Colour"
+      aria-label={groupProps['aria-labelledby'] ? undefined : 'Colour'}
       className="flex flex-wrap items-center gap-2.5"
       onKeyDown={handleKeyDown}
     >
@@ -118,6 +119,8 @@ export function ColorPicker({
           />
           <Input
             aria-label="Hex colour"
+            aria-invalid={groupProps['aria-invalid']}
+            aria-describedby={groupProps['aria-describedby']}
             value={custom ?? hex}
             maxLength={6}
             onChange={(event) =>
