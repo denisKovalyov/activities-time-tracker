@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
+import { Eyedropper } from '@phosphor-icons/react';
 
 import { Input } from '@/ui/common/form/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/ui/common/popover';
@@ -37,12 +39,19 @@ export function ColorPicker({
 }) {
   const hex = value.toUpperCase();
   const isCustom = !COLORS.includes(hex);
+  // The last custom colour stays on its swatch after picking a preset
+  const [custom, setCustom] = useState(isCustom ? hex : null);
+
+  const changeCustom = (color: string) => {
+    setCustom(color);
+    onChange(color);
+  };
 
   return (
     <div
       role="radiogroup"
       aria-label="Colour"
-      className="flex flex-wrap items-center gap-2.5"
+      className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start"
     >
       {COLORS.map((color) => (
         <button
@@ -63,31 +72,32 @@ export function ColorPicker({
             role="radio"
             aria-checked={isCustom}
             aria-label="Custom colour"
-            className={cn(
-              SWATCH,
-              'border-1.5 border-dashed',
-              isCustom && SELECTED,
-            )}
+            className={cn(SWATCH, 'relative', isCustom && SELECTED)}
             style={{
               background:
-                isCustom && hex.length === 6
-                  ? `#${hex}`
+                custom?.length === 6
+                  ? `#${custom}`
                   : 'conic-gradient(#EF5B3A, #F5B841, #7FD1A8, #8FC1D4, #B7A6E8, #EF5B3A)',
             }}
-          />
+            onClick={() => custom && onChange(custom)}
+          >
+            <span className="absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full border bg-card text-foreground">
+              <Eyedropper size={10} weight="bold" />
+            </span>
+          </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="flex w-60 flex-col gap-3">
           <HexColorPicker
             className="!h-36 !w-full"
-            color={hex.length === 6 ? `#${hex}` : '#000000'}
-            onChange={(color) => onChange(color.slice(1).toUpperCase())}
+            color={custom?.length === 6 ? `#${custom}` : `#${hex}`}
+            onChange={(color) => changeCustom(color.slice(1).toUpperCase())}
           />
           <Input
             aria-label="Hex colour"
-            value={hex}
+            value={custom ?? hex}
             maxLength={6}
             onChange={(event) =>
-              onChange(
+              changeCustom(
                 event.target.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase(),
               )
             }

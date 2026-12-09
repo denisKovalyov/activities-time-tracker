@@ -94,7 +94,13 @@ export const ActivityCard = ({
           type="button"
           aria-haspopup="dialog"
           className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          onClick={(event) => onOpenActions(event.currentTarget)}
+          onClick={(event) => {
+            const opener = event.currentTarget;
+            // The sheet hides the page from assistive technology, so focus
+            // can't stay on it
+            opener.blur();
+            onOpenActions(opener);
+          }}
         >
           <ActivityTile
             icon={icon}

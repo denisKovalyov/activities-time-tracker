@@ -1,11 +1,12 @@
 'use client';
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { Plus } from '@phosphor-icons/react';
 
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
 import { Logo } from '@/ui/common/logo';
+import { Spinner } from '@/ui/common/spinner';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { toast } from '@/ui/hooks/use-toast';
 import { createActivity } from '@/lib/actions/activities';
@@ -26,9 +27,11 @@ const STARTERS = [
 export const FirstRun = () => {
   const { router, pathname, stringifyQueryParams } = useNavigation();
   const [isPending, startTransition] = useTransition();
+  const [creating, setCreating] = useState<string | null>(null);
 
   const create = ({ name, icon, color }: (typeof STARTERS)[number]) =>
     startTransition(async () => {
+      setCreating(name);
       const result = await createActivity({ name, icon, color }).catch(() =>
         requestFailed(),
       );
@@ -70,15 +73,22 @@ export const FirstRun = () => {
               key={starter.name}
               type="button"
               disabled={isPending}
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+              aria-busy={creating === starter.name && isPending}
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-busy:opacity-100"
               onClick={() => create(starter)}
             >
-              <ActivityTile
-                icon={starter.icon}
-                colorVars={starter.colorVars}
-                iconSize={20}
-                className="h-9 w-9 rounded-full"
-              />
+              {creating === starter.name && isPending ? (
+                <span className="flex h-9 w-9 items-center justify-center p-2 text-primary">
+                  <Spinner />
+                </span>
+              ) : (
+                <ActivityTile
+                  icon={starter.icon}
+                  colorVars={starter.colorVars}
+                  iconSize={20}
+                  className="h-9 w-9 rounded-full"
+                />
+              )}
               {starter.name}
             </button>
           ))}

@@ -167,7 +167,7 @@ export function ActivityForm({
           )}
         />
 
-        <div className="flex flex-col-reverse gap-2.5 pt-1 sm:flex-row sm:justify-end">
+        <div className="mt-auto flex flex-col-reverse gap-2.5 pt-1 xs:flex-row xs:justify-end">
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>

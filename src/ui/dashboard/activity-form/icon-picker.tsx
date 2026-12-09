@@ -108,7 +108,7 @@ export function IconPicker({
           ref={grid}
           role="radiogroup"
           aria-label="Icon"
-          className="grid max-h-52 grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5 overflow-y-auto p-0.5 sm:max-h-40"
+          className="grid h-40 auto-rows-max grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5 overflow-y-auto p-0.5"
           onKeyDown={handleKeyDown}
         >
           {found.map((name) => (
@@ -122,7 +122,7 @@ export function IconPicker({
           ))}
         </div>
       ) : (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="flex h-40 items-center justify-center text-sm text-muted-foreground">
           No icons for “{query}”
         </p>
       )}

@@ -23,7 +23,7 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="content-start sm:max-w-[540px]">
+      <DialogContent className="grid-rows-[auto_1fr] sm:max-w-[540px]">
         <DialogHeader>
           <DialogTitle>
             {addActivity ? 'New activity' : 'Edit activity'}
