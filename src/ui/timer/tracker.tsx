@@ -16,13 +16,12 @@ export type TrackerActivity = Pick<
   'id' | 'name' | 'icon' | 'colorVars'
 >;
 
-// Sizes of the large tracker, shared with the idle one; the minimum heights
-// are the running card's, so the card keeps its size when a timer starts or
-// stops
-// Fades in the text that changes between the running and the idle tracker
 const SWAP_IN =
   'animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:animate-none';
 
+// Sizes of the large tracker, shared with the idle one; the minimum heights
+// are the running card's, so the card keeps its size when a timer starts or
+// stops
 const LARGE = {
   card: 'min-h-[87px] gap-3 rounded-card border-1.5 p-4 xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6 lg:min-h-[115px]',
   tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
@@ -122,8 +121,6 @@ export const Tracker = ({
   );
 };
 
-// The large tracker while nothing runs: the last stopped activity and play
-// to continue it
 export const IdleTracker = ({
   activity,
   stoppedAgo,
