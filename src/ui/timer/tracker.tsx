@@ -138,8 +138,7 @@ export const IdleTracker = ({
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       {activity ? (
         <>
-          <span className={LARGE.name}>
-            <span className="flex-none">Last:</span>
+          <span className={cn(LARGE.name, 'text-muted-foreground')}>
             <ActivityName name={activity.name} />
           </span>
           <span className="text-[15px] text-muted-foreground lg:order-first lg:text-sm lg:font-bold">
