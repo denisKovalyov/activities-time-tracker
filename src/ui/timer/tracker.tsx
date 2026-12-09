@@ -16,10 +16,11 @@ export type TrackerActivity = Pick<
   'id' | 'name' | 'icon' | 'colorVars'
 >;
 
-// Sizes of the large tracker, shared with the idle one, so the card keeps
-// its size when a timer starts or stops
+// Sizes of the large tracker, shared with the idle one; the minimum heights
+// are the running card's, so the card keeps its size when a timer starts or
+// stops
 const LARGE = {
-  card: 'gap-3 rounded-card border-1.5 p-4 md:gap-5 md:px-7 md:py-6',
+  card: 'min-h-[87px] gap-3 rounded-card border-1.5 p-4 xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6 lg:min-h-[115px]',
   tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
   label: 'hidden items-center gap-2 text-sm font-bold lg:flex',
   name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl lg:text-2xl',
@@ -114,8 +115,8 @@ export const Tracker = ({
   );
 };
 
-// The large tracker while nothing runs: the last stopped activity, how long
-// ago it stopped in place of the time, and play to continue it
+// The large tracker while nothing runs: the last stopped activity and play
+// to continue it
 export const IdleTracker = ({
   activity,
   stoppedAgo,
@@ -141,41 +142,42 @@ export const IdleTracker = ({
       <span className={cn(LARGE.label, 'text-muted-foreground')}>
         Nothing is running
       </span>
-      <span className={LARGE.name}>
-        {activity ? (
-          <>
+      {activity ? (
+        <>
+          <span className={cn(LARGE.name, 'lg:hidden')}>
             <span className="flex-none">Last:</span>
             <ActivityName name={activity.name} />
-          </>
-        ) : (
-          'Nothing is running'
-        )}
-      </span>
-      <span
-        className={cn(LARGE.time, LARGE.timeBelowName, 'text-muted-foreground')}
-      >
-        {activity ? stoppedAgo : 'Start one below'}
-      </span>
+          </span>
+          <span className="text-[15px] text-muted-foreground lg:hidden">
+            Stopped {stoppedAgo}
+          </span>
+          <span className="hidden break-words text-xl font-extrabold leading-tight lg:block">
+            Last: {activity.name}, stopped {stoppedAgo}
+          </span>
+        </>
+      ) : (
+        <span className={LARGE.name}>Start an activity below</span>
+      )}
     </div>
     {activity && (
       <>
-        <span
-          className={cn(
-            LARGE.time,
-            LARGE.timeBesideName,
-            'text-muted-foreground',
-          )}
-        >
-          {stoppedAgo}
-        </span>
         <Button
           variant="outline"
           size="icon"
-          className={LARGE.button}
+          className={cn(LARGE.button, 'lg:hidden')}
           aria-label={`Continue ${activity.name}`}
           onClick={onContinue}
         >
           <Play weight="fill" size={20} />
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          className="hidden max-w-[16rem] lg:inline-flex"
+          onClick={onContinue}
+        >
+          <Play weight="fill" size={14} className="flex-none" />
+          <span className="truncate">Continue {activity.name}</span>
         </Button>
       </>
     )}
