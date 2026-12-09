@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Reorder } from 'framer-motion';
 
 import { ActivityActionsSheet } from '@/ui/dashboard/activities-list/activity-actions-sheet';
@@ -24,6 +24,8 @@ export const ActivitiesList = ({
     useActivitiesOrder(activities);
 
   const [actionsFor, setActionsFor] = useState<DashboardActivity | null>(null);
+  // The sheet isn't opened by its own trigger, so focus goes back by hand
+  const actionsOpener = useRef<HTMLButtonElement | null>(null);
 
   const open = (param: string, value: string) =>
     router.push(`${pathname}?${stringifyQueryParams({ [param]: value })}`);
@@ -62,13 +64,17 @@ export const ActivitiesList = ({
             onEdit={() => edit(activity.id)}
             onReorder={reorder}
             onRemove={() => remove(activity.id)}
-            onOpenActions={() => setActionsFor(activity)}
+            onOpenActions={(opener) => {
+              actionsOpener.current = opener;
+              setActionsFor(activity);
+            }}
           />
         ))}
       </ul>
       <ActivityActionsSheet
         activity={actionsFor}
         onClose={() => setActionsFor(null)}
+        onCloseAutoFocus={() => actionsOpener.current?.focus()}
         onEdit={edit}
         onReorder={reorder}
         onRemove={remove}

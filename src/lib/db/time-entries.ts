@@ -83,10 +83,11 @@ const queryLastStopped = async (
 ): Promise<StoppedTimer | null> => {
   const result = await client.query<{ activity_id: string; ended_at: Date }>(
     // Entries don't overlap, so the latest started one also ended last; this
-    // order uses the (user_id, started_at) index
+    // order uses the (user_id, started_at) index. Zero-length entries can
+    // share started_at, so the later end wins the tie.
     `SELECT activity_id, ended_at FROM time_entry
     WHERE user_id=$1 AND ended_at IS NOT NULL
-    ORDER BY started_at DESC
+    ORDER BY started_at DESC, ended_at DESC
     LIMIT 1`,
     [userId],
   );

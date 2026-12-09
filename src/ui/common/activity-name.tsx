@@ -19,7 +19,7 @@ export const ActivityName = ({
   name: string;
   className?: string;
 }) => {
-  const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>();
+  const { ref, isTruncated } = useIsTruncated<HTMLSpanElement>(name);
   const [open, setOpen] = useState(false);
 
   const handleTap = (event: MouseEvent) => {

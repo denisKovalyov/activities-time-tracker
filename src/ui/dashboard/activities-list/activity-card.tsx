@@ -75,7 +75,7 @@ export const ActivityCard = ({
   onEdit: () => void;
   onReorder: () => void;
   onRemove: () => void;
-  onOpenActions: () => void;
+  onOpenActions: (opener: HTMLButtonElement) => void;
 }) => {
   const { id, name, icon, colorVars } = activity;
   const { activeId, toggle } = useTimer();
@@ -94,7 +94,7 @@ export const ActivityCard = ({
           type="button"
           aria-haspopup="dialog"
           className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          onClick={onOpenActions}
+          onClick={(event) => onOpenActions(event.currentTarget)}
         >
           <ActivityTile
             icon={icon}

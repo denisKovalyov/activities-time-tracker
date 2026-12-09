@@ -26,12 +26,14 @@ const ITEM =
 export const ActivityActionsSheet = ({
   activity,
   onClose,
+  onCloseAutoFocus,
   onEdit,
   onReorder,
   onRemove,
 }: {
   activity: DashboardActivity | null;
   onClose: () => void;
+  onCloseAutoFocus: () => void;
   onEdit: (id: string) => void;
   onReorder: () => void;
   onRemove: (id: string) => void;
@@ -47,7 +49,13 @@ export const ActivityActionsSheet = ({
       onOpenChange={(open) => !open && onClose()}
       shouldScaleBackground={false}
     >
-      <DrawerContent className="px-4 pb-5">
+      <DrawerContent
+        className="px-4 pb-5"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          onCloseAutoFocus();
+        }}
+      >
         {activity && (
           <>
             <div className="mb-1.5 mt-3.5 flex items-center gap-3 border-b pb-3.5">

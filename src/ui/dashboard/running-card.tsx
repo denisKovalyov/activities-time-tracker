@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Play } from '@phosphor-icons/react';
 
 import { ActivityTile } from '@/ui/common/activity-tile';
@@ -56,7 +58,15 @@ export const RunningCard = ({
   activities: DashboardActivity[];
 }) => {
   const { activeId } = useTimer();
+  const router = useRouter();
   const running = activities.find(({ id }) => id === activeId);
+  // The layout reads the timer and the page reads activities separately, so
+  // an activity just created and started elsewhere can be missing here
+  const missing = activeId !== null && !running;
+
+  useEffect(() => {
+    if (missing) router.refresh();
+  }, [missing, router]);
 
   if (!running) return <IdleCard activities={activities} />;
 
