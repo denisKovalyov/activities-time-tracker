@@ -147,8 +147,7 @@ export const useTotalSeconds = () => {
   return getTotalSeconds(state, now);
 };
 
-// "N min ago" needs no fast clock: updating twice a minute is enough
-const AGO_CLOCK_MS = 30 * 1000;
+const MINUTE_CLOCK_MS = 30_000;
 
 // The last stopped run (only while nothing runs) and the current time to
 // show how long ago it stopped. The time starts as `totalsCountedAt`, so the
@@ -162,7 +161,7 @@ export const useLastStopped = () => {
     if (!idle) return;
     const update = () => setNow(Date.now());
     const timeoutId = setTimeout(update);
-    const intervalId = setInterval(update, AGO_CLOCK_MS);
+    const intervalId = setInterval(update, MINUTE_CLOCK_MS);
     return () => {
       clearTimeout(timeoutId);
       clearInterval(intervalId);

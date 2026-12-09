@@ -46,8 +46,7 @@ const RunTime = ({ className }: { className: string }) => {
 };
 
 // The running timer: compact in the sidebar and above the navigation on
-// mobile devices, large on the dashboard, where from the lg breakpoint the
-// time moves next to the name
+// mobile devices, large on the dashboard
 export const Tracker = ({
   activity,
   size,

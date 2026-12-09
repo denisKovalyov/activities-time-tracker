@@ -63,8 +63,7 @@ const ToggleButton = ({
   </Button>
 );
 
-// A card from the sm breakpoint, a row with the actions behind a tap on
-// mobile devices
+// A card from the `sm` breakpoint, a row on mobile devices
 export const ActivityCard = ({
   activity,
   onEdit,
