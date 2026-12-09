@@ -24,12 +24,7 @@ export const Dashboard = ({
   return (
     <div className="flex flex-col gap-5 md:gap-7">
       <DashboardHeader today={today} />
-      {activities.length > 0 && (
-        <>
-          <RunningCard activities={activities} />
-          <hr />
-        </>
-      )}
+      {activities.length > 0 && <RunningCard activities={activities} />}
       <ActivitiesToolbar count={activities.length} reorderMode={reorderMode} />
       {activities.length ? (
         <ActivitiesList activities={activities} reorderMode={reorderMode} />
