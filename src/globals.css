@@ -82,8 +82,8 @@
   }
 }
 
-/* Shown on hover or keyboard focus inside a `.group`, on devices with a
-   pointer that can hover; always shown on touch screens */
+/* Hidden until hover or keyboard focus inside a `.group`, only on devices
+   that can hover; touch screens, which can't, always show it */
 @media (hover: hover) {
   .reveal-on-hover:not([data-state='open']) {
     opacity: 0;

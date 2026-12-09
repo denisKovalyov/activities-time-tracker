@@ -147,11 +147,12 @@ export const useTotalSeconds = () => {
   return getTotalSeconds(state, now);
 };
 
-const MINUTE_CLOCK_MS = 30_000;
+// "N min ago" needs no fast clock: updating twice a minute is enough
+const AGO_CLOCK_MS = 30 * 1000;
 
-// The latest stopped run while nothing runs, and the time (ms) to measure
-// "N min ago" from. It only needs minutes, so it doesn't use the fast clock;
-// on the server and during hydration it's when the totals were counted.
+// The last stopped run (only while nothing runs) and the current time to
+// show how long ago it stopped. The time starts as `totalsCountedAt`, so the
+// server and the first render in the browser show the same text.
 export const useLastStopped = () => {
   const { state } = useTimerContext();
   const idle = state.activeId === null;
@@ -161,7 +162,7 @@ export const useLastStopped = () => {
     if (!idle) return;
     const update = () => setNow(Date.now());
     const timeoutId = setTimeout(update);
-    const intervalId = setInterval(update, MINUTE_CLOCK_MS);
+    const intervalId = setInterval(update, AGO_CLOCK_MS);
     return () => {
       clearTimeout(timeoutId);
       clearInterval(intervalId);

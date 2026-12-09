@@ -22,7 +22,7 @@ const TodayTime = ({ activityId }: { activityId: string }) => {
 const ITEM =
   'flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-[15px] font-semibold transition-colors hover:bg-active focus-visible:bg-active focus-visible:outline-none';
 
-// The actions of an activity on phones, with its full name
+// The actions of an activity on mobile devices, with its full name
 export const ActivityActionsSheet = ({
   activity,
   onClose,
