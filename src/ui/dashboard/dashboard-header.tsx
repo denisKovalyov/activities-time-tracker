@@ -21,7 +21,7 @@ export const DashboardHeader = ({ today }: { today: Day }) => (
         {formatWeekday(today)}
       </span>
     </div>
-    <div className="flex flex-col items-end gap-0.5">
+    <div className="ml-auto flex flex-col items-end gap-0.5">
       <span className="text-sm text-muted-foreground">Tracked today</span>
       <TrackedToday />
     </div>

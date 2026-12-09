@@ -31,7 +31,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${overpass.variable} bg-background font-sans`}>
+      <body
+        className={`${overpass.variable} min-w-[320px] bg-background font-sans`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
