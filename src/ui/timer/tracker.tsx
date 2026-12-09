@@ -148,10 +148,10 @@ export const IdleTracker = ({
           <span className="text-[15px] text-muted-foreground lg:hidden">
             Stopped {stoppedAgo}
           </span>
-          <span className="hidden whitespace-pre text-xl font-extrabold leading-tight lg:flex">
-            <span className="flex-none">Last: </span>
-            <ActivityName name={activity.name} />
-            <span className="flex-none">, stopped {stoppedAgo}</span>
+          <span className="hidden text-xl font-extrabold leading-tight lg:flex">
+            <span className="flex-none">Last:&nbsp;</span>
+            <ActivityName name={activity.name} className="max-w-[18ch]" />
+            <span className="flex-none">,&nbsp;stopped {stoppedAgo}</span>
           </span>
         </>
       ) : (
