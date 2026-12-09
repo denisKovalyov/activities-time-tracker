@@ -16,16 +16,21 @@ export type TrackerActivity = Pick<
   'id' | 'name' | 'icon' | 'colorVars'
 >;
 
-// Sizes of the large tracker, shared with the idle one, so the card keeps
-// its size when a timer starts or stops
+const SWAP_IN =
+  'animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:animate-none';
+
+// Sizes of the large tracker, shared with the idle one; the minimum heights
+// are the running card's, so the card keeps its size when a timer starts or
+// stops
 const LARGE = {
-  card: 'gap-3 rounded-card border-1.5 p-4 md:gap-5 md:px-7 md:py-6',
+  card: 'min-h-[87px] gap-3 rounded-card border-1.5 p-4 xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6 lg:min-h-[115px]',
   tile: 'h-12 w-12 rounded-[14px] md:h-14 md:w-14 md:rounded-2xl',
   label: 'hidden items-center gap-2 text-sm font-bold lg:flex',
-  name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl lg:text-2xl',
-  time: 'font-light tabular-nums leading-none',
-  timeBelowName: 'text-[26px] xs:text-[34px] md:text-[40px] lg:hidden',
-  timeBesideName: 'hidden text-[56px] lg:block',
+  name: 'flex items-center gap-1.5 text-[17px] font-extrabold leading-tight md:text-xl md:leading-tight lg:text-2xl lg:leading-tight',
+  // Line heights go after the sizes: tailwind-merge drops them before a size
+  timeBelowName:
+    'text-[26px] leading-none xs:text-[34px] md:text-[40px] lg:hidden',
+  timeBesideName: 'hidden text-[56px] leading-none lg:block',
   button: 'h-12 w-12 flex-none rounded-full xs:h-14 xs:w-14 md:h-16 md:w-16',
 };
 
@@ -64,7 +69,9 @@ export const Tracker = ({
       aria-label="Running timer"
       className={cn(
         'flex items-center border-accent shadow-running',
-        isLarge ? LARGE.card : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
+        isLarge
+          ? cn(LARGE.card, 'animate-tracker-start motion-reduce:animate-none')
+          : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
         className,
       )}
     >
@@ -76,7 +83,7 @@ export const Tracker = ({
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {isLarge && (
-          <span className={cn(LARGE.label, 'text-primary')}>
+          <span className={cn(LARGE.label, SWAP_IN, 'text-primary')}>
             <LiveDot />
             Running
           </span>
@@ -96,12 +103,12 @@ export const Tracker = ({
         <RunTime
           className={
             isLarge
-              ? cn(LARGE.time, LARGE.timeBelowName)
+              ? cn(LARGE.timeBelowName, SWAP_IN, 'duration-300')
               : 'text-lg leading-tight'
           }
         />
       </div>
-      {isLarge && <RunTime className={cn(LARGE.time, LARGE.timeBesideName)} />}
+      {isLarge && <RunTime className={cn(LARGE.timeBesideName, SWAP_IN)} />}
       <Button
         size="icon"
         className={isLarge ? LARGE.button : 'h-11 w-11 flex-none rounded-full'}
@@ -114,8 +121,6 @@ export const Tracker = ({
   );
 };
 
-// The large tracker while nothing runs: the last stopped activity, how long
-// ago it stopped in place of the time, and play to continue it
 export const IdleTracker = ({
   activity,
   stoppedAgo,
@@ -127,7 +132,10 @@ export const IdleTracker = ({
 }) => (
   <section
     aria-label="Timer"
-    className={cn('flex items-center bg-card', LARGE.card)}
+    className={cn(
+      'flex animate-tracker-stop items-center bg-card motion-reduce:animate-none',
+      LARGE.card,
+    )}
   >
     {activity && (
       <ActivityTile
@@ -138,44 +146,44 @@ export const IdleTracker = ({
       />
     )}
     <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className={cn(LARGE.label, 'text-muted-foreground')}>
-        Nothing is running
-      </span>
-      <span className={LARGE.name}>
-        {activity ? (
-          <>
-            <span className="flex-none">Last:</span>
+      {activity ? (
+        <>
+          <span className={cn(LARGE.name, 'text-muted-foreground')}>
             <ActivityName name={activity.name} />
-          </>
-        ) : (
-          'Nothing is running'
-        )}
-      </span>
-      <span
-        className={cn(LARGE.time, LARGE.timeBelowName, 'text-muted-foreground')}
-      >
-        {activity ? stoppedAgo : 'Start one below'}
-      </span>
+          </span>
+          <span
+            className={cn(
+              'text-[15px] text-muted-foreground lg:order-first lg:text-sm lg:font-bold',
+              SWAP_IN,
+              'duration-300 lg:duration-200',
+            )}
+          >
+            Stopped {stoppedAgo}
+          </span>
+        </>
+      ) : (
+        <span className={LARGE.name}>Start an activity below</span>
+      )}
     </div>
     {activity && (
       <>
-        <span
-          className={cn(
-            LARGE.time,
-            LARGE.timeBesideName,
-            'text-muted-foreground',
-          )}
-        >
-          {stoppedAgo}
-        </span>
         <Button
           variant="outline"
           size="icon"
-          className={LARGE.button}
+          className={cn(LARGE.button, 'lg:hidden')}
           aria-label={`Continue ${activity.name}`}
           onClick={onContinue}
         >
           <Play weight="fill" size={20} />
+        </Button>
+        <Button
+          variant="outline"
+          size="lg"
+          className="hidden lg:inline-flex"
+          onClick={onContinue}
+        >
+          <Play weight="fill" size={14} />
+          Continue
         </Button>
       </>
     )}

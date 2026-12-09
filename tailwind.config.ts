@@ -92,10 +92,6 @@ const config = {
         running: '0 0 0 4px hsl(var(--accent) / var(--glow-opacity))',
       },
       animation: {
-        'bounce-finished': 'bounce 1s cubic-bezier(0.25, 1, 0.5, 1)',
-        'fly-in':
-          'fly-in 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s 1 forwards',
-        'vertical-shake': 'vertical-shake 0.5s ease-in-out 1',
         'hero-drift': 'hero-drift 24s ease-in-out infinite alternate',
         orbit: 'spin 14s linear infinite',
         'orbit-fast': 'spin 6s linear infinite',
@@ -103,30 +99,18 @@ const config = {
         'logo-intro-play': 'logo-intro-play 4.2s ease-in-out 0.6s 1 both',
         'logo-intro-hand': 'logo-intro-hand 4.2s ease-in-out 0.6s 1 both',
         'logo-intro-sweep': 'logo-intro-sweep 4.2s ease-in-out 0.6s 1 both',
+        'tracker-start': 'tracker-start 0.3s ease-out',
+        'tracker-stop': 'tracker-stop 0.3s ease-out',
       },
       keyframes: {
-        'fly-in': {
-          '0%': {
-            opacity: '0',
-            transform: 'scale3d(0.3, 0.3, 0.3)',
+        'tracker-start': {
+          from: {
+            borderColor: 'hsl(var(--border))',
+            boxShadow: '0 0 0 0 transparent',
           },
-          '20%': {
-            transform: 'scale3d(1.1, 1.1, 1.1)',
-          },
-          '40%': {
-            transform: 'scale3d(0.9, 0.9, 0.9)',
-          },
-          '60%': {
-            opacity: '1',
-            transform: 'scale3d(1.03, 1.03, 1.03)',
-          },
-          '80%': {
-            transform: 'scale3d(0.97, 0.97, 0.97)',
-          },
-          '100%': {
-            opacity: '1',
-            transform: 'scale3d(1, 1, 1)',
-          },
+        },
+        'tracker-stop': {
+          from: { borderColor: 'hsl(var(--accent))' },
         },
         'hero-drift': {
           from: { transform: 'scale(1.02)' },
@@ -143,11 +127,6 @@ const config = {
         'logo-intro-sweep': {
           '0%, 14%': { transform: 'rotate(0deg)' },
           '86%, 100%': { transform: 'rotate(720deg)' },
-        },
-        'vertical-shake': {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '25%': { transform: 'translateY(-5px)' },
-          '75%': { transform: 'translateY(5px)' },
         },
       },
     },
