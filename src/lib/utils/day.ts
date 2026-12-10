@@ -63,3 +63,24 @@ export const formatWeekday = (day: Day, length: 'long' | 'short' = 'long') =>
     month: length,
     timeZone: 'UTC',
   }).format(parseUtcDay(day));
+
+// "Wednesday", "Wed" or "W"
+export const formatDayOfWeek = (
+  day: Day,
+  weekday: Intl.DateTimeFormatOptions['weekday'] = 'long',
+) =>
+  new Intl.DateTimeFormat('en-US', { weekday, timeZone: 'UTC' }).format(
+    parseUtcDay(day),
+  );
+
+// "Dec 7", or "Dec 7 – Dec 10" for a range
+export const formatDayRange = (from: Day, to: Day = from) => {
+  const format = (day: Day) =>
+    new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(parseUtcDay(day));
+
+  return from === to ? format(from) : `${format(from)} – ${format(to)}`;
+};

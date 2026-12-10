@@ -21,6 +21,7 @@
   --raised: 180 14% 96%;
   --active: 192 25% 92%;
   --glow-opacity: 0.28;
+  --chart-bar: 193 20% 82%;
   --radius: 0.75rem;
 
   --colored-gray: 189 18% 86%;
@@ -54,6 +55,7 @@
   --raised: 198 46% 11%;
   --active: 196 41% 18%;
   --glow-opacity: 0.14;
+  --chart-bar: 194 36% 28%;
 
   --colored-gray: 194 36% 22%;
   --colored-gray-foreground: 192 21% 92%;

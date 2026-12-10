@@ -16,6 +16,11 @@ describe('time-format', () => {
       expect(formatDuration(HOUR)).toBe('1 h 00 min');
       expect(formatDuration(25 * HOUR + 5 * MINUTE)).toBe('25 h 05 min');
     });
+
+    it('drops "min" after hours when short', () => {
+      expect(formatDuration(HOUR + 5 * MINUTE, { short: true })).toBe('1 h 05');
+      expect(formatDuration(5 * MINUTE, { short: true })).toBe('5 min');
+    });
   });
 
   describe('formatTimeAgo', () => {
