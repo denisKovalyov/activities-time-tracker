@@ -1,5 +1,7 @@
 'use client';
 
+import { ChartBar } from '@phosphor-icons/react';
+
 import { StatisticsCard } from '@/ui/statistics/statistics-card';
 import { sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
@@ -38,6 +40,7 @@ export const DaysChart = ({
       dates={formatDayRange(days[0]?.day ?? today, today)}
       total={total}
       emptyText="No time tracked in the last 7 days."
+      emptyIcon={ChartBar}
     >
       {total > 0 || timer ? (
         <ol className="flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5">

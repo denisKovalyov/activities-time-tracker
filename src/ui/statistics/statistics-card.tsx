@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Icon } from '@phosphor-icons/react';
 
 import { formatDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
@@ -9,12 +10,14 @@ export const StatisticsCard = ({
   dates,
   total,
   emptyText,
+  emptyIcon: EmptyIcon,
   children,
 }: {
   title: string;
   dates: string;
   total: number;
   emptyText: string;
+  emptyIcon: Icon;
   children?: ReactNode;
 }) => (
   <section className="flex flex-col gap-3.5 rounded-card border bg-card p-4 sm:gap-5 sm:p-6">
@@ -32,7 +35,10 @@ export const StatisticsCard = ({
       <span className="text-right text-sm text-muted-foreground">Total</span>
     </div>
     {children ?? (
-      <p className="text-[15px] text-muted-foreground">{emptyText}</p>
+      <div className="flex min-h-32 flex-1 flex-col items-center justify-center gap-3 text-center text-[15px] text-muted-foreground">
+        <EmptyIcon size={48} weight="light" aria-hidden />
+        <p>{emptyText}</p>
+      </div>
     )}
   </section>
 );

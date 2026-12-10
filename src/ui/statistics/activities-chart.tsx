@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { ChartBarHorizontal } from '@phosphor-icons/react';
 
 import { ActivityName } from '@/ui/common/activity-name';
 import { StatisticsCard } from '@/ui/statistics/statistics-card';
@@ -101,6 +102,7 @@ export const ActivitiesChart = ({
       dates={dates}
       total={total}
       emptyText={emptyText}
+      emptyIcon={ChartBarHorizontal}
     >
       {bars.length > 0 ? (
         <ul className="grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm">
