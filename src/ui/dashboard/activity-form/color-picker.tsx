@@ -7,6 +7,18 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/ui/common/popover';
 import { getRandomValue } from '@/lib/utils/common';
 import { cn } from '@/lib/utils/common';
 
+const CUSTOM_BADGE_CLASSES = cn(
+  'absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center',
+  'justify-center rounded-full border bg-card text-foreground',
+);
+const SWATCH_CLASSES = cn(
+  'h-[34px] w-[34px] rounded-full transition-shadow',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+  'focus-visible:ring-offset-2 focus-visible:ring-offset-card',
+);
+const SELECTED_CLASSES =
+  'shadow-[0_0_0_3px_hsl(var(--card)),0_0_0_5px_hsl(var(--foreground))]';
+
 // Without "#", like in the form
 const COLORS = [
   'F5B841',
@@ -22,11 +34,6 @@ const COLORS = [
 ];
 
 export const getRandomColor = () => getRandomValue(COLORS);
-
-const SWATCH =
-  'h-[34px] w-[34px] rounded-full transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card';
-const SELECTED =
-  'shadow-[0_0_0_3px_hsl(var(--card)),0_0_0_5px_hsl(var(--foreground))]';
 
 // Other props (the label's id, error references) go to the radio group
 export function ColorPicker({
@@ -86,7 +93,7 @@ export function ColorPicker({
           aria-checked={hex === color}
           aria-label={`#${color}`}
           tabIndex={hex === color ? 0 : -1}
-          className={cn(SWATCH, hex === color && SELECTED)}
+          className={cn(SWATCH_CLASSES, hex === color && SELECTED_CLASSES)}
           style={{ background: `#${color}` }}
           onClick={() => onChange(color)}
         />
@@ -99,7 +106,11 @@ export function ColorPicker({
             aria-checked={isCustom}
             aria-label="Custom colour"
             tabIndex={isCustom ? 0 : -1}
-            className={cn(SWATCH, 'relative', isCustom && SELECTED)}
+            className={cn(
+              SWATCH_CLASSES,
+              'relative',
+              isCustom && SELECTED_CLASSES,
+            )}
             style={{
               background:
                 custom?.length === 6
@@ -108,7 +119,7 @@ export function ColorPicker({
             }}
             onClick={() => custom && onChange(custom)}
           >
-            <span className="absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full border bg-card text-foreground">
+            <span className={CUSTOM_BADGE_CLASSES}>
               <Eyedropper size={10} weight="bold" />
             </span>
           </button>
@@ -123,7 +134,7 @@ export function ColorPicker({
             aria-label="Hex colour"
             aria-invalid={groupProps['aria-invalid']}
             aria-describedby={groupProps['aria-describedby']}
-            value={custom ?? hex}
+            value={custom || hex}
             maxLength={6}
             onChange={(event) =>
               changeCustom(

@@ -2,6 +2,13 @@ import Link from 'next/link';
 
 import { Logo } from '@/ui/common/logo';
 import { PUBLIC_ROUTES } from '@/lib/routes';
+import { cn } from '@/lib/utils/common';
+
+const CONTENT_CLASSES = cn(
+  'mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-8',
+  'gap-y-3 px-5 py-4 text-sm text-muted-foreground',
+  'sm:px-8',
+);
 
 const FOOTER_LINKS = [
   { name: 'Sign in', href: PUBLIC_ROUTES.signIn },
@@ -14,7 +21,7 @@ const link = 'text-muted-foreground hover:text-foreground';
 
 export const LandingFooter = () => (
   <footer className="border-t border-border bg-background">
-    <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-sm text-muted-foreground sm:px-8">
+    <div className={CONTENT_CLASSES}>
       <div className="flex items-center gap-2.5 text-foreground">
         <span className="h-6 -translate-y-0.5">
           <Logo />

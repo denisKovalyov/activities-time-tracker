@@ -8,6 +8,9 @@ import { ResendButton } from './resend-button';
 import { Logo } from '@/ui/common/logo';
 import { FormErrorMessage } from '@/ui/common/form/form';
 
+const CARD_CLASSES =
+  'relative w-80 rounded-md bg-card p-6 text-center text-card-foreground';
+
 const DEFAULT_MESSAGE = 'A verification link has been sent to your email.';
 
 export function EmailVerificationRequestForm() {
@@ -24,7 +27,7 @@ export function EmailVerificationRequestForm() {
   const successMessage = formState?.success && formState?.message;
 
   return (
-    <div className="relative w-80 rounded-md bg-card p-6 text-center text-card-foreground">
+    <div className={CARD_CLASSES}>
       <div className="mb-2 flex h-14 justify-center">
         <Logo />
       </div>

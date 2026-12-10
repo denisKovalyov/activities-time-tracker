@@ -6,7 +6,7 @@ import { PencilSimple, X } from '@phosphor-icons/react';
 
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { Button } from '@/ui/common/button';
-import { inputStyles } from '@/ui/common/form/input';
+import { INPUT_CLASSES } from '@/ui/common/form/input';
 import { cn } from '@/lib/utils/common';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
@@ -25,7 +25,7 @@ export const NameForm = ({ name }: { name: string }) => {
     defaultValues: { name },
   });
 
-  const savedName = form.formState.defaultValues?.name ?? '';
+  const savedName = form.formState.defaultValues?.name || '';
   const showInput = isEditing || !savedName;
 
   useEffect(() => {
@@ -78,7 +78,9 @@ export const NameForm = ({ name }: { name: string }) => {
               showInput
                 ? undefined
                 : () => (
-                    <div className={cn(inputStyles, 'items-center opacity-50')}>
+                    <div
+                      className={cn(INPUT_CLASSES, 'items-center opacity-50')}
+                    >
                       <span className="truncate">{savedName}</span>
                     </div>
                   )

@@ -22,7 +22,7 @@ const TABS = [
 ];
 
 export function SettingsTabs({ account }: { account: AccountDetails }) {
-  const activeTab = useSearchParams().get('tab') ?? TABS[0].key;
+  const activeTab = useSearchParams().get('tab') || TABS[0].key;
 
   // Switching tabs needs nothing from the server
   const handleTabChange = (tabId: string) =>

@@ -12,13 +12,17 @@ import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useActivitySeconds } from '@/ui/timer/timer-provider';
 import { cn } from '@/lib/utils/common';
 
+const HEADER_CLASSES = 'mb-1.5 mt-3.5 flex items-center gap-3 border-b pb-3.5';
+const ITEM_CLASSES = cn(
+  'flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-[15px]',
+  'font-semibold transition-colors',
+  'hover:bg-active focus-visible:bg-active focus-visible:outline-none',
+);
+
 const TodayTime = ({ activityId }: { activityId: string }) => {
   const [h, m, s] = useCalculateTimeValues(useActivitySeconds(activityId));
   return <>{`Today ${h}:${m}:${s}`}</>;
 };
-
-const ITEM =
-  'flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-[15px] font-semibold transition-colors hover:bg-active focus-visible:bg-active focus-visible:outline-none';
 
 // The actions of an activity on mobile devices, with its full name
 export const ActivityActionsSheet = ({
@@ -56,7 +60,7 @@ export const ActivityActionsSheet = ({
       >
         {activity && (
           <>
-            <div className="mb-1.5 mt-3.5 flex items-center gap-3 border-b pb-3.5">
+            <div className={HEADER_CLASSES}>
               <ActivityTile
                 icon={activity.icon}
                 colorVars={activity.colorVars}
@@ -74,19 +78,23 @@ export const ActivityActionsSheet = ({
             </div>
             <button
               type="button"
-              className={ITEM}
+              className={ITEM_CLASSES}
               onClick={act(() => onEdit(activity.id))}
             >
               <PencilSimple size={18} />
               Edit
             </button>
-            <button type="button" className={ITEM} onClick={act(onReorder)}>
+            <button
+              type="button"
+              className={ITEM_CLASSES}
+              onClick={act(onReorder)}
+            >
               <ArrowsDownUp size={18} />
               Reorder
             </button>
             <button
               type="button"
-              className={cn(ITEM, 'text-destructive')}
+              className={cn(ITEM_CLASSES, 'text-destructive')}
               onClick={act(() => onDelete(activity.id))}
             >
               <Trash size={18} />

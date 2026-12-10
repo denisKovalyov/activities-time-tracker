@@ -35,7 +35,7 @@ export async function dbCreateUser({
         email_verification_token_hash, email_verification_sent_at,
         created_at, updated_at)
       VALUES ('', ${email}, ${hashedPassword},
-        ${emailVerified?.toISOString() ?? null}, ${emailVerificationTokenHash},
+        ${emailVerified?.toISOString() || null}, ${emailVerificationTokenHash},
         CASE WHEN ${emailVerificationTokenHash}::text IS NULL THEN NULL
           ELSE now() END,
         ${date}, ${date})

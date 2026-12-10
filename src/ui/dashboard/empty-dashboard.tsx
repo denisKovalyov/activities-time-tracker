@@ -10,6 +10,25 @@ import { toast } from '@/ui/hooks/use-toast';
 import { createActivity } from '@/lib/actions/activities';
 import { requestFailed } from '@/lib/actions/utils/result';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
+import { cn } from '@/lib/utils/common';
+
+const CARD_CLASSES = cn(
+  'flex flex-col items-start gap-5 rounded-card border bg-card p-6',
+  'md:p-10',
+);
+const TEXT_CLASSES = cn(
+  'text-base leading-relaxed text-muted-foreground',
+  'md:text-[17px]',
+);
+const STARTER_CLASSES = cn(
+  'inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised',
+  'py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors',
+  'hover:bg-active focus-visible:outline-none focus-visible:ring-2',
+  'focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+  'aria-busy:opacity-100',
+);
+const SPINNER_CLASSES =
+  'flex h-9 w-9 items-center justify-center p-2 text-primary';
 
 const STARTERS = [
   { name: 'Deep work', icon: 'Briefcase', color: 'EF5B3A' },
@@ -38,7 +57,7 @@ export const EmptyDashboard = () => {
   };
 
   return (
-    <section className="flex flex-col items-start gap-5 rounded-card border bg-card p-6 md:p-10">
+    <section className={CARD_CLASSES}>
       <span className="h-16 w-16 text-muted-foreground">
         <Logo className="text-muted-foreground" />
       </span>
@@ -46,7 +65,7 @@ export const EmptyDashboard = () => {
         <h2 className="text-2xl leading-tight md:text-[28px]">
           Create your first activity
         </h2>
-        <p className="text-base leading-relaxed text-muted-foreground md:text-[17px]">
+        <p className={TEXT_CLASSES}>
           Name something you spend time on, then press play on it. You can add
           more any time.
         </p>
@@ -66,11 +85,11 @@ export const EmptyDashboard = () => {
               type="button"
               disabled={isPending}
               aria-busy={creatingName === starter.name && isPending}
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-busy:opacity-100"
+              className={STARTER_CLASSES}
               onClick={() => create(starter)}
             >
               {creatingName === starter.name && isPending ? (
-                <span className="flex h-9 w-9 items-center justify-center p-2 text-primary">
+                <span className={SPINNER_CLASSES}>
                   <Spinner />
                 </span>
               ) : (

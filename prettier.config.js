@@ -5,4 +5,5 @@ module.exports = {
   useTabs: false,
   singleQuote: true,
   plugins: ['prettier-plugin-packagejson', 'prettier-plugin-tailwindcss'],
+  tailwindFunctions: ['cn'],
 };

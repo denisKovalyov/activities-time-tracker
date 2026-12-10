@@ -13,7 +13,7 @@ export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   const [draggedList, setDraggedList] = useState<T[] | null>(null);
   const [isSaving, startTransition] = useTransition();
 
-  const activitiesList = draggedList ?? optimisticList;
+  const activitiesList = draggedList || optimisticList;
 
   const handleReorder = (reordered: T[]) => setDraggedList(reordered);
 

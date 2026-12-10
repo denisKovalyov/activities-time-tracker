@@ -2,6 +2,30 @@ import { DemoClock } from '@/ui/landing/demo-clock';
 import { LinkButton } from '@/ui/landing/link-button';
 import { WeekBars } from '@/ui/landing/stats-section';
 import { PUBLIC_ROUTES } from '@/lib/routes';
+import { cn } from '@/lib/utils/common';
+
+const TABLET_CLASSES = cn(
+  'aspect-[4/3] rounded-[28px] border-[12px] border-[#1B323C] bg-background',
+  'p-[6%] shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]',
+);
+const PHONE_CLASSES = cn(
+  'absolute bottom-0 right-0 flex aspect-[9/19] w-[30%] min-w-[150px] flex-col',
+  'overflow-hidden rounded-[30px] border-8 border-[#1B323C] bg-background',
+  'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
+);
+const CONTENT_CLASSES = cn(
+  'mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24',
+  'text-center',
+  'sm:px-8 lg:flex-row lg:text-left',
+);
+const TEXT_COLUMN_CLASSES = cn(
+  'flex min-w-0 flex-col items-center gap-6',
+  'lg:flex-1 lg:items-start',
+);
+const SCREENS_CLASSES = cn(
+  'relative w-full min-w-0 max-w-2xl pb-12 pr-[8%] text-left',
+  'lg:flex-[1_1_520px]',
+);
 
 const ACTIVITIES = [
   { name: 'Reading', time: '00:25:00', color: '#8FC1D4' },
@@ -19,7 +43,7 @@ const row =
   'flex items-center gap-2.5 rounded-xl border border-border bg-card p-3';
 
 const Tablet = () => (
-  <div className="aspect-[4/3] rounded-[28px] border-[12px] border-[#1B323C] bg-background p-[6%] shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]">
+  <div className={TABLET_CLASSES}>
     <div className="flex h-full gap-[6%]">
       <div className="flex flex-1 flex-col">
         <span className="text-lg font-extrabold">This week</span>
@@ -43,7 +67,7 @@ const Tablet = () => (
 );
 
 const Phone = () => (
-  <div className="absolute bottom-0 right-0 flex aspect-[9/19] w-[30%] min-w-[150px] flex-col overflow-hidden rounded-[30px] border-8 border-[#1B323C] bg-background shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]">
+  <div className={PHONE_CLASSES}>
     <div className="flex flex-col px-3 pb-2 pt-4">
       <span className="text-base font-extrabold">Today</span>
       <span className="text-[11px] text-muted-foreground">
@@ -76,8 +100,8 @@ const Phone = () => (
 
 export const CTASection = () => (
   <section className="border-t border-border bg-card">
-    <div className="mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24 text-center sm:px-8 lg:flex-row lg:text-left">
-      <div className="flex min-w-0 flex-col items-center gap-6 lg:flex-1 lg:items-start">
+    <div className={CONTENT_CLASSES}>
+      <div className={TEXT_COLUMN_CLASSES}>
         <h2 className="m-0 text-[clamp(40px,5.4vw,72px)] leading-[1.02]">
           Every minute, in motion.
         </h2>
@@ -89,10 +113,7 @@ export const CTASection = () => (
           Create a free account
         </LinkButton>
       </div>
-      <div
-        className="relative w-full min-w-0 max-w-2xl pb-12 pr-[8%] text-left lg:flex-[1_1_520px]"
-        aria-hidden="true"
-      >
+      <div className={SCREENS_CLASSES} aria-hidden="true">
         <Tablet />
         <Phone />
       </div>

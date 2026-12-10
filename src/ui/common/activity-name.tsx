@@ -11,6 +11,11 @@ import {
 import { useIsTruncated } from '@/ui/hooks/use-is-truncated';
 import { cn } from '@/lib/utils/common';
 
+const NAME_CLASSES = cn(
+  'truncate rounded-sm',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+);
+
 // Full name in a tooltip, only when it doesn't fit: on hover, focus or tap
 export const ActivityName = ({
   name,
@@ -33,10 +38,7 @@ export const ActivityName = ({
         <TooltipTrigger asChild>
           <span
             ref={ref}
-            className={cn(
-              'truncate rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              className,
-            )}
+            className={cn(NAME_CLASSES, className)}
             tabIndex={isTruncated ? 0 : undefined}
             onPointerDown={(event) => event.preventDefault()}
             onMouseDown={(event) => event.preventDefault()}

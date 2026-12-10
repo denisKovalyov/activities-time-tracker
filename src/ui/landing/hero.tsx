@@ -5,10 +5,34 @@ import { LandingHeader } from '@/ui/landing/landing-header';
 import { LinkButton } from '@/ui/landing/link-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import roadAtNight from '../../../public/landing/road-at-night.jpg';
+import { cn } from '@/lib/utils/common';
+
+const BACKGROUND_CLASSES = cn(
+  '-z-20 animate-hero-drift object-cover object-[50%_70%]',
+  '[overflow-anchor:none]',
+  'motion-reduce:animate-none',
+);
+const SECTION_CLASSES = cn(
+  'dark relative isolate flex min-h-[min(100svh,960px)] flex-col',
+  'overflow-hidden bg-background text-foreground',
+);
+const CONTENT_CLASSES = cn(
+  'mx-auto flex w-full max-w-content flex-1 flex-col items-center gap-12 px-5',
+  'pb-20 pt-10 text-center',
+  'sm:px-8 lg:flex-row lg:text-left',
+);
+const TEXT_COLUMN_CLASSES = cn(
+  'flex min-w-0 flex-col items-center gap-7',
+  'lg:flex-1 lg:items-start',
+);
+const BUTTONS_CLASSES = cn(
+  'flex w-full flex-col gap-3',
+  'xs:w-auto xs:flex-row xs:flex-wrap xs:justify-center',
+);
 
 // Always dark: the photo is a night road
 export const Hero = () => (
-  <section className="dark relative isolate flex min-h-[min(100svh,960px)] flex-col overflow-hidden bg-background text-foreground">
+  <section className={SECTION_CLASSES}>
     <Image
       src={roadAtNight}
       alt=""
@@ -16,7 +40,7 @@ export const Hero = () => (
       priority
       sizes="100vw"
       placeholder="blur"
-      className="-z-20 animate-hero-drift object-cover object-[50%_70%] [overflow-anchor:none] motion-reduce:animate-none"
+      className={BACKGROUND_CLASSES}
     />
     <div
       className="absolute inset-0 -z-10"
@@ -28,8 +52,8 @@ export const Hero = () => (
 
     <LandingHeader />
 
-    <div className="mx-auto flex w-full max-w-content flex-1 flex-col items-center gap-12 px-5 pb-20 pt-10 text-center sm:px-8 lg:flex-row lg:text-left">
-      <div className="flex min-w-0 flex-col items-center gap-7 lg:flex-1 lg:items-start">
+    <div className={CONTENT_CLASSES}>
+      <div className={TEXT_COLUMN_CLASSES}>
         <h1 className="m-0 text-[clamp(40px,4.3vw,62px)] leading-[1.06]">
           <span className="block sm:whitespace-nowrap">Time is priceless.</span>{' '}
           <span className="block sm:whitespace-nowrap">
@@ -40,7 +64,7 @@ export const Hero = () => (
           Create activities, start a timer in one click and see where your hours
           actually go.
         </p>
-        <div className="flex w-full flex-col gap-3 xs:w-auto xs:flex-row xs:flex-wrap xs:justify-center">
+        <div className={BUTTONS_CLASSES}>
           <LinkButton href={PUBLIC_ROUTES.signUp}>
             Start tracking for free
           </LinkButton>

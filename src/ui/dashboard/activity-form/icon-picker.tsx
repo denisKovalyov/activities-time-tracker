@@ -11,6 +11,23 @@ import { Input } from '@/ui/common/form/input';
 import { Icon, icons as iconsMap } from '@/ui/common/icon';
 import { cn } from '@/lib/utils/common';
 
+const ICON_BUTTON_CLASSES = cn(
+  'flex h-12 items-center justify-center rounded-xl border text-foreground',
+  'transition-colors',
+  'hover:bg-active focus-visible:outline-none focus-visible:ring-2',
+  'focus-visible:ring-ring',
+);
+const SEARCH_ICON_CLASSES = cn(
+  'pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2',
+  'text-muted-foreground',
+);
+const GRID_CLASSES = cn(
+  'grid h-40 auto-rows-max grid-cols-[repeat(auto-fill,minmax(44px,1fr))]',
+  'gap-1.5 overflow-y-auto p-0.5',
+);
+const EMPTY_CLASSES =
+  'flex h-40 items-center justify-center text-sm text-muted-foreground';
+
 const ICONS = Object.keys(iconsMap);
 
 // "PersonSimpleRun" → "Person simple run"
@@ -49,7 +66,7 @@ const IconOption = memo(function IconOption({
       data-icon={name}
       tabIndex={focusable ? 0 : -1}
       className={cn(
-        'flex h-12 items-center justify-center rounded-xl border text-foreground transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        ICON_BUTTON_CLASSES,
         selected && 'border-1.5 border-accent bg-active',
       )}
       onClick={() => onSelect(name)}
@@ -81,7 +98,7 @@ export function IconPicker({
   // comes from the layout
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = ARROWS[event.key];
-    const buttons = [...(grid.current?.querySelectorAll('button') ?? [])];
+    const buttons = [...(grid.current?.querySelectorAll('button') || [])];
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
     if (!step || index < 0) return;
 
@@ -99,10 +116,7 @@ export function IconPicker({
   return (
     <div className="flex flex-col gap-2">
       <div className="relative">
-        <MagnifyingGlass
-          size={16}
-          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
-        />
+        <MagnifyingGlass size={16} className={SEARCH_ICON_CLASSES} />
         <Input
           {...inputProps}
           type="search"
@@ -120,7 +134,7 @@ export function IconPicker({
           ref={grid}
           role="radiogroup"
           aria-label="Icon"
-          className="grid h-40 auto-rows-max grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1.5 overflow-y-auto p-0.5"
+          className={GRID_CLASSES}
           onKeyDown={handleKeyDown}
         >
           {found.map((name) => (
@@ -134,9 +148,7 @@ export function IconPicker({
           ))}
         </div>
       ) : (
-        <p className="flex h-40 items-center justify-center text-sm text-muted-foreground">
-          No icons for “{query}”
-        </p>
+        <p className={EMPTY_CLASSES}>No icons for “{query}”</p>
       )}
     </div>
   );

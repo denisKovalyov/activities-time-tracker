@@ -33,7 +33,7 @@ export async function dbCreateActivity(
         LIMIT 1`,
         [userId],
       );
-      const position = generateKeyBetween(last.rows[0]?.position ?? null, null);
+      const position = generateKeyBetween(last.rows[0]?.position || null, null);
 
       const result = await client.query<Activity>(
         `INSERT INTO activity(user_id, name, color, icon, position)
@@ -108,7 +108,7 @@ const queryNextPosition = async (
     LIMIT 1`,
     [userId, movingId, after],
   );
-  return result.rows[0]?.position ?? null;
+  return result.rows[0]?.position || null;
 };
 
 // Puts the activity between `previousId` and the activity after it. The next

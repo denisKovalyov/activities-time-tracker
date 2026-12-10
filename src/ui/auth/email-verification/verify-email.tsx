@@ -11,6 +11,9 @@ import { Logo } from '@/ui/common/logo';
 import { Skeleton } from '@/ui/common/skeleton';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
+const CARD_CLASSES =
+  'w-80 rounded-md bg-card p-6 text-center text-card-foreground';
+
 export function VerifyEmail() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
@@ -42,7 +45,7 @@ export function VerifyEmail() {
   }
 
   return (
-    <div className="w-80 rounded-md bg-card p-6 text-center text-card-foreground">
+    <div className={CARD_CLASSES}>
       <div className="mb-4 flex h-14 justify-center">
         <Logo />
       </div>

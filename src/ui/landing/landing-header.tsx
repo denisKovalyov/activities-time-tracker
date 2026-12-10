@@ -3,9 +3,16 @@ import Link from 'next/link';
 import { Logo } from '@/ui/common/logo';
 import { LinkButton } from '@/ui/landing/link-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
+import { cn } from '@/lib/utils/common';
+
+const HEADER_CLASSES = cn(
+  'mx-auto flex w-full max-w-content items-center justify-between gap-4 px-5',
+  'py-5',
+  'sm:px-8',
+);
 
 export const LandingHeader = () => (
-  <header className="mx-auto flex w-full max-w-content items-center justify-between gap-4 px-5 py-5 sm:px-8">
+  <header className={HEADER_CLASSES}>
     <Link
       href={PUBLIC_ROUTES.home}
       className="flex items-center gap-2.5 text-foreground"
