@@ -14,7 +14,7 @@ export const useNavigation = () => {
   };
 
   // The native history API updates useSearchParams without a request to the
-  // server
+  // server (used for dialogs and the reorder mode)
   const setQueryParams = (parameters: { [name: string]: string }) =>
     window.history.pushState(
       null,

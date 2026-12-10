@@ -23,6 +23,7 @@ const STARTERS = [
 
 export const EmptyDashboard = () => {
   const { setQueryParams } = useNavigation();
+  const openNewActivityDialog = () => setQueryParams({ addActivity: 'true' });
   const [isPending, startTransition] = useTransition();
   const [creatingName, setCreatingName] = useState<string | null>(null);
 
@@ -50,7 +51,7 @@ export const EmptyDashboard = () => {
           more any time.
         </p>
       </div>
-      <Button size="lg" onClick={() => setQueryParams({ addActivity: 'true' })}>
+      <Button size="lg" onClick={openNewActivityDialog}>
         <Plus weight="bold" size={16} />
         New activity
       </Button>

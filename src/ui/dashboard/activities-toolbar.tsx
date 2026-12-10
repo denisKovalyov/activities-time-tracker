@@ -30,7 +30,8 @@ export const ActivitiesToolbar = ({
       )}
       {reorderMode ? (
         <Button
-          // The order is already saved on every drop (see useActivitiesOrder)
+          // The order is already saved on every drop (see useActivitiesOrder),
+          // so this only closes the reorder mode
           onClick={clearQueryParams}
         >
           <Check weight="bold" size={16} />
