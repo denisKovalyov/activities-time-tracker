@@ -72,33 +72,24 @@ In CI the tests run against a Postgres service container.
 ### Tailwind classes
 
 Prettier (`prettier-plugin-tailwindcss`) sorts classes in `className`, `cn()`
-and `cva()`. Class strings anywhere else (a short constant, a value in an
-object) are not sorted, so write them in the same order by hand. It is
-Tailwind's own order:
+and `cva()` in Tailwind's own order
+([how classes are sorted](https://tailwindcss.com/blog/automatic-class-sorting-with-prettier#how-classes-are-sorted)).
+Write other class strings (a short constant, a value in an object) in the
+same order:
 
-1. Own classes, not from Tailwind: `group`, `dark`, `toast-tile`
-2. Position: `sr-only`, `pointer-events-none`, `absolute`, `inset-0`, `z-10`
-3. Margin: `m-*`, `mt-*`
-4. Display: `flex`, `grid`, `hidden`, `block`
-5. Size: `aspect-*`, `h-*`, `min-h-*`, `w-*`, `max-w-*`
-6. Flex item, transform, cursor: `flex-1`, `shrink-0`, `translate-*`,
-   `animate-pulse`, `cursor-pointer`
-7. Flex and grid container: `grid-cols-*`, `flex-col`, `items-*`,
-   `justify-*`, `gap-*`
-8. Overflow and wrapping: `overflow-hidden`, `truncate`, `whitespace-nowrap`
-9. Border and background: `rounded-*`, `border`, `border-*`, `bg-*`,
-   `object-*`
-10. Padding: `p-*`, `px-*`
-11. Text: `text-center`, `text-sm`, `font-bold`, `tabular-nums`, `leading-*`,
-    `tracking-*`, then the colour `text-muted-foreground`
-12. Effects: `opacity-*`, `shadow-*`, `ring-*`, `transition-*`, `duration-*`
-13. Classes from plugins: `animate-in`, `fade-in-0`
-14. States: `hover:`, `focus-visible:`, `disabled:`, `group-hover:`,
-    `aria-*:`, `data-[…]:`, `motion-reduce:`, `dark:`
-15. Breakpoints, from the smallest: `xs:`, `sm:`, `md:`, `lg:`, `xl:`
+1. Own classes, not from Tailwind: `group`, `toast-tile`
+2. Layout: position, margin, display, size, flex and grid
+   (`absolute z-10 mt-2 flex h-10 w-full flex-1 items-center gap-2`)
+3. Overflow and wrapping: `overflow-hidden truncate`
+4. Box: border, background, padding (`rounded-xl border bg-card p-4`)
+5. Text: alignment, size, weight, line height, then colour
+   (`text-sm font-bold leading-tight text-muted-foreground`)
+6. Effects and animation: `opacity-*`, `shadow-*`, `transition-*`,
+   `animate-in`
+7. States (`hover:`, `focus-visible:`, `data-[…]:`), then breakpoints from
+   the smallest (`xs:` … `xl:`)
 
-Within a state or a breakpoint the classes follow the same order. When unsure,
-put the string in a `className` and run `npm run prettier`.
+When unsure, put the string in a `className` and run `npm run prettier`.
 
 A class list that doesn't fit on one line goes into an UPPER_CASE
 `*_CLASSES` constant at the top of the file, built with `cn()` from short
