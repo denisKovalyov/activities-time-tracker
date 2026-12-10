@@ -1,5 +1,3 @@
-'use client';
-
 import { type ComponentProps, type KeyboardEvent, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import { Eyedropper } from '@phosphor-icons/react';
@@ -49,7 +47,8 @@ export function ColorPicker({
     onChange(color);
   };
 
-  // A radio group: one Tab stop, arrows select the previous or next colour.
+  // A radio group: one Tab stop, arrows select the previous or next colour
+  // and stop at the ends, as in the icon grid.
   // Without a custom colour yet, the custom swatch only takes focus, so
   // Enter can open its picker.
   const options = [...COLORS, custom];
@@ -66,7 +65,8 @@ export function ColorPicker({
       ),
     ];
     const focused = radios.indexOf(document.activeElement as HTMLButtonElement);
-    const next = (focused + step + options.length) % options.length;
+    const next = focused + step;
+    if (next < 0 || next >= radios.length) return;
     if (options[next]) onChange(options[next]);
     radios[next].focus();
   };

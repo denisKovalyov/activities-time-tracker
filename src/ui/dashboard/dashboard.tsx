@@ -4,7 +4,7 @@ import { ActivitiesList } from '@/ui/dashboard/activities-list';
 import { ActivitiesToolbar } from '@/ui/dashboard/activities-toolbar';
 import { DashboardHeader } from '@/ui/dashboard/dashboard-header';
 import { DashboardTracker } from '@/ui/dashboard/dashboard-tracker';
-import { FirstRun } from '@/ui/dashboard/first-run';
+import { EmptyDashboard } from '@/ui/dashboard/empty-dashboard';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import type { Day } from '@/lib/utils/day';
@@ -32,7 +32,7 @@ export const Dashboard = ({
           <ActivitiesList activities={activities} reorderMode={reorderMode} />
         </>
       ) : (
-        <FirstRun />
+        <EmptyDashboard />
       )}
     </div>
   );

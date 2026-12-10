@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowsDownUp, Check, Plus } from '@phosphor-icons/react';
 
 import { Button } from '@/ui/common/button';

@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowsDownUp, PencilSimple, Trash } from '@phosphor-icons/react';
 
 import { ActivityTile } from '@/ui/common/activity-tile';

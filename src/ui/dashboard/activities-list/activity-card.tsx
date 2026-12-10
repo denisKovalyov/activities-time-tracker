@@ -1,5 +1,3 @@
-'use client';
-
 import { type PointerEvent, useState } from 'react';
 import { Reorder, useDragControls } from 'framer-motion';
 import { DotsSixVertical, Play, Stop } from '@phosphor-icons/react';
@@ -96,8 +94,8 @@ export const ActivityCard = ({
           className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={(event) => {
             const opener = event.currentTarget;
-            // The sheet hides the page from assistive technology, so focus
-            // can't stay on it
+            // The actions sheet on mobile devices hides the page from screen
+            // readers, so focus can't stay on this button
             opener.blur();
             onOpenActions(opener);
           }}

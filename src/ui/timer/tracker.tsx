@@ -1,5 +1,3 @@
-'use client';
-
 import { Play, Stop } from '@phosphor-icons/react';
 
 import { ActivityName } from '@/ui/common/activity-name';

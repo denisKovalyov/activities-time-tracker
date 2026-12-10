@@ -1,5 +1,3 @@
-'use client';
-
 import { useState, useTransition } from 'react';
 import { Plus } from '@phosphor-icons/react';
 
@@ -23,14 +21,13 @@ const STARTERS = [
   colorVars: getActivityColorVars(starter.color),
 }));
 
-// The dashboard before the first activity
-export const FirstRun = () => {
+export const EmptyDashboard = () => {
   const { router, pathname, stringifyQueryParams } = useNavigation();
   const [isPending, startTransition] = useTransition();
-  const [creating, setCreating] = useState<string | null>(null);
+  const [creatingName, setCreatingName] = useState<string | null>(null);
 
   const create = ({ name, icon, color }: (typeof STARTERS)[number]) => {
-    setCreating(name);
+    setCreatingName(name);
     startTransition(async () => {
       const result = await createActivity({ name, icon, color }).catch(() =>
         requestFailed(),
@@ -74,11 +71,11 @@ export const FirstRun = () => {
               key={starter.name}
               type="button"
               disabled={isPending}
-              aria-busy={creating === starter.name && isPending}
+              aria-busy={creatingName === starter.name && isPending}
               className="inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised py-1.5 pl-1.5 pr-4 text-[15px] font-bold transition-colors hover:bg-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 aria-busy:opacity-100"
               onClick={() => create(starter)}
             >
-              {creating === starter.name && isPending ? (
+              {creatingName === starter.name && isPending ? (
                 <span className="flex h-9 w-9 items-center justify-center p-2 text-primary">
                   <Spinner />
                 </span>

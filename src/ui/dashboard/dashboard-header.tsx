@@ -1,5 +1,3 @@
-'use client';
-
 import { useTotalSeconds } from '@/ui/timer/timer-provider';
 import { type Day, formatWeekday } from '@/lib/utils/day';
 import { formatDuration } from '@/lib/utils/time-format';
