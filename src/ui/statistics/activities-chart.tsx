@@ -102,7 +102,7 @@ export const ActivitiesChart = ({
       total={total}
       emptyText={emptyText}
     >
-      {bars.length > 0 && (
+      {bars.length > 0 ? (
         <ul className="grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm">
           {bars.map(({ id, name, color, value }) => (
             <Row
@@ -123,7 +123,7 @@ export const ActivitiesChart = ({
             />
           )}
         </ul>
-      )}
+      ) : null}
     </StatisticsCard>
   );
 };

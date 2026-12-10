@@ -39,7 +39,7 @@ export const DaysChart = ({
       total={total}
       emptyText="No time tracked in the last 7 days."
     >
-      {(total > 0 || timer) && (
+      {total > 0 || timer ? (
         <ol className="flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5">
           {bars.map(({ day, value }) => {
             const isToday = day === today;
@@ -88,7 +88,7 @@ export const DaysChart = ({
             );
           })}
         </ol>
-      )}
+      ) : null}
     </StatisticsCard>
   );
 };
