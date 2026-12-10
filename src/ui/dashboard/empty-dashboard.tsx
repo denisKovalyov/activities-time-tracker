@@ -22,7 +22,7 @@ const STARTERS = [
 }));
 
 export const EmptyDashboard = () => {
-  const { router, pathname, stringifyQueryParams } = useNavigation();
+  const { setQueryParams } = useNavigation();
   const [isPending, startTransition] = useTransition();
   const [creatingName, setCreatingName] = useState<string | null>(null);
 
@@ -50,14 +50,7 @@ export const EmptyDashboard = () => {
           more any time.
         </p>
       </div>
-      <Button
-        size="lg"
-        onClick={() =>
-          router.push(
-            `${pathname}?${stringifyQueryParams({ addActivity: 'true' })}`,
-          )
-        }
-      >
+      <Button size="lg" onClick={() => setQueryParams({ addActivity: 'true' })}>
         <Plus weight="bold" size={16} />
         New activity
       </Button>

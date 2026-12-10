@@ -5,7 +5,6 @@ import { useTransition } from 'react';
 import { ConfirmDialog } from '@/ui/common/confirm-dialog';
 import { deleteActivity } from '@/lib/actions/activities';
 import { useNavigation } from '@/ui/hooks/use-navigation';
-import { useUrlDialog } from '@/ui/hooks/use-url-dialog';
 import { toast } from '@/ui/hooks/use-toast';
 import type { Activity } from '@/lib/types';
 
@@ -16,11 +15,12 @@ export const RemoveActivityDialog = ({
 }) => {
   // Pending until the dialog is closed
   const [isPending, startTransition] = useTransition();
-  const { searchParams } = useNavigation();
+  const { searchParams, clearQueryParams } = useNavigation();
 
   const activityId = searchParams.get('removeActivity');
   const activity = activities.find(({ id }) => id === activityId);
-  const { isOpen, close } = useUrlDialog(activityId);
+  const isOpen = Boolean(activityId);
+  const close = clearQueryParams;
 
   const handleConfirm = () =>
     startTransition(async () => {

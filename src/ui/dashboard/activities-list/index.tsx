@@ -17,7 +17,7 @@ export const ActivitiesList = ({
   activities: ActivityView[];
   reorderMode: boolean;
 }) => {
-  const { router, pathname, stringifyQueryParams } = useNavigation();
+  const { setQueryParams } = useNavigation();
   const { activitiesList, isSaving, handleReorder, handleDrop } =
     useActivitiesOrder(activities);
 
@@ -26,7 +26,7 @@ export const ActivitiesList = ({
   const actionsOpener = useRef<HTMLButtonElement | null>(null);
 
   const open = (param: string, value: string) =>
-    router.push(`${pathname}?${stringifyQueryParams({ [param]: value })}`);
+    setQueryParams({ [param]: value });
   const edit = (id: string) => open('editActivity', id);
   const reorder = () => open('reorder', 'true');
   const remove = (id: string) => open('removeActivity', id);

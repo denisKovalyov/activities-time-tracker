@@ -10,12 +10,11 @@ export const ActivitiesToolbar = ({
   count: number;
   reorderMode: boolean;
 }) => {
-  const { router, pathname, stringifyQueryParams } = useNavigation();
+  const { setQueryParams, clearQueryParams } = useNavigation();
 
-  const open = (param: string) =>
-    router.push(`${pathname}?${stringifyQueryParams({ [param]: 'true' })}`);
+  const open = (param: string) => setQueryParams({ [param]: 'true' });
   // The order is already saved on every drop (see useActivitiesOrder)
-  const finishReordering = () => router.push(pathname);
+  const finishReordering = clearQueryParams;
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
