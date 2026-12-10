@@ -38,7 +38,7 @@ const ToastViewport = ({
 );
 
 const toastVariants = cva(
-  cn(
+  [
     'pointer-events-auto relative flex w-full items-center gap-3',
     'overflow-hidden rounded-[14px] border-1.5 bg-popover p-3 pr-11',
     'text-[15px] font-semibold text-popover-foreground shadow-dialog',
@@ -52,20 +52,20 @@ const toastVariants = cva(
     'data-[state=closed]:slide-out-to-right-full',
     'data-[state=open]:slide-in-from-top-full',
     'data-[state=open]:md:slide-in-from-bottom-full',
-  ),
+  ],
   {
     variants: {
       variant: {
         default: '',
-        success: cn(
+        success: [
           'border-success/60',
           '[&_.toast-tile]:bg-success/15 [&_.toast-tile]:text-success',
-        ),
-        destructive: cn(
+        ],
+        destructive: [
           'border-destructive/60',
           '[&_.toast-tile]:bg-destructive/15',
           '[&_.toast-tile]:text-destructive',
-        ),
+        ],
       },
     },
     defaultVariants: {
