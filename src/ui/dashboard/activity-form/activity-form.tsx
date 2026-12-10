@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useTransition } from 'react';
+import { useCallback, useId, useMemo, useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useForm, useWatch } from 'react-hook-form';
@@ -7,12 +7,19 @@ import type { Activity, ActivityFields } from '@/lib/types';
 import { ActivitySchema } from '@/lib/validation';
 import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/ui/common/form/form';
 import { IconPicker } from '@/ui/dashboard/activity-form/icon-picker';
 import {
   ColorPicker,
   getRandomColor,
 } from '@/ui/dashboard/activity-form/color-picker';
-import { LoadingOverlay } from '@/ui/common/loading-overlay';
+import { ActivityPreview } from '@/ui/dashboard/activity-form/activity-preview';
 import { createActivity, updateActivity } from '@/lib/actions/activities';
 import { requestFailed } from '@/lib/actions/utils/result';
 import { toast } from '@/ui/hooks/use-toast';
@@ -21,21 +28,23 @@ import {
   isDuplicate,
   retrieveUpdatedValues,
 } from '@/ui/dashboard/activity-form/utils';
-import './hex-color-picker.css';
 
 const ACTIVITY_ADD_SUCCESS = 'Activity was successfully added!';
 const ACTIVITY_EDIT_SUCCESS = 'Activity was successfully saved!';
 
 export function ActivityForm({
   onSubmit,
+  onCancel,
   activities,
   activityId,
 }: {
   onSubmit: () => void;
+  onCancel: () => void;
   activities: Activity[];
-  activityId?: string | null;
+  activityId: string | null;
 }) {
   const [isPending, startTransition] = useTransition();
+  const colourLabelId = useId();
 
   const editable = activityId
     ? activities.find(({ id }) => id === activityId)
@@ -65,7 +74,7 @@ export function ActivityForm({
 
   const handleColorChange = useCallback(
     (value: string) => {
-      setValue('color', value.slice(1));
+      setValue('color', value);
       void trigger('color');
     },
     [setValue, trigger],
@@ -118,44 +127,65 @@ export function ActivityForm({
     : false;
 
   return (
-    <div className="mx-auto w-2/3 min-w-64">
-      <LoadingOverlay show={isPending} />
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(handleSubmit)}
+        className="flex flex-col gap-[22px]"
+      >
+        <ActivityPreview
+          activityId={activityId}
+          name={name}
+          icon={icon}
+          color={color}
+        />
 
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-col [&>div]:mb-4"
-        >
-          <FormFieldInput name="name" label="Name" />
+        <FormFieldInput name="name" label="Name" autoComplete="off" />
 
-          <ColorPicker
-            name="color"
-            label="Color"
-            value={color}
-            onColorChange={handleColorChange}
-          />
+        <FormField
+          control={control}
+          name="icon"
+          render={({ fieldState }) => (
+            <FormItem>
+              <FormLabel>Icon</FormLabel>
+              <FormControl>
+                <IconPicker
+                  selected={icon}
+                  onSelect={handleIconChange}
+                  invalid={Boolean(fieldState.error)}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-          <FormFieldInput
-            name="icon"
-            label="Icon"
-            renderCustomInput={(className) => (
-              <IconPicker
-                selected={icon}
-                onSelect={handleIconChange}
-                className={className}
-              />
-            )}
-          />
+        <FormField
+          control={control}
+          name="color"
+          render={() => (
+            <FormItem>
+              <FormLabel id={colourLabelId}>Colour</FormLabel>
+              <FormControl>
+                <ColorPicker
+                  aria-labelledby={colourLabelId}
+                  value={color}
+                  onChange={handleColorChange}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-          <Button
-            type="submit"
-            className="mt-auto w-full"
-            disabled={disableSubmit}
-          >
-            {`${activityId ? 'Save' : 'Create'} Activity`}
+        <div className="mt-auto flex flex-col-reverse gap-2.5 pt-1 xs:flex-row xs:justify-end">
+          <Button type="button" variant="outline" onClick={onCancel}>
+            Cancel
           </Button>
-        </form>
-      </Form>
-    </div>
+          <Button type="submit" loading={isPending} disabled={disableSubmit}>
+            {activityId ? 'Save changes' : 'Create activity'}
+          </Button>
+        </div>
+      </form>
+    </Form>
   );
 }

@@ -1,5 +1,3 @@
-'use client';
-
 import { type PointerEvent, useState } from 'react';
 import { Reorder, useDragControls } from 'framer-motion';
 import { DotsSixVertical, Play, Stop } from '@phosphor-icons/react';
@@ -94,7 +92,13 @@ export const ActivityCard = ({
           type="button"
           aria-haspopup="dialog"
           className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          onClick={(event) => onOpenActions(event.currentTarget)}
+          onClick={(event) => {
+            const opener = event.currentTarget;
+            // The actions sheet on mobile devices hides the page from screen
+            // readers, so focus can't stay on this button
+            opener.blur();
+            onOpenActions(opener);
+          }}
         >
           <ActivityTile
             icon={icon}

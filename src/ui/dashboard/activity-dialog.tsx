@@ -1,33 +1,45 @@
 'use client';
 
-import { DialogWrapper } from '@/ui/common/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/ui/common/dialog';
 import { ActivityForm } from '@/ui/dashboard/activity-form/activity-form';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { useUrlDialog } from '@/ui/hooks/use-url-dialog';
 import type { Activity } from '@/lib/types';
 
 export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
-  const { router, pathname, searchParams } = useNavigation();
+  const { searchParams } = useNavigation();
 
   const addActivity = searchParams.get('addActivity');
   const editActivityId = searchParams.get('editActivity');
-  const redirect = () => router.push(pathname);
-
   const editable = activities.find(({ id }) => id === editActivityId);
-  const showDialog = Boolean(addActivity || editable);
-  const header = addActivity ? 'New activity' : 'Edit activity';
+  const { isOpen, close } = useUrlDialog(
+    addActivity ? 'add' : (editable?.id ?? null),
+  );
 
   return (
-    <DialogWrapper
-      show={showDialog}
-      onOpenChange={redirect}
-      header={header}
-      content={
+    <Dialog open={isOpen} onOpenChange={close}>
+      <DialogContent className="grid-rows-[auto_1fr] sm:max-w-[540px]">
+        <DialogHeader>
+          <DialogTitle>
+            {addActivity ? 'New activity' : 'Edit activity'}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            Name, icon and colour of the activity
+          </DialogDescription>
+        </DialogHeader>
         <ActivityForm
-          activityId={editActivityId}
+          activityId={editable ? editable.id : null}
           activities={activities}
-          onSubmit={redirect}
+          onSubmit={close}
+          onCancel={close}
         />
-      }
-    />
+      </DialogContent>
+    </Dialog>
   );
 };
