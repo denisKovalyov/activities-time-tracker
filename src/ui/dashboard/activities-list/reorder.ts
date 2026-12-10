@@ -33,6 +33,6 @@ export const getMoves = (original: string[], reordered: string[]): Move[] => {
   );
 
   return reordered
-    .map((id, i) => ({ id, previousId: reordered[i - 1] ?? null }))
+    .map((id, i) => ({ id, previousId: reordered[i - 1] || null }))
     .filter((_, i) => !staying.has(i));
 };

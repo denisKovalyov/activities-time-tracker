@@ -15,7 +15,7 @@ const TEXT_WARNING = `If you don't receive the email within the next few minutes
 export function EmailSentMessage() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
-  const href = `${PUBLIC_ROUTES.resetPasswordRequest}?email=${encodeURIComponent(email ?? '')}`;
+  const href = `${PUBLIC_ROUTES.resetPasswordRequest}?email=${encodeURIComponent(email || '')}`;
 
   return (
     <div className="w-80 rounded-md bg-card p-6 text-card-foreground">

@@ -56,7 +56,7 @@ export function PasswordSaveForm() {
       }
 
       const loginResult = await authenticate({
-        email: email ?? '',
+        email: email || '',
         password: values.password,
       });
 

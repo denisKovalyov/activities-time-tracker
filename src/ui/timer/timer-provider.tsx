@@ -55,7 +55,7 @@ export const TimerProvider = ({
 }) => {
   const serverState = useMemo<TimerState>(
     () => ({
-      activeId: timer?.activityId ?? null,
+      activeId: timer?.activityId || null,
       currentRunStartedAt: timer?.startedAt.getTime() ?? null,
       totals,
       totalsCountedAt,

@@ -9,6 +9,12 @@ import {
 import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { cn } from '@/lib/utils/common';
+
+const GRID_CLASSES = cn(
+  'grid grid-cols-1 gap-2',
+  'sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4',
+);
 
 export const ActivitiesList = ({
   activities,
@@ -54,7 +60,7 @@ export const ActivitiesList = ({
 
   return (
     <>
-      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4">
+      <ul className={GRID_CLASSES}>
         {activitiesList.map((activity) => (
           <ActivityCard
             key={activity.id}

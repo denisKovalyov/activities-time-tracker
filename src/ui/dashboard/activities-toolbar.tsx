@@ -2,6 +2,12 @@ import { ArrowsDownUp, Check, Plus } from '@phosphor-icons/react';
 
 import { Button } from '@/ui/common/button';
 import { useNavigation } from '@/ui/hooks/use-navigation';
+import { cn } from '@/lib/utils/common';
+
+const HINT_CLASSES = cn(
+  'min-w-0 flex-1 text-[17px] text-muted-foreground',
+  'md:text-xl',
+);
 
 export const ActivitiesToolbar = ({
   count,
@@ -17,9 +23,7 @@ export const ActivitiesToolbar = ({
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       {reorderMode ? (
-        <p className="min-w-0 flex-1 text-[17px] text-muted-foreground md:text-xl">
-          Drag to reorder
-        </p>
+        <p className={HINT_CLASSES}>Drag to reorder</p>
       ) : (
         <div className="flex min-w-0 flex-1 flex-col">
           <h2 className="text-[17px] md:text-xl">Activities</h2>

@@ -43,7 +43,7 @@ export const DashboardTracker = ({
   // Until the refresh brings the activity, the timer can still be stopped
   return (
     <Tracker
-      activity={running ?? { ...UNKNOWN_ACTIVITY, id: activeId }}
+      activity={running || { ...UNKNOWN_ACTIVITY, id: activeId }}
       size="large"
       className="z-10 bg-card max-md:sticky max-md:top-1"
     />

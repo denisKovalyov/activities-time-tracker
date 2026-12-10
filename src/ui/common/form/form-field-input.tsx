@@ -20,6 +20,9 @@ import {
 import { Input, InputProps } from '@/ui/common/form/input';
 import { TooltipWrapper } from '@/ui/common/tooltip';
 
+const INPUT_ERROR_CLASSES =
+  'border-destructive [&+button>svg]:text-destructive [&>svg]:text-destructive';
+
 export interface FormFieldInputProps extends InputProps {
   name: string;
   label: string;
@@ -56,10 +59,7 @@ export const FormFieldInput = ({
 
   const hasError = name in errors;
 
-  const inputClassName = clsx({
-    'border-destructive [&+button>svg]:text-destructive [&>svg]:text-destructive':
-      hasError,
-  });
+  const inputClassName = clsx({ [INPUT_ERROR_CLASSES]: hasError });
 
   const renderInput = (field: ControllerRenderProps) => {
     const input = renderCustomInput ? (

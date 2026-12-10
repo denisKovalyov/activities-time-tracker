@@ -10,7 +10,7 @@ export const useLiveSeconds = (
   const now = useNow(timer !== null);
   return getUncountedRunSeconds(
     {
-      activeId: timer?.activityId ?? null,
+      activeId: timer?.activityId || null,
       currentRunStartedAt: timer?.startedAt.getTime() ?? null,
     },
     now,

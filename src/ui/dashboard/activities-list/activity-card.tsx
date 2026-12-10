@@ -11,6 +11,17 @@ import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
 import { cn } from '@/lib/utils/common';
 
+const OPEN_ACTIONS_CLASSES = cn(
+  'flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left',
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+);
+const CARD_CLASSES = cn(
+  'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px]',
+  'sm:flex',
+);
+const ROW_CLASSES =
+  'relative flex items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3';
+
 // A separate component, so only it re-renders while the timer runs
 const ActivityTime = ({
   activityId,
@@ -91,7 +102,7 @@ export const ActivityCard = ({
         <button
           type="button"
           aria-haspopup="dialog"
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={OPEN_ACTIONS_CLASSES}
           onClick={(event) => {
             const opener = event.currentTarget;
             // The actions sheet on mobile devices hides the page from screen
@@ -119,12 +130,7 @@ export const ActivityCard = ({
         />
       </div>
 
-      <div
-        className={cn(
-          'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px] sm:flex',
-          border,
-        )}
-      >
+      <div className={cn(CARD_CLASSES, border)}>
         <div className="flex items-center gap-3">
           <ActivityTile
             icon={icon}
@@ -182,7 +188,7 @@ export const ReorderableActivity = ({
       onDragEnd={onDrop}
       onDragTransitionEnd={() => setIsDragging(false)}
       className={cn(
-        'relative flex items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3',
+        ROW_CLASSES,
         isDragging && 'z-10 cursor-grabbing shadow-dialog',
       )}
     >

@@ -66,3 +66,43 @@ To use another local database, set `TEST_DATABASE_URL` (by default
 `postgres://postgres@localhost:54329/postgres`).
 
 In CI the tests run against a Postgres service container.
+
+## Code style
+
+### Tailwind classes
+
+Prettier (`prettier-plugin-tailwindcss`) sorts classes in `className`, `cn()`
+and `cva()` in Tailwind's own order
+([how classes are sorted](https://tailwindcss.com/blog/automatic-class-sorting-with-prettier#how-classes-are-sorted)).
+Write other class strings (a short constant, a value in an object) in the
+same order:
+
+1. Own classes, not from Tailwind: `group`, `toast-tile`
+2. Layout: position, margin, display, size, flex and grid
+   (`absolute z-10 mt-2 flex h-10 w-full flex-1 items-center gap-2`)
+3. Overflow and wrapping: `overflow-hidden truncate`
+4. Box: border, background, padding (`rounded-xl border bg-card p-4`)
+5. Text: alignment, size, weight, line height, then colour
+   (`text-sm font-bold leading-tight text-muted-foreground`)
+6. Effects and animation: `opacity-*`, `shadow-*`, `transition-*`,
+   `animate-in`
+7. States (`hover:`, `focus-visible:`, `data-[…]:`), then breakpoints from
+   the smallest (`xs:` … `xl:`)
+
+When unsure, put the string in a `className` and run `npm run prettier`.
+
+A class list that doesn't fit on one line goes into an UPPER_CASE
+`*_CLASSES` constant at the top of the file, built with `cn()` from short
+strings: base classes, then states, then breakpoints, each group on its own
+line. Short lists stay plain strings, without `cn()`. In `cva()` a long list
+is an array of strings instead of `cn()`. Prettier sorts each string on its
+own and never moves a class to another line, so put a new class into its
+group's line by hand.
+
+```ts
+const CARD_CLASSES = cn(
+  'flex flex-col gap-3.5 rounded-card border bg-card p-4',
+  'hover:border-foreground/40',
+  'sm:gap-5 sm:p-6',
+);
+```

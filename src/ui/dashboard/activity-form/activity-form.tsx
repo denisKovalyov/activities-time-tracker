@@ -28,6 +28,12 @@ import {
   isDuplicate,
   retrieveUpdatedValues,
 } from '@/ui/dashboard/activity-form/utils';
+import { cn } from '@/lib/utils/common';
+
+const BUTTONS_CLASSES = cn(
+  'mt-auto flex flex-col-reverse gap-2.5 pt-1',
+  'xs:flex-row xs:justify-end',
+);
 
 const ACTIVITY_ADD_SUCCESS = 'Activity was successfully added!';
 const ACTIVITY_EDIT_SUCCESS = 'Activity was successfully saved!';
@@ -177,7 +183,7 @@ export function ActivityForm({
           )}
         />
 
-        <div className="mt-auto flex flex-col-reverse gap-2.5 pt-1 xs:flex-row xs:justify-end">
+        <div className={BUTTONS_CLASSES}>
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>

@@ -6,6 +6,9 @@ import { useActivitySeconds } from '@/ui/timer/timer-provider';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { cn } from '@/lib/utils/common';
 
+const PREVIEW_CLASSES =
+  'flex items-center gap-3.5 rounded-2xl border bg-background p-3.5';
+
 // How the activity will look on the dashboard, updated while editing
 export const ActivityPreview = ({
   activityId,
@@ -19,7 +22,7 @@ export const ActivityPreview = ({
   color: string;
 }) => {
   const [h, m, s] = useCalculateTimeValues(
-    useActivitySeconds(activityId ?? ''),
+    useActivitySeconds(activityId || ''),
   );
   const colorVars = useMemo(
     () => getActivityColorVars(color.length === 6 ? color : '9DB5BC'),
@@ -27,7 +30,7 @@ export const ActivityPreview = ({
   );
 
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border bg-background p-3.5">
+    <div className={PREVIEW_CLASSES}>
       <ActivityTile
         icon={icon}
         colorVars={colorVars}

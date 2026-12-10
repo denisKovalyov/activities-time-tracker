@@ -1,4 +1,14 @@
 import { DemoClock } from '@/ui/landing/demo-clock';
+import { cn } from '@/lib/utils/common';
+
+const CENTER_CLASSES = cn(
+  'absolute inset-0 flex flex-col items-center justify-center gap-1.5',
+  'text-center',
+);
+const LABEL_CLASSES =
+  'inline-flex items-center gap-2 text-base text-foreground/80';
+const TIME_CLASSES =
+  'text-[clamp(36px,4vw,52px)] font-light leading-tight text-accent';
 
 const TRAILS = [
   {
@@ -59,7 +69,10 @@ export const HeroDial = () => (
       {TRAILS.map(({ d, gradient, width, className }) => (
         <g
           key={d}
-          className={`origin-[260px_260px] motion-reduce:animate-none ${className}`}
+          className={cn(
+            'origin-[260px_260px] motion-reduce:animate-none',
+            className,
+          )}
         >
           <path
             d={d}
@@ -71,12 +84,12 @@ export const HeroDial = () => (
         </g>
       ))}
     </svg>
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
-      <span className="inline-flex items-center gap-2 text-base text-foreground/80">
+    <div className={CENTER_CLASSES}>
+      <span className={LABEL_CLASSES}>
         <span className="h-2 w-2 rounded-full bg-accent" />
         Road trip
       </span>
-      <span className="text-[clamp(36px,4vw,52px)] font-light leading-tight text-accent">
+      <span className={TIME_CLASSES}>
         <DemoClock startSeconds={2533} />
       </span>
       <span className="text-sm text-foreground/80">Today 3 h 12 min</span>

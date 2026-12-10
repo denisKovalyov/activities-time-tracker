@@ -31,7 +31,7 @@ const brevoProvider: EmailProvider = {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
-        'api-key': process.env.BREVO_API_KEY ?? '',
+        'api-key': process.env.BREVO_API_KEY || '',
         'content-type': 'application/json',
         accept: 'application/json',
       },
@@ -47,7 +47,7 @@ const brevoProvider: EmailProvider = {
 
     if (!response.ok) {
       console.error('Failed to send email:', data);
-      throw new Error(data.message ?? 'Failed to send email');
+      throw new Error(data.message || 'Failed to send email');
     }
 
     return data;
@@ -64,4 +64,4 @@ const providerName =
   (process.env.NODE_ENV === 'production' ? 'brevo' : 'console');
 
 export const emailApiProvider: EmailProvider =
-  providers[providerName as keyof typeof providers] ?? brevoProvider;
+  providers[providerName as keyof typeof providers] || brevoProvider;

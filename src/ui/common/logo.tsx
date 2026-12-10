@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { cn } from '@/lib/utils/common';
 
 // Hidden before and after the intro, and when motion is reduced
-const INTRO_HAND =
+const INTRO_HAND_CLASSES =
   'animate-logo-intro-hand motion-reduce:animate-none motion-reduce:opacity-0';
 
 // `animate`: a running stopwatch (loader). `intro`: plays once, from play to
@@ -74,7 +74,7 @@ export const Logo = ({
             stroke="currentColor"
             strokeWidth="3.5"
             strokeLinecap="round"
-            className={intro ? INTRO_HAND : undefined}
+            className={intro ? INTRO_HAND_CLASSES : undefined}
           />
         )}
       </g>
@@ -84,7 +84,7 @@ export const Logo = ({
           cy="27"
           r="3"
           fill="currentColor"
-          className={intro ? INTRO_HAND : undefined}
+          className={intro ? INTRO_HAND_CLASSES : undefined}
         />
       )}
       {!animate && (

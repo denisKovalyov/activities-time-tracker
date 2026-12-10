@@ -11,6 +11,12 @@ import {
   ToastTitle,
   ToastViewport,
 } from '@/ui/common/toast';
+import { cn } from '@/lib/utils/common';
+
+const TILE_CLASSES = cn(
+  'toast-tile flex h-[34px] w-[34px] flex-none items-center justify-center',
+  'rounded-[10px]',
+);
 
 export function Toaster() {
   const { toasts } = useToast();
@@ -28,7 +34,7 @@ export function Toaster() {
         return (
           <Toast key={id} {...props}>
             {StatusIcon && (
-              <span className="toast-tile flex h-[34px] w-[34px] flex-none items-center justify-center rounded-[10px]">
+              <span className={TILE_CLASSES}>
                 <StatusIcon size={20} />
               </span>
             )}

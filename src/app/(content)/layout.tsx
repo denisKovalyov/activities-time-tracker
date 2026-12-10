@@ -16,6 +16,22 @@ import { toDay } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { PROTECTED_ROUTES } from '@/lib/routes';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
+import { cn } from '@/lib/utils/common';
+
+const SIDEBAR_CLASSES = cn(
+  'hidden w-[248px] flex-none flex-col gap-7 border-r bg-card px-4 py-6',
+  'md:flex',
+);
+const MOBILE_HEADER_CLASSES = cn(
+  'flex flex-none items-center gap-2.5 px-4 pb-2 pt-4',
+  'md:hidden',
+);
+const PAGE_NAME_CLASSES =
+  'flex-1 truncate text-[22px] font-extrabold leading-tight';
+const MAIN_CLASSES = cn(
+  'flex-1 overflow-auto px-4 pb-4 pt-2',
+  'md:px-10 md:pb-12 md:pt-8',
+);
 
 export default async function Layout({ children }: { children: ReactNode }) {
   const [userId, timeZone] = await Promise.all([
@@ -50,7 +66,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
       <KeepDataFresh day={today} timeZone={timeZone} />
 
       <div className="flex h-dvh w-full">
-        <aside className="hidden w-[248px] flex-none flex-col gap-7 border-r bg-card px-4 py-6 md:flex">
+        <aside className={SIDEBAR_CLASSES}>
           <Link
             href={PROTECTED_ROUTES.dashboard}
             className="flex items-center gap-2.5 px-2"
@@ -71,7 +87,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex flex-none items-center gap-2.5 px-4 pb-2 pt-4 md:hidden">
+          <header className={MOBILE_HEADER_CLASSES}>
             <Link
               href={PROTECTED_ROUTES.dashboard}
               className="h-[30px] w-[30px] -translate-y-0.5"
@@ -79,13 +95,11 @@ export default async function Layout({ children }: { children: ReactNode }) {
             >
               <Logo />
             </Link>
-            <PageName className="flex-1 truncate text-[22px] font-extrabold leading-tight" />
+            <PageName className={PAGE_NAME_CLASSES} />
             <SignOutIconButton variant="outline" />
           </header>
 
-          <main className="flex-1 overflow-auto px-4 pb-4 pt-2 md:px-10 md:pb-12 md:pt-8">
-            {children}
-          </main>
+          <main className={MAIN_CLASSES}>{children}</main>
 
           <div className="flex-none md:hidden">
             <MiniTracker

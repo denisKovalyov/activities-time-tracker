@@ -5,6 +5,11 @@ import { Drawer as DrawerPrimitive } from 'vaul';
 
 import { cn } from '@/lib/utils/common';
 
+const CONTENT_CLASSES = cn(
+  'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[22px]',
+  'border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground',
+);
+
 const Drawer = ({
   shouldScaleBackground = true,
   ...props
@@ -39,10 +44,7 @@ const DrawerContent = ({
   <DrawerPortal>
     <DrawerOverlay />
     <DrawerPrimitive.Content
-      className={cn(
-        'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[22px] border bg-card pb-[env(safe-area-inset-bottom)] text-card-foreground',
-        className,
-      )}
+      className={cn(CONTENT_CLASSES, className)}
       {...props}
     >
       <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-border" />

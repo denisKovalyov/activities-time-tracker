@@ -13,6 +13,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/ui/common/dialog';
+import { cn } from '@/lib/utils/common';
+
+const ICON_TILE_CLASSES = cn(
+  'flex h-12 w-12 items-center justify-center rounded-[14px] bg-destructive/15',
+  'text-destructive',
+);
 
 export const ConfirmDialog = ({
   open,
@@ -38,7 +44,7 @@ export const ConfirmDialog = ({
       showClose={false}
       className="gap-[18px] sm:max-w-[420px]"
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-destructive/15 text-destructive">
+      <span className={ICON_TILE_CLASSES}>
         <Trash size={26} />
       </span>
       <DialogHeader className="gap-2 pr-0">

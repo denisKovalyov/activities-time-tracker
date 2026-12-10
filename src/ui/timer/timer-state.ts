@@ -44,7 +44,7 @@ export const getActivitySeconds = (
   activityId: string,
   now: number,
 ) =>
-  (state.totals[activityId] ?? 0) +
+  (state.totals[activityId] || 0) +
   (state.activeId === activityId
     ? getUncountedRunSeconds(state, now, state.totalsCountedAt)
     : 0);
@@ -73,7 +73,7 @@ export const timerReducer = (
   if (state.activeId && uncounted) {
     totals = {
       ...state.totals,
-      [state.activeId]: (state.totals[state.activeId] ?? 0) + uncounted,
+      [state.activeId]: (state.totals[state.activeId] || 0) + uncounted,
     };
   }
 
