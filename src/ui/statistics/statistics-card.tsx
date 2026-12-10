@@ -1,11 +1,9 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { formatDuration } from '@/lib/utils/time-format';
-import { PROTECTED_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
 
-// `children` is the chart; without it the card says nothing was tracked
+// `children` is the chart; without it the card shows `emptyText`
 export const StatisticsCard = ({
   title,
   dates,
@@ -34,17 +32,7 @@ export const StatisticsCard = ({
       <span className="text-right text-sm text-muted-foreground">Total</span>
     </div>
     {children ?? (
-      <>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">
-          {emptyText} Start a timer on the dashboard and it shows up here.
-        </p>
-        <Link
-          href={PROTECTED_ROUTES.dashboard}
-          className="self-start rounded-sm text-[15px] font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Go to the dashboard
-        </Link>
-      </>
+      <p className="text-[15px] text-muted-foreground">{emptyText}</p>
     )}
   </section>
 );

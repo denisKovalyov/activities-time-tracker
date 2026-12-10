@@ -1,6 +1,7 @@
 import { PageTitle } from '@/ui/layout/page-title';
 import { ActivitiesChart } from '@/ui/statistics/activities-chart';
 import { DaysChart } from '@/ui/statistics/days-chart';
+import { EmptyStatistics } from '@/ui/statistics/empty-statistics';
 import { getActivityBars } from '@/ui/statistics/utils';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndStatistics } from '@/lib/db/time-entries';
@@ -53,6 +54,19 @@ export default async function Statistics() {
       {...live}
     />
   );
+
+  const hasTime =
+    !!timer ||
+    Object.values(monthTotals).some((seconds) => seconds > 0) ||
+    days.some(({ seconds }) => seconds > 0);
+  if (!hasTime) {
+    return (
+      <>
+        <PageTitle>Statistics</PageTitle>
+        <EmptyStatistics hasActivities={activities.length > 0} />
+      </>
+    );
+  }
 
   return (
     <>
