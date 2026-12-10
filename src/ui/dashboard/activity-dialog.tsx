@@ -18,12 +18,12 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
   const addActivity = searchParams.get('addActivity');
   const editActivityId = searchParams.get('editActivity');
   const editable = activities.find(({ id }) => id === editActivityId);
-  const { open, close } = useUrlDialog(
+  const { isOpen, close } = useUrlDialog(
     addActivity ? 'add' : (editable?.id ?? null),
   );
 
   return (
-    <Dialog open={open} onOpenChange={close}>
+    <Dialog open={isOpen} onOpenChange={close}>
       <DialogContent className="grid-rows-[auto_1fr] sm:max-w-[540px]">
         <DialogHeader>
           <DialogTitle>

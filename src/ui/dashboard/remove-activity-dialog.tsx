@@ -20,7 +20,7 @@ export const RemoveActivityDialog = ({
 
   const activityId = searchParams.get('removeActivity');
   const activity = activities.find(({ id }) => id === activityId);
-  const { open, close } = useUrlDialog(activityId);
+  const { isOpen, close } = useUrlDialog(activityId);
 
   const handleConfirm = () =>
     startTransition(async () => {
@@ -40,7 +40,7 @@ export const RemoveActivityDialog = ({
 
   return (
     <ConfirmDialog
-      open={open}
+      open={isOpen}
       onOpenChange={close}
       title={`Delete “${activity.name}”?`}
       description="All time tracked for it is deleted too."
