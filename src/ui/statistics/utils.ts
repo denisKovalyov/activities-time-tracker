@@ -37,10 +37,11 @@ export const groupBars = (items: ActivityBar[], runningId: string | null) => {
 
   const running = sorted.find(({ id }) => id === runningId);
   const rest = sorted.filter(({ id }) => id !== runningId);
-  // Places for the rest: one goes to `others` and one to the running activity
-  const restPlaces = MAX_BARS - 1 - (running ? 1 : 0);
-  const shown = rest.slice(0, restPlaces);
-  const others = rest.slice(restPlaces);
+  // Places for the shown bars: one of MAX_BARS goes to `others` and one to
+  // the running activity
+  const shownPlaces = MAX_BARS - 1 - (running ? 1 : 0);
+  const shown = rest.slice(0, shownPlaces);
+  const others = rest.slice(shownPlaces);
 
   return {
     bars: running
