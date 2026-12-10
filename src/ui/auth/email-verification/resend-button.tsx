@@ -1,16 +1,18 @@
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/ui/common/button';
-import { LoadingOverlay } from '@/ui/common/loading-overlay';
 
 export function ResendButton() {
   const { pending } = useFormStatus();
 
   return (
-    <>
-      <LoadingOverlay show={pending} className="rounded-md" />
-      <Button type="submit" variant="outline">
-        Resend verification link
-      </Button>
-    </>
+    <Button
+      type="submit"
+      variant="outline"
+      size="lg"
+      className="w-full"
+      loading={pending}
+    >
+      Send the link again
+    </Button>
   );
 }

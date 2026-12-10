@@ -1,29 +1,30 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Button } from '@/ui/common/button';
-import { Form, FormFieldInput, FormMessage } from '@/ui/common/form';
-import { LoadingOverlay } from '@/ui/common/loading-overlay';
+import { Form, FormFieldInput } from '@/ui/common/form';
+import { toast } from '@/ui/hooks/use-toast';
+import { AuthHeading } from '@/ui/auth/common/auth-heading';
+import { AuthFooterLink } from '@/ui/auth/common/auth-footer-link';
 import { SendResetPasswordLinkSchema } from '@/lib/validation';
 import { sendResetPasswordLink } from '@/lib/actions/auth/reset-password';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
-const TITLE = 'Reset your password';
 const TEXT =
-  'Please enter email used for registration and we will send you link to set new password.';
-const TITLE_NOT_FOUND_LINK = 'Link Not Found or Expired';
+  'Enter the email you signed up with and we will send you a link to set a new password.';
 const TEXT_NOT_FOUND_LINK =
-  'The link to reset your password was not found or has expired. Please enter your email below to receive a new password reset link.';
+  'The link to reset your password was not found or has expired. Enter your email to get a new one.';
 
 export function SendLinkForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
   const notFoundLink = searchParams.get('not-found-link');
-  const [error, setError] = useState<string | null>();
+  const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof SendResetPasswordLinkSchema>>({
     resolver: zodResolver(SendResetPasswordLinkSchema),
@@ -32,43 +33,48 @@ export function SendLinkForm() {
     },
   });
 
-  const [isPending, startTransition] = useTransition();
-
-  const onSubmit = (values: z.infer<typeof SendResetPasswordLinkSchema>) => {
-    setError(null);
-
+  const onSubmit = (values: z.infer<typeof SendResetPasswordLinkSchema>) =>
     startTransition(async () => {
       const result = await sendResetPasswordLink(values.email);
-      if (result?.message) setError(result.message);
+      if (result?.message) {
+        toast({ title: result.message, variant: 'destructive' });
+      }
     });
-  };
-
-  const title = notFoundLink ? TITLE_NOT_FOUND_LINK : TITLE;
-  const text = notFoundLink ? TEXT_NOT_FOUND_LINK : TEXT;
-  const buttonText = notFoundLink ? 'Resend email' : 'Send email';
 
   return (
-    <div className="relative w-80 rounded-md bg-card p-6 text-card-foreground">
-      <LoadingOverlay show={isPending} className="rounded-md" />
-
-      <div className="prose-lg mb-4 text-center text-primary">{title}</div>
-      <div className="prose-sm mb-4">{text}</div>
+    <div className="flex flex-col gap-6">
+      <AuthHeading
+        title={notFoundLink ? 'Link not found or expired' : 'Reset password'}
+      >
+        {notFoundLink ? TEXT_NOT_FOUND_LINK : TEXT}
+      </AuthHeading>
 
       <Form {...form}>
-        {error && (
-          <div className="mb-4 [&>div]:mb-2">
-            <FormMessage>{error}</FormMessage>
-          </div>
-        )}
-
-        <form onSubmit={form.handleSubmit(onSubmit)} className="[&>div]:mb-4">
-          <FormFieldInput name="email" label="Email" />
-
-          <Button type="submit" className="mt-2 w-full">
-            {buttonText}
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col gap-4"
+        >
+          <FormFieldInput
+            name="email"
+            label="Email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
+          >
+            {notFoundLink ? 'Send a new link' : 'Send link'}
           </Button>
         </form>
       </Form>
+
+      <AuthFooterLink text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+        Sign in
+      </AuthFooterLink>
     </div>
   );
 }

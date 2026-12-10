@@ -1,17 +1,14 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { restartEmailVerification } from '@/lib/actions/auth/email-verification';
+import { toast } from '@/ui/hooks/use-toast';
+import { AuthHeading } from '@/ui/auth/common/auth-heading';
+import { AuthFooterLink } from '@/ui/auth/common/auth-footer-link';
 import { ResendButton } from './resend-button';
-import { Logo } from '@/ui/common/logo';
-import { FormErrorMessage } from '@/ui/common/form/form';
-
-const CARD_CLASSES =
-  'relative w-80 rounded-md bg-card p-6 text-center text-card-foreground';
-
-const DEFAULT_MESSAGE = 'A verification link has been sent to your email.';
+import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function EmailVerificationRequestForm() {
   const searchParams = useSearchParams();
@@ -23,30 +20,36 @@ export function EmailVerificationRequestForm() {
     undefined,
   );
 
-  const errorMessage = !formState?.success && formState?.message;
-  const successMessage = formState?.success && formState?.message;
+  useEffect(() => {
+    if (!formState) return;
+    toast({
+      title: formState.message,
+      variant: formState.success ? 'success' : 'destructive',
+    });
+  }, [formState]);
+
+  const emailText = email && (
+    <strong className="text-foreground">{email}</strong>
+  );
 
   return (
-    <div className={CARD_CLASSES}>
-      <div className="mb-2 flex h-14 justify-center">
-        <Logo />
-      </div>
+    <div className="flex flex-col gap-6">
+      <AuthHeading title="Verify your email">
+        {verificationSent ? (
+          <>We sent a verification link to {emailText || 'your email'}.</>
+        ) : (
+          <>Confirm {emailText || 'your email'} to sign in.</>
+        )}{' '}
+        Open the link from the email, then sign&nbsp;in.
+      </AuthHeading>
 
-      <h2 className="prose-lg mb-4 text-primary">
-        Please verify your email first
-      </h2>
-
-      {errorMessage && <FormErrorMessage>{errorMessage}</FormErrorMessage>}
-
-      {successMessage && <div className="prose-sm">{successMessage}</div>}
-
-      {verificationSent && !errorMessage && !successMessage && (
-        <div className="prose-sm">{DEFAULT_MESSAGE}</div>
-      )}
-
-      <form action={action} className="mt-4">
+      <form action={action}>
         <ResendButton />
       </form>
+
+      <AuthFooterLink text="Already verified?" href={PUBLIC_ROUTES.signIn}>
+        Sign in
+      </AuthFooterLink>
     </div>
   );
 }
