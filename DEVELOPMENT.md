@@ -95,7 +95,9 @@ A class list that doesn't fit on one line goes into an UPPER_CASE
 `*_CLASSES` constant at the top of the file, built with `cn()` from short
 strings: base classes, then states, then breakpoints, each group on its own
 line. Short lists stay plain strings, without `cn()`. In `cva()` a long list
-is an array of strings instead of `cn()`.
+is an array of strings instead of `cn()`. Prettier sorts each string on its
+own and never moves a class to another line, so put a new class into its
+group's line by hand.
 
 ```ts
 const CARD_CLASSES = cn(
