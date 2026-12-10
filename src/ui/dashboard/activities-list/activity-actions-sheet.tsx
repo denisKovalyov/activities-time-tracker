@@ -27,14 +27,14 @@ export const ActivityActionsSheet = ({
   onCloseAutoFocus,
   onEdit,
   onReorder,
-  onRemove,
+  onDelete,
 }: {
   activity: ActivityView | null;
   onClose: () => void;
   onCloseAutoFocus: () => void;
   onEdit: (id: string) => void;
   onReorder: () => void;
-  onRemove: (id: string) => void;
+  onDelete: (id: string) => void;
 }) => {
   const act = (action: () => void) => () => {
     onClose();
@@ -87,7 +87,7 @@ export const ActivityActionsSheet = ({
             <button
               type="button"
               className={cn(ITEM, 'text-destructive')}
-              onClick={act(() => onRemove(activity.id))}
+              onClick={act(() => onDelete(activity.id))}
             >
               <Trash size={18} />
               Delete

@@ -1,5 +1,5 @@
 import { ActivityDialog } from '@/ui/dashboard/activity-dialog';
-import { RemoveActivityDialog } from '@/ui/dashboard/remove-activity-dialog';
+import { DeleteActivityDialog } from '@/ui/dashboard/delete-activity-dialog';
 import { Dashboard } from '@/ui/dashboard/dashboard';
 import { dbListActivities } from '@/lib/db/activities';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
@@ -22,7 +22,7 @@ export default async function Activities() {
     <>
       <Dashboard activities={activities} today={toDay(new Date(), timeZone)} />
       <ActivityDialog activities={activities} />
-      <RemoveActivityDialog activities={activities} />
+      <DeleteActivityDialog activities={activities} />
     </>
   );
 }

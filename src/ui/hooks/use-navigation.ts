@@ -1,7 +1,6 @@
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 export const useNavigation = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -14,5 +13,15 @@ export const useNavigation = () => {
     return params.toString();
   };
 
-  return { router, pathname, searchParams, stringifyQueryParams };
+  // The native history API updates useSearchParams without a request to the
+  // server (used for dialogs and the reorder mode)
+  const setQueryParams = (parameters: { [name: string]: string }) =>
+    window.history.pushState(
+      null,
+      '',
+      `${pathname}?${stringifyQueryParams(parameters)}`,
+    );
+  const clearQueryParams = () => window.history.pushState(null, '', pathname);
+
+  return { pathname, searchParams, setQueryParams, clearQueryParams };
 };

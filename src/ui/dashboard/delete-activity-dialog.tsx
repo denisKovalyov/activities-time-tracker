@@ -5,22 +5,21 @@ import { useTransition } from 'react';
 import { ConfirmDialog } from '@/ui/common/confirm-dialog';
 import { deleteActivity } from '@/lib/actions/activities';
 import { useNavigation } from '@/ui/hooks/use-navigation';
-import { useUrlDialog } from '@/ui/hooks/use-url-dialog';
 import { toast } from '@/ui/hooks/use-toast';
 import type { Activity } from '@/lib/types';
 
-export const RemoveActivityDialog = ({
+export const DeleteActivityDialog = ({
   activities,
 }: {
   activities: Activity[];
 }) => {
   // Pending until the dialog is closed
   const [isPending, startTransition] = useTransition();
-  const { searchParams } = useNavigation();
+  const { searchParams, clearQueryParams } = useNavigation();
 
-  const activityId = searchParams.get('removeActivity');
+  const activityId = searchParams.get('deleteActivity');
   const activity = activities.find(({ id }) => id === activityId);
-  const { isOpen, close } = useUrlDialog(activityId);
+  const isOpen = Boolean(activityId);
 
   const handleConfirm = () =>
     startTransition(async () => {
@@ -33,7 +32,7 @@ export const RemoveActivityDialog = ({
         variant: result.ok ? 'success' : 'destructive',
       });
 
-      close();
+      clearQueryParams(); // Closes the dialog
     });
 
   if (!activity) return;
@@ -41,7 +40,7 @@ export const RemoveActivityDialog = ({
   return (
     <ConfirmDialog
       open={isOpen}
-      onOpenChange={close}
+      onOpenChange={clearQueryParams}
       title={`Delete “${activity.name}”?`}
       description="All time tracked for it is deleted too."
       confirmLabel="Delete activity"
