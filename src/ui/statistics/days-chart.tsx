@@ -1,0 +1,94 @@
+'use client';
+
+import { StatisticsCard } from '@/ui/statistics/statistics-card';
+import { sumValues } from '@/ui/statistics/utils';
+import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
+import type { DayTotal, RunningTimer } from '@/lib/types';
+import { type Day, formatDayOfWeek, formatDayRange } from '@/lib/utils/day';
+import { formatDuration } from '@/lib/utils/time-format';
+import { cn } from '@/lib/utils/common';
+
+// Room above the tallest bar for its label
+const MAX_BAR_HEIGHT = 78;
+
+// One column per day, the oldest first; today's grows live
+export const DaysChart = ({
+  days,
+  today,
+  timer,
+  totalsCountedAt,
+}: {
+  days: DayTotal[];
+  today: Day;
+  timer: RunningTimer | null;
+  // When `days` were counted; live time of `timer` after it is added
+  totalsCountedAt: number;
+}) => {
+  const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
+  const bars = days.map(({ day, seconds }) => ({
+    day,
+    value: day === today ? seconds + liveSeconds : seconds,
+  }));
+  const total = sumValues(bars);
+  const max = Math.max(...bars.map(({ value }) => value));
+
+  return (
+    <StatisticsCard
+      title="Last 7 days"
+      dates={formatDayRange(days[0]?.day ?? today, today)}
+      total={total}
+      emptyText="No time tracked in the last 7 days."
+    >
+      {(total > 0 || timer) && (
+        <ol className="flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5">
+          {bars.map(({ day, value }) => {
+            const isToday = day === today;
+            return (
+              <li
+                key={day}
+                className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5 sm:gap-2"
+              >
+                <span className="sr-only">
+                  {isToday ? 'Today' : formatDayOfWeek(day)}:{' '}
+                  {formatDuration(value)}
+                </span>
+                <span
+                  aria-hidden
+                  className="hidden whitespace-nowrap text-xs tabular-nums text-muted-foreground sm:block"
+                >
+                  {formatDuration(value, { short: true })}
+                </span>
+                <span
+                  className={cn(
+                    'w-full rounded-b-sm rounded-t-md sm:rounded-b-[3px] sm:rounded-t-lg',
+                    isToday ? 'bg-accent' : 'bg-chart-bar',
+                  )}
+                  style={{
+                    height: max ? `${(value / max) * MAX_BAR_HEIGHT}%` : 0,
+                    minHeight: value > 0 ? 2 : 0,
+                  }}
+                />
+                <span
+                  aria-hidden
+                  className={cn(
+                    'text-[11px] sm:text-[13px]',
+                    isToday
+                      ? 'font-extrabold text-foreground'
+                      : 'font-medium text-muted-foreground',
+                  )}
+                >
+                  <span className="sm:hidden">
+                    {formatDayOfWeek(day, 'narrow')}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {isToday ? 'Today' : formatDayOfWeek(day, 'short')}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </StatisticsCard>
+  );
+};

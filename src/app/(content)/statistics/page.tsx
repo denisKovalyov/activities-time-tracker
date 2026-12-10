@@ -1,14 +1,14 @@
-import { TimeChart } from '@/ui/statistics/time-chart';
 import { PageTitle } from '@/ui/layout/page-title';
-import {
-  getActivitiesChartData,
-  getDaysChartData,
-} from '@/ui/statistics/utils';
+import { ActivitiesChart } from '@/ui/statistics/activities-chart';
+import { DaysChart } from '@/ui/statistics/days-chart';
+import { getActivityBars } from '@/ui/statistics/utils';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndStatistics } from '@/lib/db/time-entries';
 import {
   type Day,
   addDays,
+  formatDayRange,
+  formatWeekday,
   getMonthStart,
   getWeekStart,
   toDay,
@@ -37,31 +37,53 @@ export default async function Statistics() {
       }),
     ]);
 
-  const runningActivity =
-    activities.find(({ id }) => id === timer?.activityId) ?? null;
-
-  const charts = [
-    { period: 'day', data: getActivitiesChartData(activities, todayTotals) },
-    { period: 'last7days', data: getDaysChartData(days) },
-    { period: 'week', data: getActivitiesChartData(activities, weekTotals) },
-    { period: 'month', data: getActivitiesChartData(activities, monthTotals) },
-  ] as const;
+  const runningId = timer?.activityId ?? null;
+  const live = { timer, totalsCountedAt: now.getTime() };
+  const activitiesChart = (
+    title: string,
+    dates: string,
+    emptyText: string,
+    totals: Record<string, number>,
+  ) => (
+    <ActivitiesChart
+      title={title}
+      dates={dates}
+      emptyText={emptyText}
+      items={getActivityBars(activities, totals, runningId)}
+      {...live}
+    />
+  );
 
   return (
     <>
-      <PageTitle>Statistics</PageTitle>
-      <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:gap-8 xl:h-full [&>div]:w-full [&>div]:sm:w-[calc(50%-0.5rem)] [&>div]:lg:w-[calc(50%-1rem)]">
-        {charts.map(({ period, data }) => (
-          <TimeChart
-            key={period}
-            period={period}
-            data={data}
-            timer={timer}
-            totalsCountedAt={now.getTime()}
-            runningActivity={runningActivity}
-            today={today}
-          />
-        ))}
+      <div className="mb-5 flex flex-col gap-1 md:mb-7">
+        <PageTitle className="md:mb-0">Statistics</PageTitle>
+        {timer && (
+          <p className="text-[15px] text-muted-foreground">
+            Totals include the timer that is running now.
+          </p>
+        )}
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-3 sm:gap-5">
+        {activitiesChart(
+          'Today',
+          formatWeekday(today),
+          'No time tracked today yet.',
+          todayTotals,
+        )}
+        <DaysChart days={days} today={today} {...live} />
+        {activitiesChart(
+          'This week',
+          formatDayRange(getWeekStart(today), today),
+          'No time tracked this week yet.',
+          weekTotals,
+        )}
+        {activitiesChart(
+          'This month',
+          formatDayRange(getMonthStart(today), today),
+          'No time tracked this month yet.',
+          monthTotals,
+        )}
       </div>
     </>
   );

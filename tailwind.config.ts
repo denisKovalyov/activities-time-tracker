@@ -38,6 +38,7 @@ const config = {
         ring: 'hsl(var(--ring))',
         raised: 'hsl(var(--raised))',
         active: 'hsl(var(--active))',
+        'chart-bar': 'hsl(var(--chart-bar))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {

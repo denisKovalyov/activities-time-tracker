@@ -2,15 +2,15 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// "1 h 05 min", or "5 min" under an hour; rounded down
-export const formatDuration = (seconds: number) => {
+// "1 h 05 min" ("1 h 05" when short), or "5 min" under an hour; rounded down
+export const formatDuration = (seconds: number, { short = false } = {}) => {
   const minutes = Math.floor(seconds / MINUTE);
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
 
-  return hours
-    ? `${hours} h ${String(rest).padStart(2, '0')} min`
-    : `${rest} min`;
+  if (!hours) return `${rest} min`;
+  const time = `${hours} h ${String(rest).padStart(2, '0')}`;
+  return short ? time : `${time} min`;
 };
 
 // "just now", "N min ago", "N h ago", "N days ago"; rounded down

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 
 import {
   addDays,
+  formatDayRange,
   formatReadableDate,
   formatWeekday,
   getMonthStart,
@@ -81,6 +82,16 @@ describe('day', () => {
     it('shows the weekday, day and month of the calendar day', () => {
       expect(formatWeekday('2026-12-08')).toBe('Tuesday, December 8');
       expect(formatWeekday('2026-12-08', 'short')).toBe('Tue, Dec 8');
+    });
+  });
+
+  describe('formatDayRange', () => {
+    it('formats one day or a range', () => {
+      expect(formatDayRange('2026-12-07')).toBe('Dec 7');
+      expect(formatDayRange('2026-12-07', '2026-12-07')).toBe('Dec 7');
+      expect(formatDayRange('2026-11-30', '2026-12-10')).toBe(
+        'Nov 30 – Dec 10',
+      );
     });
   });
 });
