@@ -73,20 +73,32 @@ In CI the tests run against a Postgres service container.
 
 Prettier (`prettier-plugin-tailwindcss`) sorts classes in `className`, `cn()`
 and `cva()`. Class strings anywhere else (a short constant, a value in an
-object) are not sorted, so write them in the same order by hand:
+object) are not sorted, so write them in the same order by hand. It is
+Tailwind's own order:
 
-1. Position and display: `relative`, `flex`, `grid`, `hidden`
-2. Size and spacing: `h-*`, `w-*`, `gap-*`, `p-*`, `m-*`
-3. Typography: `text-sm`, `font-bold`, `leading-*`
-4. Colours, borders and effects: `bg-*`, `text-muted-foreground`, `border`,
-   `rounded-*`, `shadow-*`
-5. States: `hover:`, `focus-visible:`, `disabled:`, `data-[…]:`
-6. Breakpoints, from the smallest: `xs:`, `sm:`, `md:`, `lg:`, `xl:`
+1. Own classes, not from Tailwind: `group`, `dark`, `toast-tile`
+2. Position: `sr-only`, `pointer-events-none`, `absolute`, `inset-0`, `z-10`
+3. Margin: `m-*`, `mt-*`
+4. Display: `flex`, `grid`, `hidden`, `block`
+5. Size: `aspect-*`, `h-*`, `min-h-*`, `w-*`, `max-w-*`
+6. Flex item, transform, cursor: `flex-1`, `shrink-0`, `translate-*`,
+   `animate-pulse`, `cursor-pointer`
+7. Flex and grid container: `grid-cols-*`, `flex-col`, `items-*`,
+   `justify-*`, `gap-*`
+8. Overflow and wrapping: `overflow-hidden`, `truncate`, `whitespace-nowrap`
+9. Border and background: `rounded-*`, `border`, `border-*`, `bg-*`,
+   `object-*`
+10. Padding: `p-*`, `px-*`
+11. Text: `text-center`, `text-sm`, `font-bold`, `tabular-nums`, `leading-*`,
+    `tracking-*`, then the colour `text-muted-foreground`
+12. Effects: `opacity-*`, `shadow-*`, `ring-*`, `transition-*`, `duration-*`
+13. Classes from plugins: `animate-in`, `fade-in-0`
+14. States: `hover:`, `focus-visible:`, `disabled:`, `group-hover:`,
+    `aria-*:`, `data-[…]:`, `motion-reduce:`, `dark:`
+15. Breakpoints, from the smallest: `xs:`, `sm:`, `md:`, `lg:`, `xl:`
 
-Prettier follows Tailwind's own order, which is close to this one but more
-detailed (margin comes before display, padding after borders and
-backgrounds). When unsure, put the string in a `className` and run
-`npm run prettier`.
+Within a state or a breakpoint the classes follow the same order. When unsure,
+put the string in a `className` and run `npm run prettier`.
 
 A class list that doesn't fit on one line goes into an UPPER_CASE
 `*_CLASSES` constant at the top of the file, built with `cn()` from short
