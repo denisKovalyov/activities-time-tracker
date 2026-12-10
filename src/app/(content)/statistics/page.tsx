@@ -14,8 +14,14 @@ import {
   getWeekStart,
   toDay,
 } from '@/lib/utils/day';
+import { cn } from '@/lib/utils/common';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
+
+const GRID_CLASSES = cn(
+  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-3',
+  'sm:gap-5',
+);
 
 export default async function Statistics() {
   const [userId, timeZone] = await Promise.all([
@@ -38,9 +44,10 @@ export default async function Statistics() {
       }),
     ]);
 
-  const runningId = timer?.activityId ?? null;
+  const runningId = timer?.activityId || null;
   const live = { timer, totalsCountedAt: now.getTime() };
-  const activitiesChart = (
+
+  const renderActivitiesChart = (
     title: string,
     dates: string,
     emptyText: string,
@@ -59,6 +66,7 @@ export default async function Statistics() {
     !!timer ||
     Object.values(monthTotals).some((seconds) => seconds > 0) ||
     days.some(({ seconds }) => seconds > 0);
+
   if (!hasTime) {
     return (
       <>
@@ -78,21 +86,21 @@ export default async function Statistics() {
           </p>
         )}
       </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-3 sm:gap-5">
-        {activitiesChart(
+      <div className={GRID_CLASSES}>
+        {renderActivitiesChart(
           'Today',
           formatWeekday(today),
           'No time tracked today yet.',
           todayTotals,
         )}
         <DaysChart days={days} today={today} {...live} />
-        {activitiesChart(
+        {renderActivitiesChart(
           'This week',
           formatDayRange(getWeekStart(today), today),
           'No time tracked this week yet.',
           weekTotals,
         )}
-        {activitiesChart(
+        {renderActivitiesChart(
           'This month',
           formatDayRange(getMonthStart(today), today),
           'No time tracked this month yet.',

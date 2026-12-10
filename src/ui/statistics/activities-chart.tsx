@@ -13,17 +13,25 @@ import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
 
+const LIST_CLASSES = cn(
+  'grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px]',
+  'sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm',
+);
+const DOT_CLASSES =
+  'h-[7px] w-[7px] flex-none rounded-full bg-[--bar-color] sm:h-2 sm:w-2';
+const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
+
 const Row = ({
   name,
   color,
   value,
-  max,
+  maxValue,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
-  max: number;
+  maxValue: number;
   isRunning?: boolean;
 }) => (
   <li
@@ -31,20 +39,16 @@ const Row = ({
     style={{ '--bar-color': color } as CSSProperties}
   >
     <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-      <span
-        className={cn(
-          'h-[7px] w-[7px] flex-none rounded-full bg-[--bar-color] sm:h-2 sm:w-2',
-          isRunning && 'animate-pulse motion-reduce:animate-none',
-        )}
-      />
+      <span className={cn(DOT_CLASSES, isRunning && PULSE_CLASSES)} />
       <ActivityName name={name} />
+      {/* Screen readers only */}
       {isRunning && <span className="sr-only">(running)</span>}
     </span>
     <span className="h-2.5 overflow-hidden rounded-full bg-raised sm:h-3">
       <span
         className="block h-full rounded-full bg-[--bar-color]"
         style={{
-          width: max ? `${(value / max) * 100}%` : 0,
+          width: maxValue ? `${(value / maxValue) * 100}%` : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
       />
@@ -53,7 +57,7 @@ const Row = ({
       className={cn(
         'text-right tabular-nums',
         isRunning
-          ? 'animate-pulse text-foreground motion-reduce:animate-none'
+          ? cn(PULSE_CLASSES, 'text-foreground')
           : 'text-muted-foreground',
       )}
     >
@@ -76,11 +80,11 @@ export const ActivitiesChart = ({
   emptyText: string;
   items: ActivityBar[];
   timer: RunningTimer | null;
-  // When `items` were counted; live time of `timer` after it is added
+  // When the tracked values were calculated; live time is added on top
   totalsCountedAt: number;
 }) => {
   const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
-  const runningId = timer?.activityId ?? null;
+  const runningId = timer?.activityId || null;
   const { bars, others } = groupBars(
     items.map((item) =>
       item.id === runningId
@@ -89,11 +93,11 @@ export const ActivitiesChart = ({
     ),
     runningId,
   );
-  const total = sumValues(bars) + (others?.value ?? 0);
-  const max = Math.max(
+  const total = sumValues(bars) + (others?.value || 0);
+  const maxValue = Math.max(
     0,
     ...bars.map(({ value }) => value),
-    others?.value ?? 0,
+    others?.value || 0,
   );
 
   return (
@@ -105,14 +109,14 @@ export const ActivitiesChart = ({
       emptyIcon={ChartBarHorizontal}
     >
       {bars.length > 0 ? (
-        <ul className="grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px] sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm">
+        <ul className={LIST_CLASSES}>
           {bars.map(({ id, name, color, value }) => (
             <Row
               key={id}
               name={name}
               color={color}
               value={value}
-              max={max}
+              maxValue={maxValue}
               isRunning={id === runningId}
             />
           ))}
@@ -121,7 +125,7 @@ export const ActivitiesChart = ({
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
-              max={max}
+              maxValue={maxValue}
             />
           )}
         </ul>

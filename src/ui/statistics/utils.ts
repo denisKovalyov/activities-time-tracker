@@ -17,12 +17,12 @@ export const getActivityBars = (
   runningId: string | null,
 ): ActivityBar[] =>
   activities
-    .filter(({ id }) => (totals[id] ?? 0) > 0 || id === runningId)
+    .filter(({ id }) => (totals[id] || 0) > 0 || id === runningId)
     .map(({ id, name, color }) => ({
       id,
       name,
       color: `#${color}`,
-      value: totals[id] ?? 0,
+      value: totals[id] || 0,
     }));
 
 export const sumValues = (items: { value: number }[]) =>
@@ -35,18 +35,20 @@ export const groupBars = (items: ActivityBar[], runningId: string | null) => {
   const sorted = items.toSorted((a, b) => b.value - a.value);
   if (sorted.length <= MAX_BARS) return { bars: sorted, others: null };
 
-  const running = sorted.filter(({ id }) => id === runningId);
+  const running = sorted.find(({ id }) => id === runningId);
   const rest = sorted.filter(({ id }) => id !== runningId);
-  const keptCount = MAX_BARS - 1 - running.length;
-  const joined = rest.slice(keptCount);
+  // Places for the rest: one goes to `others` and one to the running activity
+  const restPlaces = MAX_BARS - 1 - (running ? 1 : 0);
+  const shown = rest.slice(0, restPlaces);
+  const others = rest.slice(restPlaces);
 
   return {
-    bars: [...running, ...rest.slice(0, keptCount)].toSorted(
-      (a, b) => b.value - a.value,
-    ),
+    bars: running
+      ? [...shown, running].toSorted((a, b) => b.value - a.value)
+      : shown,
     others: {
-      names: joined.map(({ name }) => name),
-      value: sumValues(joined),
+      names: others.map(({ name }) => name),
+      value: sumValues(others),
     },
   };
 };
