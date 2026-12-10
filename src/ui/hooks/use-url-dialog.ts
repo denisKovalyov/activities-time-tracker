@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 
 // A dialog opened by a URL param (`param` is its value, null without it).
-// `close` hides it instantly, without waiting for the navigation.
+// `close` hides it instantly, without waiting for the server to respond.
 export const useUrlDialog = (param: string | null) => {
   const { router, pathname } = useNavigation();
   const [closedParam, setClosedParam] = useState<string | null>(null);

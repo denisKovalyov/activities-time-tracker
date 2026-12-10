@@ -47,8 +47,7 @@ export function ColorPicker({
     onChange(color);
   };
 
-  // A radio group: one Tab stop, arrows select the previous or next colour
-  // and stop at the ends, as in the icon grid.
+  // A radio group: one Tab stop, arrows select the previous or next colour.
   // Without a custom colour yet, the custom swatch only takes focus, so
   // Enter can open its picker.
   const options = [...COLORS, custom];
