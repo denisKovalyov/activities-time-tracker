@@ -18,10 +18,9 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
   const editActivityId = searchParams.get('editActivity');
   const editable = activities.find(({ id }) => id === editActivityId);
   const isOpen = Boolean(addActivity || editable);
-  const close = clearQueryParams;
 
   return (
-    <Dialog open={isOpen} onOpenChange={close}>
+    <Dialog open={isOpen} onOpenChange={clearQueryParams}>
       <DialogContent className="grid-rows-[auto_1fr] sm:max-w-[540px]">
         <DialogHeader>
           <DialogTitle>
@@ -34,8 +33,8 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
         <ActivityForm
           activityId={editable ? editable.id : null}
           activities={activities}
-          onSubmit={close}
-          onCancel={close}
+          onSubmit={clearQueryParams}
+          onCancel={clearQueryParams}
         />
       </DialogContent>
     </Dialog>

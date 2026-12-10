@@ -13,8 +13,6 @@ export const ActivitiesToolbar = ({
   const { setQueryParams, clearQueryParams } = useNavigation();
 
   const open = (param: string) => setQueryParams({ [param]: 'true' });
-  // The order is already saved on every drop (see useActivitiesOrder)
-  const finishReordering = clearQueryParams;
 
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -31,7 +29,10 @@ export const ActivitiesToolbar = ({
         </div>
       )}
       {reorderMode ? (
-        <Button onClick={finishReordering}>
+        <Button
+          // The order is already saved on every drop (see useActivitiesOrder)
+          onClick={clearQueryParams}
+        >
           <Check weight="bold" size={16} />
           Done
         </Button>
