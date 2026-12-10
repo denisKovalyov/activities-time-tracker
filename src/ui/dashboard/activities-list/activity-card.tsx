@@ -66,13 +66,13 @@ export const ActivityCard = ({
   activity,
   onEdit,
   onReorder,
-  onRemove,
+  onDelete,
   onOpenActions,
 }: {
   activity: ActivityView;
   onEdit: () => void;
   onReorder: () => void;
-  onRemove: () => void;
+  onDelete: () => void;
   onOpenActions: (opener: HTMLButtonElement) => void;
 }) => {
   const { id, name, icon, colorVars } = activity;
@@ -140,7 +140,7 @@ export const ActivityCard = ({
             className="reveal-on-hover h-11 w-11"
             onEdit={onEdit}
             onReorder={onReorder}
-            onRemove={onRemove}
+            onDelete={onDelete}
           />
         </div>
         <div className="flex items-center justify-between gap-3">

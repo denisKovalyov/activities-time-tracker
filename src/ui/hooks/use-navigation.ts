@@ -13,8 +13,8 @@ export const useNavigation = () => {
     return params.toString();
   };
 
-  // Query changes that only open a dialog or a mode: the native history API
-  // updates useSearchParams without a request to the server
+  // The native history API updates useSearchParams without a request to the
+  // server
   const setQueryParams = (parameters: { [name: string]: string }) =>
     window.history.pushState(
       null,

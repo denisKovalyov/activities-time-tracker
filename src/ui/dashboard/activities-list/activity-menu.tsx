@@ -19,13 +19,13 @@ export const ActivityMenu = ({
   className,
   onEdit,
   onReorder,
-  onRemove,
+  onDelete,
 }: {
   name: string;
   className?: string;
   onEdit: () => void;
   onReorder: () => void;
-  onRemove: () => void;
+  onDelete: () => void;
 }) => (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
@@ -50,7 +50,7 @@ export const ActivityMenu = ({
       <DropdownMenuSeparator />
       <DropdownMenuItem
         className="cursor-pointer text-destructive focus:text-destructive"
-        onClick={onRemove}
+        onClick={onDelete}
       >
         <Trash size={16} />
         Delete

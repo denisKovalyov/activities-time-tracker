@@ -8,7 +8,7 @@ import { useNavigation } from '@/ui/hooks/use-navigation';
 import { toast } from '@/ui/hooks/use-toast';
 import type { Activity } from '@/lib/types';
 
-export const RemoveActivityDialog = ({
+export const DeleteActivityDialog = ({
   activities,
 }: {
   activities: Activity[];
@@ -17,7 +17,7 @@ export const RemoveActivityDialog = ({
   const [isPending, startTransition] = useTransition();
   const { searchParams, clearQueryParams } = useNavigation();
 
-  const activityId = searchParams.get('removeActivity');
+  const activityId = searchParams.get('deleteActivity');
   const activity = activities.find(({ id }) => id === activityId);
   const isOpen = Boolean(activityId);
 

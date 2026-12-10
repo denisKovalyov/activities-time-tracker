@@ -29,7 +29,7 @@ export const ActivitiesList = ({
     setQueryParams({ [param]: value });
   const edit = (id: string) => open('editActivity', id);
   const reorder = () => open('reorder', 'true');
-  const remove = (id: string) => open('removeActivity', id);
+  const confirmDelete = (id: string) => open('deleteActivity', id);
 
   // framer-motion reorders along one axis only, so the grid becomes a column
   if (reorderMode) {
@@ -61,7 +61,7 @@ export const ActivitiesList = ({
             activity={activity}
             onEdit={() => edit(activity.id)}
             onReorder={reorder}
-            onRemove={() => remove(activity.id)}
+            onDelete={() => confirmDelete(activity.id)}
             onOpenActions={(opener) => {
               actionsOpener.current = opener;
               setActionsFor(activity);
@@ -75,7 +75,7 @@ export const ActivitiesList = ({
         onCloseAutoFocus={() => actionsOpener.current?.focus()}
         onEdit={edit}
         onReorder={reorder}
-        onRemove={remove}
+        onDelete={confirmDelete}
       />
     </>
   );
