@@ -83,7 +83,7 @@ export async function changePassword(values: {
 
 // The public restartEmailVerification reports success even when the cooldown
 // skips sending, so it doesn't reveal whether an account exists. A signed-in
-// user is told about the cooldown instead
+// user is told that nothing was sent
 export async function resendVerificationEmail(): Promise<ActionResult> {
   try {
     const userId = await getUserId();
