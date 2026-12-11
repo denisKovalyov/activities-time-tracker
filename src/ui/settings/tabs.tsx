@@ -3,14 +3,20 @@
 import { useSearchParams } from 'next/navigation';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/common/tabs';
-import { Account, type AccountDetails } from '@/ui/settings/account';
+import {
+  Account,
+  type AccountDetails,
+  type Support,
+} from '@/ui/settings/account';
 import { PasswordForm } from '@/ui/settings/password-form';
 
 const TABS = [
   {
     key: 'account',
     name: 'Account',
-    render: (account: AccountDetails) => <Account account={account} />,
+    render: (account: AccountDetails, support: Support) => (
+      <Account account={account} support={support} />
+    ),
   },
   {
     key: 'password',
@@ -21,7 +27,13 @@ const TABS = [
   },
 ];
 
-export function SettingsTabs({ account }: { account: AccountDetails }) {
+export function SettingsTabs({
+  account,
+  support,
+}: {
+  account: AccountDetails;
+  support: Support;
+}) {
   const activeTab = useSearchParams().get('tab') || TABS[0].key;
 
   // Switching tabs needs nothing from the server
@@ -29,21 +41,23 @@ export function SettingsTabs({ account }: { account: AccountDetails }) {
     window.history.replaceState(null, '', `?tab=${tabId}`);
 
   return (
-    <div>
-      <Tabs value={activeTab} onValueChange={handleTabChange}>
-        <TabsList>
-          {TABS.map(({ key, name }) => (
-            <TabsTrigger key={key} value={key} className="font-semibold">
-              {name}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        {TABS.map(({ key, render }) => (
-          <TabsContent key={key} value={key}>
-            {render(account)}
-          </TabsContent>
+    <Tabs
+      value={activeTab}
+      onValueChange={handleTabChange}
+      className="max-w-[860px]"
+    >
+      <TabsList>
+        {TABS.map(({ key, name }) => (
+          <TabsTrigger key={key} value={key}>
+            {name}
+          </TabsTrigger>
         ))}
-      </Tabs>
-    </div>
+      </TabsList>
+      {TABS.map(({ key, render }) => (
+        <TabsContent key={key} value={key}>
+          {render(account, support)}
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }

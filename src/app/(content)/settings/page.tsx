@@ -20,15 +20,21 @@ export default async function Settings() {
     name: user.name,
     email: user.email,
     hasPassword: user.password !== '',
-    email_verified: user.email_verified,
+    verifiedDay: user.email_verified
+      ? toDay(user.email_verified, timeZone)
+      : null,
     createdDay: toDay(user.created_at, timeZone),
-    updatedDay: toDay(user.updated_at, timeZone),
+  };
+  const supportEmail = process.env.APP_SUPPORT_EMAIL || '';
+  const support = {
+    email: supportEmail,
+    href: `mailto:${supportEmail}?subject=${encodeURIComponent(`${process.env.APP_SHORT_NAME}: Support Request`)}`,
   };
 
   return (
     <>
       <PageTitle>Settings</PageTitle>
-      <SettingsTabs account={account} />
+      <SettingsTabs account={account} support={support} />
     </>
   );
 }
