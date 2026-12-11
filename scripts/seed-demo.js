@@ -3,8 +3,6 @@
 const bcrypt = require('bcrypt');
 const { db } = require('@vercel/postgres');
 
-const TIME_ZONE = 'Europe/Kyiv';
-
 // [key, name, icon, color, position]
 const ACTIVITIES = [
   ['work', 'Deep work', 'Briefcase', 'EF5B3A', 'a0'],
@@ -16,61 +14,60 @@ const ACTIVITIES = [
   ['cycling', 'Cycling', 'Bicycle', '3F8F5A', 'a6'],
 ];
 
-// Past days, from yesterday back: [activity, start time, minutes]
+// Days from today back: [activity, started minutes ago, minutes]. Past days
+// repeat the offsets a whole number of days earlier, so nothing overlaps at
+// any hour; the app splits them into calendar days itself
 const DAYS = [
   [
-    ['work', '09:30', 150],
-    ['work', '13:30', 180],
-    ['english', '18:00', 45],
-    ['project', '20:00', 80],
-    ['reading', '22:15', 40],
+    ['workout', 520, 55],
+    ['work', 450, 150],
+    ['work', 285, 110],
+    ['english', 165, 45],
+    ['project', 110, 70],
+    ['guitar', 37, 20],
   ],
   [
-    ['workout', '07:10', 60],
-    ['work', '09:30', 160],
-    ['work', '13:30', 170],
-    ['guitar', '21:00', 30],
-    ['reading', '22:10', 45],
+    ['work', 810, 150],
+    ['work', 570, 180],
+    ['english', 300, 45],
+    ['project', 180, 80],
+    ['reading', 45, 40],
   ],
   [
-    ['work', '09:40', 140],
-    ['work', '13:30', 150],
-    ['english', '18:00', 45],
-    ['reading', '22:20', 35],
+    ['workout', 950, 60],
+    ['work', 810, 160],
+    ['work', 570, 170],
+    ['guitar', 120, 30],
+    ['reading', 50, 45],
   ],
   [
-    ['workout', '07:10', 55],
-    ['work', '09:30', 170],
-    ['work', '13:40', 190],
-    ['reading', '22:00', 50],
+    ['work', 800, 140],
+    ['work', 570, 150],
+    ['english', 300, 45],
+    ['reading', 40, 35],
   ],
   [
-    ['project', '11:00', 180],
-    ['reading', '21:30', 60],
+    ['workout', 950, 55],
+    ['work', 810, 170],
+    ['work', 560, 190],
+    ['reading', 60, 50],
   ],
   [
-    ['cycling', '09:30', 120],
-    ['guitar', '20:30', 30],
-    ['reading', '22:00', 40],
+    ['project', 720, 180],
+    ['reading', 90, 60],
   ],
   [
-    ['workout', '07:10', 60],
-    ['work', '09:30', 150],
-    ['work', '13:30', 160],
-    ['project', '20:00', 70],
-    ['reading', '22:15', 40],
+    ['cycling', 810, 120],
+    ['guitar', 150, 30],
+    ['reading', 60, 40],
   ],
-];
-
-// Today, back from now so it looks full at any hour (run it in the daytime):
-// [activity, started minutes ago, minutes]
-const TODAY = [
-  ['workout', 520, 55],
-  ['work', 450, 150],
-  ['work', 285, 110],
-  ['english', 165, 45],
-  ['project', 110, 70],
-  ['guitar', 37, 20],
+  [
+    ['workout', 950, 60],
+    ['work', 810, 150],
+    ['work', 570, 160],
+    ['project', 180, 70],
+    ['reading', 45, 40],
+  ],
 ];
 
 async function main() {
@@ -101,25 +98,15 @@ async function main() {
       ids[key] = activity.rows[0].id;
     }
 
-    for (const [index, entries] of DAYS.entries()) {
-      const daysAgo = index + 1;
-      for (const [key, time, minutes] of entries) {
+    for (const [daysAgo, entries] of DAYS.entries()) {
+      for (const [key, minutesAgo, minutes] of entries) {
+        const startedAgo = daysAgo * 24 * 60 + minutesAgo;
         await client.sql`
           INSERT INTO time_entry (user_id, activity_id, started_at, ended_at)
-          SELECT ${userId}, ${ids[key]}, start, start + ${minutes} * interval '1 minute'
-          FROM (
-            SELECT ((now() AT TIME ZONE ${TIME_ZONE})::date - ${daysAgo}::int
-              + ${time}::time) AT TIME ZONE ${TIME_ZONE} AS start
-          ) AS day`;
+          VALUES (${userId}, ${ids[key]},
+            now() - ${startedAgo} * interval '1 minute',
+            now() - ${startedAgo - minutes} * interval '1 minute')`;
       }
-    }
-
-    for (const [key, minutesAgo, minutes] of TODAY) {
-      await client.sql`
-        INSERT INTO time_entry (user_id, activity_id, started_at, ended_at)
-        VALUES (${userId}, ${ids[key]},
-          now() - ${minutesAgo} * interval '1 minute',
-          now() - ${minutesAgo - minutes} * interval '1 minute')`;
     }
 
     await client.sql`

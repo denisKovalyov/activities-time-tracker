@@ -44,10 +44,11 @@ npm run landing:screenshots -- <url> # sign in as it and save the screenshots
 ```
 
 `db:seed-demo` deletes the demo user and creates it again with fixed time
-for the last seven days, today counted back from now (run it in the daytime)
-and a running timer. The screenshots script needs Google Chrome (`CHROME`
-overrides its path) and takes them from `<url>`, `http://localhost:4000` by
-default; use the production URL to avoid the dev-mode indicator.
+for the last seven days, counted back from now, and a running timer. Run it
+in the day for a full "today"; at night most of it falls on yesterday. The
+screenshots script needs Google Chrome (`CHROME` overrides its path) and
+takes them from `<url>`, `http://localhost:4000` by default; use the
+production URL to avoid the dev-mode indicator.
 
 ## Tests
 
