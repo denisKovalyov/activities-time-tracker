@@ -106,7 +106,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           <div className="flex-none md:hidden">
             <MiniTracker
               activities={trackerActivities}
-              className="mx-2.5 mb-2 bg-card"
+              className="mx-4 mb-2 bg-card"
             />
             <BottomNavigation />
           </div>

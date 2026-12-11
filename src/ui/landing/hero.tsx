@@ -4,7 +4,7 @@ import { HeroDial } from '@/ui/landing/hero-dial';
 import { LandingHeader } from '@/ui/landing/landing-header';
 import { LinkButton } from '@/ui/landing/link-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
-import roadAtNight from '../../../public/landing/road-at-night.jpg';
+import roadAtNight from '@public/landing/road-at-night.jpg';
 import { cn } from '@/lib/utils/common';
 
 const BACKGROUND_CLASSES = cn(

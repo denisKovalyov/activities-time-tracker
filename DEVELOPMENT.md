@@ -33,6 +33,23 @@ npm run db:setup          # create the tables
 npm run db:restart        # drop and recreate everything
 ```
 
+### Landing screenshots
+
+The screenshots on the landing (`public/landing/screens`) come from a demo
+account. Set `DEMO_EMAIL` and `DEMO_PASSWORD` in `.env`, then:
+
+```sh
+npm run db:seed-demo                 # (re)create the demo account and its data
+npm run landing:screenshots -- <url> # sign in as it and save the screenshots
+```
+
+`db:seed-demo` deletes the demo user and creates it again with fixed time
+for the last seven days, counted back from now, and a running timer. Run it
+in the day for a full "today"; at night most of it falls on yesterday. The
+screenshots script needs Google Chrome (`CHROME` overrides its path) and
+takes them from `<url>`, `http://localhost:4000` by default; use the
+production URL to avoid the dev-mode indicator.
+
 ## Tests
 
 ```sh

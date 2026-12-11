@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Logo } from '@/ui/common/logo';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
-import roadAtNight from '../../../public/landing/road-at-night.jpg';
+import roadAtNight from '@public/landing/road-at-night.jpg';
 
 const PHOTO_SECTION_CLASSES = cn(
   'dark absolute inset-0 isolate hidden flex-[1_1_560px] flex-col',
