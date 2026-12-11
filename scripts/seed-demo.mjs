@@ -91,6 +91,12 @@ async function main() {
   if (!EMAIL || !PASSWORD) {
     throw new Error('Set DEMO_EMAIL and DEMO_PASSWORD in .env');
   }
+  // As required by the sign-in form, which the screenshots script uses
+  if (!EMAIL.includes('@') || PASSWORD.length < 8) {
+    throw new Error(
+      'DEMO_EMAIL must be an email and DEMO_PASSWORD at least 8 characters',
+    );
+  }
 
   const client = await db.connect();
   try {
@@ -119,10 +125,15 @@ async function main() {
 
     // Days and times are turned into instants by SQL in the demo time zone
     const rows = { activity: [], day: [], start: [], end: [] };
+    // Calendar days back from today, at noon UTC so DST can't repeat one
+    const today = new Date().toLocaleDateString('en-CA', {
+      timeZone: TIME_ZONE,
+    });
+    const todayNoon = new Date(`${today}T12:00:00Z`).getTime();
     for (let daysAgo = WEEKS * 7; daysAgo >= 1; daysAgo -= 1) {
-      const date = new Date(Date.now() - daysAgo * 86400000);
-      const day = date.toLocaleDateString('en-CA', { timeZone: TIME_ZONE });
-      const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
+      const date = new Date(todayNoon - daysAgo * 86400000);
+      const day = date.toISOString().slice(0, 10);
+      const weekday = date.getUTCDay();
 
       for (const { key, start, end } of planDay(weekday)) {
         rows.activity.push(activityIds[key]);
@@ -132,8 +143,9 @@ async function main() {
       }
     }
 
-    // Yesterday's entries running past midnight may not have ended yet
-    const freeFrom = 'now()';
+    // Yesterday's entries running past midnight may not have ended yet, and
+    // the running timer's last 15 minutes are kept free
+    const freeFrom = RUNNING ? "now() - interval '15 minutes'" : 'now()';
     await client.query(
       `INSERT INTO time_entry (user_id, activity_id, started_at, ended_at)
        SELECT $1, entry.activity_id, entry.started_at, entry.ended_at
@@ -151,8 +163,8 @@ async function main() {
     // Today is laid out back from now, so it looks full at any hour; without
     // a running timer, Reading has just been stopped
     let end = Date.now() - (RUNNING ? 16 : 1) * 60000;
-    const today = RUNNING ? TODAY : [['reading', 14], ...TODAY];
-    for (const [key, minutes] of today) {
+    const todayEntries = RUNNING ? TODAY : [['reading', 14], ...TODAY];
+    for (const [key, minutes] of todayEntries) {
       const start = end - minutes * 60000;
       await client.sql`
         INSERT INTO time_entry (user_id, activity_id, started_at, ended_at)

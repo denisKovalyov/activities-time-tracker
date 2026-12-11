@@ -46,7 +46,11 @@ const openChrome = async () => {
       await sleep(200);
     }
   }
-  if (!socket) throw new Error('Chrome did not start');
+  if (!socket) {
+    chrome.kill();
+    rmSync(profile, { recursive: true, force: true });
+    throw new Error('Chrome did not start');
+  }
   await new Promise((resolve) => socket.addEventListener('open', resolve));
 
   let lastId = 0;
@@ -128,8 +132,12 @@ const main = async () => {
       await send('Input.insertText', { text: value });
     }
     await evaluate(`document.querySelector('button[type=submit]').click()`);
-    await sleep(5000);
-    if ((await evaluate('location.pathname')) !== '/dashboard') {
+    let path;
+    for (let attempt = 0; attempt < 60 && path !== '/dashboard'; attempt += 1) {
+      await sleep(500);
+      path = await evaluate('location.pathname');
+    }
+    if (path !== '/dashboard') {
       throw new Error('Could not sign in as the demo user');
     }
 
