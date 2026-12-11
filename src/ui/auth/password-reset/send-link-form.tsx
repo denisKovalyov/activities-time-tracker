@@ -10,7 +10,7 @@ import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { toast } from '@/ui/hooks/use-toast';
 import { Heading } from '@/ui/auth/common/heading';
-import { LinkHint } from '@/ui/auth/common/link-hint';
+import { LinkPrompt } from '@/ui/auth/common/link-prompt';
 import { SendResetPasswordLinkSchema } from '@/lib/validation';
 import { sendResetPasswordLink } from '@/lib/actions/auth/reset-password';
 import { PUBLIC_ROUTES } from '@/lib/routes';
@@ -72,9 +72,9 @@ export function SendLinkForm() {
         </form>
       </Form>
 
-      <LinkHint text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+      <LinkPrompt text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
         Sign in
-      </LinkHint>
+      </LinkPrompt>
     </div>
   );
 }

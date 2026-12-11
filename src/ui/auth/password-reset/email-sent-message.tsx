@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { Heading } from '@/ui/auth/common/heading';
-import { LinkHint } from '@/ui/auth/common/link-hint';
+import { LinkPrompt } from '@/ui/auth/common/link-prompt';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function EmailSentMessage() {
@@ -24,12 +24,12 @@ export function EmailSentMessage() {
       </Heading>
 
       <div className="flex flex-col gap-3">
-        <LinkHint text="Didn't get the email?" href={href}>
+        <LinkPrompt text="Didn't get the email?" href={href}>
           Try again
-        </LinkHint>
-        <LinkHint text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+        </LinkPrompt>
+        <LinkPrompt text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
           Sign in
-        </LinkHint>
+        </LinkPrompt>
       </div>
     </div>
   );

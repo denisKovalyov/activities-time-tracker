@@ -14,7 +14,7 @@ import { InputPassword } from '@/ui/common/form/input-password';
 import { toast } from '@/ui/hooks/use-toast';
 import { TextSeparator } from '@/ui/common/separator';
 import { Heading } from './common/heading';
-import { LinkHint } from './common/link-hint';
+import { LinkPrompt } from './common/link-prompt';
 import { GoogleSignInForm } from './common/google-sign-in-form';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { matchFieldErrors } from '@/lib/utils/ui';
@@ -90,9 +90,9 @@ export function SignInForm() {
         </form>
       </Form>
 
-      <LinkHint text="No account yet?" href={PUBLIC_ROUTES.signUp}>
+      <LinkPrompt text="No account yet?" href={PUBLIC_ROUTES.signUp}>
         Sign up
-      </LinkHint>
+      </LinkPrompt>
     </div>
   );
 }

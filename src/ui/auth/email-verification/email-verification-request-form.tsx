@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { restartEmailVerification } from '@/lib/actions/auth/email-verification';
 import { toast } from '@/ui/hooks/use-toast';
 import { Heading } from '@/ui/auth/common/heading';
-import { LinkHint } from '@/ui/auth/common/link-hint';
+import { LinkPrompt } from '@/ui/auth/common/link-prompt';
 import { ResendButton } from './resend-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
@@ -48,9 +48,9 @@ export function EmailVerificationRequestForm() {
         <ResendButton />
       </form>
 
-      <LinkHint text="Already verified?" href={PUBLIC_ROUTES.signIn}>
+      <LinkPrompt text="Already verified?" href={PUBLIC_ROUTES.signIn}>
         Sign in
-      </LinkHint>
+      </LinkPrompt>
     </div>
   );
 }
