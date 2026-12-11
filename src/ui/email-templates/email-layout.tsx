@@ -14,8 +14,6 @@ import {
   Text,
 } from '@react-email/components';
 
-import { APP_SHORT_NAME } from '@/lib/app-name';
-
 // Email clients don't support CSS variables, so the app colours are repeated
 // here as hex values of the light theme
 const COLORS = {
@@ -127,7 +125,7 @@ export const EmailLayout = ({
                     />
                   </td>
                   <td>
-                    <Text style={brand}>{APP_SHORT_NAME}</Text>
+                    <Text style={brand}>{process.env.APP_SHORT_NAME}</Text>
                   </td>
                 </tr>
               </tbody>
