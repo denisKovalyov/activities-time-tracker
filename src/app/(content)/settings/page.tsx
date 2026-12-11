@@ -19,8 +19,7 @@ export default async function Settings() {
     email: user.email,
     hasPassword: user.password !== '',
     isVerified: Boolean(user.email_verified),
-    // A day in the user's time zone, not a Date: a Date is formatted in the
-    // time zone of the machine, UTC on the server but local in the browser
+    // A day in the user's time zone
     createdDay: toDay(user.created_at, timeZone),
   };
   const supportEmail = process.env.APP_SUPPORT_EMAIL || '';
