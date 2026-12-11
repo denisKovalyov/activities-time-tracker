@@ -1,18 +1,12 @@
-import { DemoClock } from '@/ui/landing/demo-clock';
 import { LinkButton } from '@/ui/landing/link-button';
-import { WeekBars } from '@/ui/landing/stats-section';
+import { ThemedScreenshot } from '@/ui/landing/themed-screenshot';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
+import dashboardDark from '../../../public/landing/screens/dashboard-desktop-dark.png';
+import dashboardLight from '../../../public/landing/screens/dashboard-desktop-light.png';
+import statisticsPhoneDark from '../../../public/landing/screens/statistics-phone-dark.png';
+import statisticsPhoneLight from '../../../public/landing/screens/statistics-phone-light.png';
 
-const TABLET_CLASSES = cn(
-  'aspect-[4/3] rounded-[28px] border-[12px] border-[#1B323C] bg-background',
-  'p-[6%] shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]',
-);
-const PHONE_CLASSES = cn(
-  'absolute bottom-0 right-0 flex aspect-[9/19] w-[30%] min-w-[150px] flex-col',
-  'overflow-hidden rounded-[30px] border-8 border-[#1B323C] bg-background',
-  'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
-);
 const CONTENT_CLASSES = cn(
   'mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24',
   'text-center',
@@ -23,80 +17,24 @@ const TEXT_COLUMN_CLASSES = cn(
   'lg:flex-1 lg:items-start',
 );
 const SCREENS_CLASSES = cn(
-  'relative w-full min-w-0 max-w-2xl pb-12 pr-[8%] text-left',
+  'relative w-full min-w-0 max-w-2xl pb-12 pr-[8%] pt-8 text-left',
   'lg:flex-[1_1_520px]',
 );
-
-const ACTIVITIES = [
-  { name: 'Reading', time: '00:25:00', color: '#8FC1D4' },
-  { name: 'Deep work', time: '01:23:00', color: '#EF5B3A' },
-  { name: 'English', time: '00:00:00', color: '#B7A6E8' },
-];
-
-const TOTALS = [
-  { name: 'Deep work', time: '9 h 05', color: '#EF5B3A' },
-  { name: 'Road trip', time: '4 h 50', color: '#F5B841' },
-  { name: 'Reading', time: '3 h 15', color: '#8FC1D4' },
-];
-
-const row =
-  'flex items-center gap-2.5 rounded-xl border border-border bg-card p-3';
-
-const Tablet = () => (
-  <div className={TABLET_CLASSES}>
-    <div className="flex h-full gap-[6%]">
-      <div className="flex flex-1 flex-col">
-        <span className="text-lg font-extrabold">This week</span>
-        <span className="text-xs text-muted-foreground">18 h 40 min</span>
-        <WeekBars className="mt-4 flex-1" />
-      </div>
-      <div className="hidden w-2/5 flex-col justify-end gap-2 sm:flex">
-        {TOTALS.map(({ name, time, color }) => (
-          <div key={name} className={row}>
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ background: color }}
-            />
-            <span className="flex-1 truncate text-sm">{name}</span>
-            <span className="text-sm font-bold">{time}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
+const BROWSER_CLASSES = cn(
+  'overflow-hidden rounded-[14px] border bg-card',
+  'shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]',
+);
+const BROWSER_BAR_CLASSES =
+  'flex h-6 items-center gap-1.5 border-b bg-raised px-3';
+const BROWSER_DOT_CLASSES = 'h-2 w-2 rounded-full bg-border';
+const PHONE_CLASSES = cn(
+  'absolute -bottom-8 right-0 w-[24%] min-w-[100px] overflow-hidden',
+  'rounded-[30px] bg-[#56656C] p-1 dark:bg-[#0A1418]',
+  'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
 );
 
-const Phone = () => (
-  <div className={PHONE_CLASSES}>
-    <div className="flex flex-col px-3 pb-2 pt-4">
-      <span className="text-base font-extrabold">Today</span>
-      <span className="text-[11px] text-muted-foreground">
-        Tracked 3 h 12 min
-      </span>
-    </div>
-    <div className="flex flex-col gap-1.5 px-2">
-      <div className={`${row} border-1.5 border-accent p-2`}>
-        <span className="h-5 w-5 shrink-0 rounded-md bg-accent" />
-        <span className="flex-1 truncate text-xs font-bold">Road trip</span>
-        <span className="text-xs text-primary">
-          <DemoClock startSeconds={2533} />
-        </span>
-      </div>
-      {ACTIVITIES.map(({ name, time, color }) => (
-        <div key={name} className={`${row} p-2`}>
-          <span
-            className="h-5 w-5 shrink-0 rounded-md"
-            style={{ background: color }}
-          />
-          <span className="flex-1 truncate text-xs font-bold">{name}</span>
-          <span className="text-xs tabular-nums text-muted-foreground">
-            {time}
-          </span>
-        </div>
-      ))}
-    </div>
-  </div>
-);
+const PHONE_SCREEN_CLASSES =
+  'overflow-hidden rounded-[26px] bg-background pt-[10%]';
 
 export const CTASection = () => (
   <section className="border-t border-border bg-card">
@@ -114,8 +52,29 @@ export const CTASection = () => (
         </LinkButton>
       </div>
       <div className={SCREENS_CLASSES} aria-hidden="true">
-        <Tablet />
-        <Phone />
+        <div className={BROWSER_CLASSES}>
+          <div className={BROWSER_BAR_CLASSES}>
+            <span className={BROWSER_DOT_CLASSES} />
+            <span className={BROWSER_DOT_CLASSES} />
+            <span className={BROWSER_DOT_CLASSES} />
+          </div>
+          <ThemedScreenshot
+            light={dashboardLight}
+            dark={dashboardDark}
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            className="h-auto w-full"
+          />
+        </div>
+        <div className={PHONE_CLASSES}>
+          <div className={PHONE_SCREEN_CLASSES}>
+            <ThemedScreenshot
+              light={statisticsPhoneLight}
+              dark={statisticsPhoneDark}
+              sizes="(min-width: 1024px) 12vw, 26vw"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
