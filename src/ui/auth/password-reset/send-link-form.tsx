@@ -9,8 +9,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { toast } from '@/ui/hooks/use-toast';
-import { AuthHeading } from '@/ui/auth/common/auth-heading';
-import { AuthFooterLink } from '@/ui/auth/common/auth-footer-link';
+import { Heading } from '@/ui/auth/common/heading';
+import { LinkHint } from '@/ui/auth/common/link-hint';
 import { SendResetPasswordLinkSchema } from '@/lib/validation';
 import { sendResetPasswordLink } from '@/lib/actions/auth/reset-password';
 import { PUBLIC_ROUTES } from '@/lib/routes';
@@ -43,11 +43,11 @@ export function SendLinkForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AuthHeading
+      <Heading
         title={notFoundLink ? 'Link not found or expired' : 'Reset password'}
       >
         {notFoundLink ? TEXT_NOT_FOUND_LINK : TEXT}
-      </AuthHeading>
+      </Heading>
 
       <Form {...form}>
         <form
@@ -72,9 +72,9 @@ export function SendLinkForm() {
         </form>
       </Form>
 
-      <AuthFooterLink text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+      <LinkHint text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
         Sign in
-      </AuthFooterLink>
+      </LinkHint>
     </div>
   );
 }

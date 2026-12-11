@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const AuthFooterLink = ({
+export const LinkHint = ({
   text,
   href,
   children,

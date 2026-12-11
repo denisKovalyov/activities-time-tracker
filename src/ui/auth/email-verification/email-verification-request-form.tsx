@@ -5,8 +5,8 @@ import { useSearchParams } from 'next/navigation';
 
 import { restartEmailVerification } from '@/lib/actions/auth/email-verification';
 import { toast } from '@/ui/hooks/use-toast';
-import { AuthHeading } from '@/ui/auth/common/auth-heading';
-import { AuthFooterLink } from '@/ui/auth/common/auth-footer-link';
+import { Heading } from '@/ui/auth/common/heading';
+import { LinkHint } from '@/ui/auth/common/link-hint';
 import { ResendButton } from './resend-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
@@ -22,6 +22,7 @@ export function EmailVerificationRequestForm() {
 
   useEffect(() => {
     if (!formState) return;
+
     toast({
       title: formState.message,
       variant: formState.success ? 'success' : 'destructive',
@@ -34,22 +35,22 @@ export function EmailVerificationRequestForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AuthHeading title="Verify your email">
+      <Heading title="Verify your email">
         {verificationSent ? (
           <>We sent a verification link to {emailText || 'your email'}.</>
         ) : (
           <>Confirm {emailText || 'your email'} to sign in.</>
         )}{' '}
         Open the link from the email, then sign&nbsp;in.
-      </AuthHeading>
+      </Heading>
 
       <form action={action}>
         <ResendButton />
       </form>
 
-      <AuthFooterLink text="Already verified?" href={PUBLIC_ROUTES.signIn}>
+      <LinkHint text="Already verified?" href={PUBLIC_ROUTES.signIn}>
         Sign in
-      </AuthFooterLink>
+      </LinkHint>
     </div>
   );
 }

@@ -26,7 +26,7 @@ const INPUT_ERROR_CLASSES =
 export interface FormFieldInputProps extends InputProps {
   name: string;
   label: string;
-  labelAside?: ReactNode;
+  labelAction?: ReactNode;
   type?: HTMLInputTypeAttribute;
   placeholder?: string;
   description?: ReactNode;
@@ -41,7 +41,7 @@ export interface FormFieldInputProps extends InputProps {
 export const FormFieldInput = ({
   name,
   label,
-  labelAside,
+  labelAction,
   placeholder = '',
   type = 'text',
   description,
@@ -108,10 +108,10 @@ export const FormFieldInput = ({
       name={name}
       render={({ field }) => (
         <FormItem>
-          {labelAside ? (
+          {labelAction ? (
             <div className="flex items-baseline justify-between gap-3">
               <FormLabel>{label}</FormLabel>
-              {labelAside}
+              {labelAction}
             </div>
           ) : (
             <FormLabel>{label}</FormLabel>

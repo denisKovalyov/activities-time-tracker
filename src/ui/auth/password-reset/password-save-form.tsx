@@ -10,7 +10,7 @@ import { PasswordField } from '@/ui/auth/password-field';
 import { Button } from '@/ui/common/button';
 import { Skeleton } from '@/ui/common/skeleton';
 import { toast } from '@/ui/hooks/use-toast';
-import { AuthHeading } from '@/ui/auth/common/auth-heading';
+import { Heading } from '@/ui/auth/common/heading';
 import { SyncTimeZoneCookie } from '@/ui/auth/sync-time-zone-cookie';
 import { SaveNewPasswordSchema } from '@/lib/validation';
 import { authenticate } from '@/lib/actions/auth/sign-in';
@@ -26,7 +26,7 @@ export function PasswordSaveForm() {
   const email = searchParams.get('email');
   const token = searchParams.get('token');
 
-  const [isPageLoading, setIsPageLoading] = useState(true);
+  const [isCheckingLink, setIsCheckingLink] = useState(true);
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof SaveNewPasswordSchema>>({
@@ -39,7 +39,7 @@ export function PasswordSaveForm() {
   useEffect(() => {
     checkResetPasswordLink(email, token).then((value) => {
       if (value?.message) showError(value.message);
-      setIsPageLoading(false);
+      setIsCheckingLink(false);
     });
   }, [email, token]);
 
@@ -60,17 +60,17 @@ export function PasswordSaveForm() {
       if (loginResult?.message) showError('Something went wrong');
     });
 
-  if (isPageLoading) {
+  if (isCheckingLink) {
     return <Skeleton className="h-72 w-full rounded-xl" />;
   }
 
   return (
     <div className="flex flex-col gap-6">
       <SyncTimeZoneCookie />
-      <AuthHeading title="Set a new password">
+      <Heading title="Set a new password">
         Choose a new password for{' '}
         <strong className="text-foreground">{email}</strong>.
-      </AuthHeading>
+      </Heading>
 
       <Form {...form}>
         <form

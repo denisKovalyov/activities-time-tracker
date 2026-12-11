@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { verifyEmail } from '@/lib/actions/auth/email-verification';
 import { buttonVariants } from '@/ui/common/button';
 import { Skeleton } from '@/ui/common/skeleton';
-import { AuthHeading } from '@/ui/auth/common/auth-heading';
+import { Heading } from '@/ui/auth/common/heading';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 type Result = { success?: boolean; message: string };
@@ -29,11 +29,9 @@ export function VerifyEmail() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AuthHeading
-        title={result.success ? 'Email verified' : 'Email not verified'}
-      >
+      <Heading title={result.success ? 'Email verified' : 'Email not verified'}>
         {result.message}
-      </AuthHeading>
+      </Heading>
       <Link
         href={PUBLIC_ROUTES.signIn}
         className={buttonVariants({ size: 'lg', className: 'w-full' })}

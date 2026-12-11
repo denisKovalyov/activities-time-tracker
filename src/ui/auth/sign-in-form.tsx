@@ -12,9 +12,10 @@ import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { InputPassword } from '@/ui/common/form/input-password';
 import { toast } from '@/ui/hooks/use-toast';
-import { AuthHeading } from './common/auth-heading';
-import { AuthFooterLink } from './common/auth-footer-link';
-import { GoogleSignIn } from './common/google-sign-in';
+import { TextSeparator } from '@/ui/common/separator';
+import { Heading } from './common/heading';
+import { LinkHint } from './common/link-hint';
+import { GoogleSignInForm } from './common/google-sign-in-form';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { PUBLIC_ROUTES } from '@/lib/routes';
@@ -45,11 +46,12 @@ export function SignInForm() {
   return (
     <div className="flex flex-col gap-6">
       <SyncTimeZoneCookie />
-      <AuthHeading title="Welcome back">
+      <Heading title="Welcome back">
         Sign in to see today&apos;s timers.
-      </AuthHeading>
+      </Heading>
 
-      <GoogleSignIn />
+      <GoogleSignInForm />
+      <TextSeparator text="or with email" />
 
       <Form {...form}>
         <form
@@ -68,7 +70,7 @@ export function SignInForm() {
             label="Password"
             inputComponent={InputPassword}
             autoComplete="current-password"
-            labelAside={
+            labelAction={
               <Link
                 href={PUBLIC_ROUTES.resetPasswordRequest}
                 className="text-sm font-bold text-primary hover:underline"
@@ -88,9 +90,9 @@ export function SignInForm() {
         </form>
       </Form>
 
-      <AuthFooterLink text="No account yet?" href={PUBLIC_ROUTES.signUp}>
+      <LinkHint text="No account yet?" href={PUBLIC_ROUTES.signUp}>
         Sign up
-      </AuthFooterLink>
+      </LinkHint>
     </div>
   );
 }

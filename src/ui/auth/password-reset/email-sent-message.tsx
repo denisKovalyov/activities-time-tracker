@@ -1,8 +1,8 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { AuthHeading } from '@/ui/auth/common/auth-heading';
-import { AuthFooterLink } from '@/ui/auth/common/auth-footer-link';
+import { Heading } from '@/ui/auth/common/heading';
+import { LinkHint } from '@/ui/auth/common/link-hint';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function EmailSentMessage() {
@@ -12,7 +12,7 @@ export function EmailSentMessage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <AuthHeading title="Check your inbox">
+      <Heading title="Check your inbox">
         We sent a link to reset your password
         {email && (
           <>
@@ -21,15 +21,15 @@ export function EmailSentMessage() {
           </>
         )}
         . It can take a few minutes, so check the spam folder too.
-      </AuthHeading>
+      </Heading>
 
       <div className="flex flex-col gap-3">
-        <AuthFooterLink text="Didn't get the email?" href={href}>
+        <LinkHint text="Didn't get the email?" href={href}>
           Try again
-        </AuthFooterLink>
-        <AuthFooterLink text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+        </LinkHint>
+        <LinkHint text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
           Sign in
-        </AuthFooterLink>
+        </LinkHint>
       </div>
     </div>
   );

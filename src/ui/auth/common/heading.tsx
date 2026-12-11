@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 const TITLE_CLASSES =
   'text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em]';
 
-export const AuthHeading = ({
+export const Heading = ({
   title,
   children,
 }: {

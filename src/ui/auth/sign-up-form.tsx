@@ -12,10 +12,11 @@ import { signUp } from '@/lib/actions/auth/sign-up';
 import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
 import { toast } from '@/ui/hooks/use-toast';
+import { TextSeparator } from '@/ui/common/separator';
 import { PasswordField } from './password-field';
-import { AuthHeading } from './common/auth-heading';
-import { AuthFooterLink } from './common/auth-footer-link';
-import { GoogleSignIn } from './common/google-sign-in';
+import { Heading } from './common/heading';
+import { LinkHint } from './common/link-hint';
+import { GoogleSignInForm } from './common/google-sign-in-form';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { PUBLIC_ROUTES } from '@/lib/routes';
@@ -46,11 +47,12 @@ export function SignUpForm() {
   return (
     <div className="flex flex-col gap-6">
       <SyncTimeZoneCookie />
-      <AuthHeading title="Create your account">
+      <Heading title="Create your account">
         Start tracking where your hours go.
-      </AuthHeading>
+      </Heading>
 
-      <GoogleSignIn />
+      <GoogleSignInForm />
+      <TextSeparator text="or with email" />
 
       <Form {...form}>
         <form
@@ -89,12 +91,9 @@ export function SignUpForm() {
           .
         </p>
 
-        <AuthFooterLink
-          text="Already have an account?"
-          href={PUBLIC_ROUTES.signIn}
-        >
+        <LinkHint text="Already have an account?" href={PUBLIC_ROUTES.signIn}>
           Sign in
-        </AuthFooterLink>
+        </LinkHint>
       </div>
     </div>
   );
