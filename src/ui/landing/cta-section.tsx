@@ -30,7 +30,7 @@ const BROWSER_BAR_CLASSES =
   'flex items-center gap-[1%] border-b bg-raised px-[2%] py-[1.6%]';
 const BROWSER_DOT_CLASSES = 'aspect-square w-[1.4%] rounded-full bg-border';
 const PHONE_CLASSES = cn(
-  'absolute -right-[9%] top-[26%] w-[26%] overflow-hidden',
+  'absolute -right-[9%] top-[25%] w-[26%] overflow-hidden',
   'rounded-[34px] bg-[#56656C] p-1 dark:bg-[#0A1418]',
   'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
 );
