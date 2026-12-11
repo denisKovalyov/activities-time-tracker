@@ -28,13 +28,14 @@ const BROWSER_BAR_CLASSES =
   'flex h-6 items-center gap-1.5 border-b bg-raised px-3';
 const BROWSER_DOT_CLASSES = 'h-2 w-2 rounded-full bg-border';
 const PHONE_CLASSES = cn(
-  'absolute -bottom-8 right-0 w-[24%] min-w-[100px] overflow-hidden',
+  'absolute bottom-10 right-0 w-[24%] min-w-[100px] overflow-hidden',
   'rounded-[30px] bg-[#56656C] p-1 dark:bg-[#0A1418]',
   'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
 );
 
-const PHONE_SCREEN_CLASSES =
-  'overflow-hidden rounded-[26px] bg-background pt-[10%]';
+const PHONE_SCREEN_CLASSES = 'overflow-hidden rounded-[26px] bg-background';
+const DYNAMIC_ISLAND_CLASSES =
+  'mx-auto my-[3%] aspect-[3.4/1] w-[28%] rounded-full bg-black';
 
 export const CTASection = () => (
   <section className="border-t border-border bg-card">
@@ -67,6 +68,7 @@ export const CTASection = () => (
         </div>
         <div className={PHONE_CLASSES}>
           <div className={PHONE_SCREEN_CLASSES}>
+            <div className={DYNAMIC_ISLAND_CLASSES} />
             <ThemedScreenshot
               light={statisticsPhoneLight}
               dark={statisticsPhoneDark}
