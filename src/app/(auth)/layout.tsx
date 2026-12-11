@@ -4,7 +4,6 @@ import Link from 'next/link';
 
 import { Logo } from '@/ui/common/logo';
 import { PUBLIC_ROUTES } from '@/lib/routes';
-import { APP_SHORT_NAME } from '@/lib/app-name';
 import { cn } from '@/lib/utils/common';
 import roadAtNight from '../../../public/landing/road-at-night.jpg';
 
@@ -42,7 +41,7 @@ const LogoLink = ({ className }: { className?: string }) => (
     <span className="h-9 -translate-y-0.5">
       <Logo />
     </span>
-    <span className="text-lg font-extrabold">{APP_SHORT_NAME}</span>
+    <span className="text-lg font-extrabold">{process.env.APP_SHORT_NAME}</span>
   </Link>
 );
 
@@ -81,7 +80,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className={FORM_CARD_CLASSES}>
           <Link
             href={PUBLIC_ROUTES.home}
-            aria-label={APP_SHORT_NAME}
+            aria-label={process.env.APP_SHORT_NAME}
             className={MOBILE_LOGO_CLASSES}
           >
             <span className="h-20">

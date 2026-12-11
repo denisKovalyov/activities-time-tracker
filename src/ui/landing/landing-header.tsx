@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Logo } from '@/ui/common/logo';
 import { LinkButton } from '@/ui/landing/link-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
-import { APP_SHORT_NAME } from '@/lib/app-name';
 import { cn } from '@/lib/utils/common';
 
 const HEADER_CLASSES = cn(
@@ -22,7 +21,7 @@ export const LandingHeader = () => (
         <Logo intro />
       </span>
       <span className="text-lg font-extrabold max-[399px]:sr-only">
-        {APP_SHORT_NAME}
+        {process.env.APP_SHORT_NAME}
       </span>
     </Link>
     <nav className="flex shrink-0 items-center gap-2 xs:gap-3">

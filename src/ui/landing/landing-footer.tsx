@@ -2,7 +2,6 @@ import Link from 'next/link';
 
 import { Logo } from '@/ui/common/logo';
 import { PUBLIC_ROUTES } from '@/lib/routes';
-import { APP_SHORT_NAME } from '@/lib/app-name';
 import { cn } from '@/lib/utils/common';
 
 const CONTENT_CLASSES = cn(
@@ -27,7 +26,7 @@ export const LandingFooter = () => (
         <span className="h-6 -translate-y-0.5">
           <Logo />
         </span>
-        <span className="font-extrabold">{APP_SHORT_NAME}</span>
+        <span className="font-extrabold">{process.env.APP_SHORT_NAME}</span>
         <span className="text-muted-foreground">
           © 2024–{new Date().getFullYear()}
         </span>

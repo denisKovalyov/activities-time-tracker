@@ -15,7 +15,6 @@ import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { toDay } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { PROTECTED_ROUTES } from '@/lib/routes';
-import { APP_SHORT_NAME } from '@/lib/app-name';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 import { cn } from '@/lib/utils/common';
 
@@ -75,7 +74,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
             <span className="h-8 w-8 -translate-y-0.5">
               <Logo />
             </span>
-            <span className="text-lg font-extrabold">{APP_SHORT_NAME}</span>
+            <span className="text-lg font-extrabold">
+              {process.env.APP_SHORT_NAME}
+            </span>
           </Link>
           <SidebarNavigation />
           <div className="mt-auto flex flex-col gap-3">
