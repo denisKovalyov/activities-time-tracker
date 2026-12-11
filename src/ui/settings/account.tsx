@@ -29,7 +29,7 @@ export type Support = { email: string; href: string };
 
 const VERIFIED_CLASSES = cn(
   'inline-flex items-center rounded-full bg-success/10 px-2.5 py-0.5',
-  'text-[13px] font-bold text-success',
+  'text-sm font-bold text-success',
 );
 const LINK_ROW_CLASSES = cn(
   'group flex items-center gap-3 px-5 py-3.5 sm:px-7',
@@ -94,6 +94,7 @@ const SendVerificationButton = () => {
     <Button
       variant="outline"
       size="sm"
+      className="text-sm"
       loading={isPending}
       onClick={handleClick}
     >
