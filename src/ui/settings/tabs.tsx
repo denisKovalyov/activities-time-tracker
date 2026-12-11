@@ -3,11 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/ui/common/tabs';
-import {
-  Account,
-  type AccountDetails,
-  type Support,
-} from '@/ui/settings/account';
+import { Account, type AccountDetails } from '@/ui/settings/account';
+import type { Support } from '@/ui/settings/help-card';
 import { PasswordForm } from '@/ui/settings/password-form';
 
 const TABS = [

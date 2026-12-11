@@ -14,15 +14,13 @@ export default async function Settings() {
   const user = await dbGetUserById(userId);
   if (!user) throw new Error('User not found.');
 
-  // Days are rendered the same on the server and the client, unlike dates
+  // A day is rendered the same on the server and the client, unlike a date
   // formatted in the time zone of whichever of them renders
   const account = {
     name: user.name,
     email: user.email,
     hasPassword: user.password !== '',
-    verifiedDay: user.email_verified
-      ? toDay(user.email_verified, timeZone)
-      : null,
+    isVerified: Boolean(user.email_verified),
     createdDay: toDay(user.created_at, timeZone),
   };
   const supportEmail = process.env.APP_SUPPORT_EMAIL || '';
