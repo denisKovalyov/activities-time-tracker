@@ -7,8 +7,8 @@ import { NameForm } from '@/ui/settings/name-form';
 import { ThemeCard } from '@/ui/settings/theme-card';
 import { SettingsCard, SettingsRow } from '@/ui/settings/settings-card';
 import { toast } from '@/ui/hooks/use-toast';
-import { restartEmailVerification } from '@/lib/actions/auth/email-verification';
-import { DEFAULT_ERROR_MESSAGE } from '@/lib/actions/constants';
+import { resendVerificationEmail } from '@/lib/actions/settings';
+import { requestFailed } from '@/lib/actions/utils/result';
 import { type Day, formatReadableDate } from '@/lib/utils/day';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
@@ -61,19 +61,19 @@ const ReadableDay = ({ day }: { day: Day }) => (
   </>
 );
 
-const SendVerificationButton = ({ email }: { email: string }) => {
+const SendVerificationButton = () => {
   const [isPending, startTransition] = useTransition();
 
   const handleClick = () =>
     startTransition(async () => {
-      const result = await restartEmailVerification(email).catch(() => ({
-        success: false,
-        message: DEFAULT_ERROR_MESSAGE,
-      }));
-      toast({
-        title: result.message,
-        variant: result.success ? 'success' : 'destructive',
-      });
+      const result = await resendVerificationEmail().catch(() =>
+        requestFailed(),
+      );
+      toast(
+        result.ok
+          ? { title: 'Verification email sent!', variant: 'success' }
+          : { title: result.message, variant: 'destructive' },
+      );
     });
 
   return (
@@ -101,7 +101,7 @@ const ProfileCard = ({ account }: { account: AccountDetails }) => (
         {account.verifiedDay ? (
           <span className={VERIFIED_CLASSES}>Verified</span>
         ) : (
-          <SendVerificationButton email={account.email} />
+          <SendVerificationButton />
         )}
       </span>
     </SettingsRow>

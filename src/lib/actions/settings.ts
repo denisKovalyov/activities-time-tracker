@@ -5,10 +5,14 @@ import bcrypt from 'bcrypt';
 import {
   dbChangePassword,
   dbGetUserById,
+  dbReplaceEmailVerificationToken,
   dbUpdateUserName,
 } from '@/lib/db/users';
 import { ChangePasswordSchema, NameSchema } from '@/lib/validation';
 import { hashPassword } from '@/lib/actions/auth/utils/hash-password';
+import { generateToken } from '@/lib/actions/auth/utils/handle-tokens';
+import { sendVerificationEmail } from '@/lib/actions/auth/utils/email-send';
+import { EMAIL_RESEND_COOLDOWN } from '@/lib/constants';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { revalidateUserData } from '@/lib/actions/utils/revalidate';
 import {
@@ -71,6 +75,39 @@ export async function changePassword(values: {
     }
 
     revalidateUserData();
+    return success(undefined);
+  } catch (error) {
+    return failure(error);
+  }
+}
+
+// Unlike the public restartEmailVerification, the user is signed in, so the
+// cooldown can be reported instead of a success that sent nothing
+export async function resendVerificationEmail(): Promise<ActionResult> {
+  try {
+    const userId = await getUserId();
+    const user = await dbGetUserById(userId);
+    if (!user) throw new Error('Unauthorized.');
+
+    if (user.email_verified) {
+      revalidateUserData();
+      return failure(new Error('Your email is already verified.'));
+    }
+
+    const { token, tokenHash } = generateToken();
+    const isTokenReplaced = await dbReplaceEmailVerificationToken(
+      user.email,
+      tokenHash,
+    );
+    if (!isTokenReplaced) {
+      return failure(
+        new Error(
+          `A verification email was requested less than ${EMAIL_RESEND_COOLDOWN} ago. Check your inbox or try again later.`,
+        ),
+      );
+    }
+
+    await sendVerificationEmail(user.email, token);
     return success(undefined);
   } catch (error) {
     return failure(error);
