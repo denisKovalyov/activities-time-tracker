@@ -21,7 +21,9 @@ export const EmailVerificationTemplate = ({
     }}
     note={`The link works for ${EMAIL_VERIFICATION_TTL}. If you didn't create an account, you can ignore this email.`}
   >
-    Welcome to Activities! Confirm this address to finish setting up your
-    account and start tracking your time.
+    Welcome to Activities!
+    <br />
+    Confirm this address to finish setting up your account and start tracking
+    your time.
   </EmailLayout>
 );

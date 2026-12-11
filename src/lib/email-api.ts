@@ -20,7 +20,7 @@ const consoleProvider: EmailProvider = {
     const text = await render(body, { plainText: true });
 
     console.info(
-      `\n[email] To: ${email}\n[email] Subject: ${FROM_TITLE}: ${subject}\n\n${text}\n`,
+      `\n[email] To: ${email}\n[email] Subject: ${subject}\n\n${text}\n`,
     );
   },
 };
@@ -38,7 +38,7 @@ const brevoProvider: EmailProvider = {
       body: JSON.stringify({
         sender: { name: FROM_TITLE, email: emailSendFrom },
         to: [{ email }],
-        subject: `${FROM_TITLE}: ${subject}`,
+        subject,
         htmlContent: await render(body),
       }),
     });
