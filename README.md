@@ -28,6 +28,33 @@ shows charts for the day, the last 7 days, the week and the month.
 - **Responsive.** Works on desktop and mobile, with light and dark themes;
   pick one in the settings or follow the system.
 
+## Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-desktop-dark.png" />
+    <img src="public/landing/screens/dashboard-desktop-light.png" alt="Dashboard with a running timer" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/last-7-days-dark.png" />
+    <img src="public/landing/screens/last-7-days-light.png" alt="Statistics: the last 7 days" width="49%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/this-week-dark.png" />
+    <img src="public/landing/screens/this-week-light.png" alt="Statistics: this week by activity" width="49%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/statistics-phone-dark.png" />
+    <img src="public/landing/screens/statistics-phone-light.png" alt="Statistics on a phone" width="300" />
+  </picture>
+</p>
+
 ## Tech stack
 
 | Area      | Tools                                                                                       |
