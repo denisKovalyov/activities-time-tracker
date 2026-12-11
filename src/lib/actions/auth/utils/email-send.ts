@@ -11,13 +11,13 @@ import { ResetPasswordTemplate } from '@/ui/email-templates/reset-password';
 export const sendVerificationEmail = async (email: string, token: string) =>
   emailApiProvider.sendEmail({
     email,
-    subject: 'Email Verification',
+    subject: 'Confirm your email',
     body: EmailVerificationTemplate({ email, token, origin: getAppUrl() }),
   });
 
 export const sendResetPasswordEmail = async (email: string, token: string) =>
   emailApiProvider.sendEmail({
     email,
-    subject: 'Reset Password',
+    subject: 'Reset your password',
     body: ResetPasswordTemplate({ email, token, origin: getAppUrl() }),
   });
