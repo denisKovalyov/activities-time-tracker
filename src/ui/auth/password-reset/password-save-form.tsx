@@ -4,31 +4,30 @@ import { useState, useEffect, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Form, FormMessage } from '@/ui/common/form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Form } from '@/ui/common/form';
 import { PasswordField } from '@/ui/auth/password-field';
 import { Button } from '@/ui/common/button';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { Skeleton } from '@/ui/common/skeleton';
+import { toast } from '@/ui/hooks/use-toast';
+import { Heading } from '@/ui/auth/common/heading';
+import { SyncTimeZoneCookie } from '@/ui/auth/sync-time-zone-cookie';
 import { SaveNewPasswordSchema } from '@/lib/validation';
 import { authenticate } from '@/lib/actions/auth/sign-in';
 import {
   checkResetPasswordLink,
   saveNewPassword,
 } from '@/lib/actions/auth/reset-password';
-import { LoadingOverlay } from '@/ui/common/loading-overlay';
-import { Skeleton } from '@/ui/common/skeleton';
-import { SyncTimeZoneCookie } from '@/ui/auth/sync-time-zone-cookie';
 
-const TITLE = 'Save New Password';
-const TEXT = 'Please enter your new password below.';
+const showError = (title: string) => toast({ title, variant: 'destructive' });
 
 export function PasswordSaveForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get('email');
   const token = searchParams.get('token');
 
-  const [isPageLoading, setIsPageLoading] = useState(true);
+  const [isCheckingLink, setIsCheckingLink] = useState(true);
   const [isPending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>();
 
   const form = useForm<z.infer<typeof SaveNewPasswordSchema>>({
     resolver: zodResolver(SaveNewPasswordSchema),
@@ -39,19 +38,17 @@ export function PasswordSaveForm() {
 
   useEffect(() => {
     checkResetPasswordLink(email, token).then((value) => {
-      if (value?.message) setError(value.message);
-      setIsPageLoading(false);
+      if (value?.message) showError(value.message);
+      setIsCheckingLink(false);
     });
   }, [email, token]);
 
-  const onSubmit = (values: z.infer<typeof SaveNewPasswordSchema>) => {
-    setError(null);
-
+  const onSubmit = (values: z.infer<typeof SaveNewPasswordSchema>) =>
     startTransition(async () => {
       const result = await saveNewPassword(email, token, values.password);
 
       if (result?.message) {
-        setError(result.message);
+        showError(result.message);
         return;
       }
 
@@ -60,35 +57,34 @@ export function PasswordSaveForm() {
         password: values.password,
       });
 
-      if (loginResult?.message) {
-        setError('Something went wrong');
-      }
+      if (loginResult?.message) showError('Something went wrong');
     });
-  };
 
-  if (isPageLoading) {
-    return <Skeleton className="h-72 w-80 rounded-md" />;
+  if (isCheckingLink) {
+    return <Skeleton className="h-72 w-full rounded-xl" />;
   }
 
   return (
-    <div className="relative w-80 rounded-md bg-card p-6 text-card-foreground">
+    <div className="flex flex-col gap-6">
       <SyncTimeZoneCookie />
-      <LoadingOverlay show={isPending} className="rounded-md" />
-
-      <div className="prose-lg mb-4 text-center text-primary">{TITLE}</div>
-      <div className="prose-sm mb-4">{TEXT}</div>
+      <Heading title="Set a new password">
+        Choose a new password for{' '}
+        <strong className="text-foreground">{email}</strong>.
+      </Heading>
 
       <Form {...form}>
-        {error && (
-          <div className="mb-4 [&>div]:mb-2">
-            <FormMessage>{error}</FormMessage>
-          </div>
-        )}
-
-        <form onSubmit={form.handleSubmit(onSubmit)} className="[&>div]:mb-4">
-          <PasswordField />
-          <Button type="submit" className="mt-2 w-full">
-            Save password
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col gap-4"
+        >
+          <PasswordField label="New password" />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
+          >
+            Save and sign in
           </Button>
         </form>
       </Form>

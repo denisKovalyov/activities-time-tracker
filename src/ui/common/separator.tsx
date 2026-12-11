@@ -29,10 +29,15 @@ const TextSeparator = ({
   text: string;
   className?: string;
 }) => (
-  <div className={cn('flex items-center', className)}>
-    <Separator className="my-4 shrink bg-primary" />
-    <p className="mx-2 shrink-0 uppercase text-primary">{text}</p>
-    <Separator className="my-4 shrink bg-primary" />
+  <div
+    className={cn(
+      'flex items-center gap-3 text-sm text-muted-foreground',
+      className,
+    )}
+  >
+    <Separator className="shrink" />
+    <p className="shrink-0">{text}</p>
+    <Separator className="shrink" />
   </div>
 );
 

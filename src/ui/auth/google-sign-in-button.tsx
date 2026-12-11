@@ -6,13 +6,9 @@ export function GoogleSignInButton() {
   const { pending } = useFormStatus();
 
   return (
-    <Button
-      variant="outline"
-      className="w-full dark:text-white"
-      loading={pending}
-    >
-      <GoogleLogo className="mr-2.5" />
-      <span>Sign in with Google</span>
+    <Button variant="outline" size="lg" className="w-full" loading={pending}>
+      <GoogleLogo size="18" />
+      <span>Continue with Google</span>
     </Button>
   );
 }
