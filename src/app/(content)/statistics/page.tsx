@@ -14,14 +14,10 @@ import {
   getWeekStart,
   toDay,
 } from '@/lib/utils/day';
-import { cn } from '@/lib/utils/common';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
 
-const GRID_CLASSES = cn(
-  'grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-3',
-  'sm:gap-5',
-);
+const GRID_CLASSES = 'grid gap-3 sm:gap-5 lg:grid-cols-2';
 
 export default async function Statistics() {
   const [userId, timeZone] = await Promise.all([
