@@ -26,7 +26,7 @@ export const LandingFooter = () => (
         <span className="h-6 -translate-y-0.5">
           <Logo />
         </span>
-        <span className="font-extrabold">Activities</span>
+        <span className="font-extrabold">{process.env.APP_SHORT_NAME}</span>
         <span className="text-muted-foreground">
           © 2024–{new Date().getFullYear()}
         </span>

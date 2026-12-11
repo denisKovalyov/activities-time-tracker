@@ -74,7 +74,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
             <span className="h-8 w-8 -translate-y-0.5">
               <Logo />
             </span>
-            <span className="text-lg font-extrabold">Activities</span>
+            <span className="text-lg font-extrabold">
+              {process.env.APP_SHORT_NAME}
+            </span>
           </Link>
           <SidebarNavigation />
           <div className="mt-auto flex flex-col gap-3">

@@ -21,7 +21,7 @@ export const LandingHeader = () => (
         <Logo intro />
       </span>
       <span className="text-lg font-extrabold max-[399px]:sr-only">
-        Activities
+        {process.env.APP_SHORT_NAME}
       </span>
     </Link>
     <nav className="flex shrink-0 items-center gap-2 xs:gap-3">
