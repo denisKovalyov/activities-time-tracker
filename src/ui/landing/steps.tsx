@@ -1,9 +1,14 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
+import { Stop } from '@phosphor-icons/react/dist/ssr';
 
+import { ActivityTile } from '@/ui/common/activity-tile';
+import { buttonVariants } from '@/ui/common/button';
 import { GoogleLogo } from '@/ui/common/google-logo';
+import { LiveDot } from '@/ui/common/live-dot';
 import { DemoClock } from '@/ui/landing/demo-clock';
 import { PUBLIC_ROUTES } from '@/lib/routes';
+import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { cn } from '@/lib/utils/common';
 
 const STEP_CLASSES = cn(
@@ -27,25 +32,38 @@ const LINE_CLASSES = cn(
   'from-accent to-border',
   'md:block',
 );
+// Two rows at most: pt-2 + 2 chips of 48 px + gap-2
 const CHIPS_CLASSES = cn(
-  'flex flex-wrap justify-center gap-2 pt-2',
+  'flex max-h-[112px] flex-wrap justify-center gap-2 overflow-hidden pt-2',
   'md:justify-start',
 );
 const RUNNING_TIMER_CLASSES = cn(
-  'flex w-full max-w-sm items-center gap-3.5 rounded-2xl border-1.5',
-  'border-accent bg-background px-4 py-3.5 text-left',
-  'md:max-w-none',
+  'flex w-full max-w-xs items-center gap-2.5 rounded-2xl border-1.5',
+  'border-accent bg-background p-2 pl-2.5 text-left shadow-running',
 );
-const STOP_BUTTON_CLASSES =
-  'flex h-10 w-10 items-center justify-center rounded-full bg-accent';
-const AUTH_LINK_CLASSES = cn(
-  'flex min-h-11 items-center justify-center gap-2.5 rounded-xl border',
-  'border-border text-sm transition-colors',
-  'hover:border-foreground/40 focus-visible:outline-none',
-  'focus-visible:ring-2 focus-visible:ring-ring',
+const STOP_BUTTON_CLASSES = cn(
+  'flex h-11 w-11 flex-none items-center justify-center rounded-full',
+  'bg-accent text-accent-foreground',
 );
-const CHIP_CLASSES =
-  'rounded-full border border-border bg-background px-3.5 py-2 text-sm';
+const TIMER_NAME_CLASSES =
+  'flex items-center gap-1.5 text-[15px] font-bold leading-tight';
+const TIMER_TIME_CLASSES =
+  'text-lg font-light tabular-nums leading-tight text-primary';
+const CHIP_CLASSES = cn(
+  'inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised',
+  'py-1.5 pl-1.5 pr-3.5 text-[15px] font-bold',
+);
+const NEW_CHIP_CLASSES = cn(
+  'inline-flex min-h-12 items-center rounded-full border border-dashed px-3.5',
+  'text-[15px] font-bold text-muted-foreground',
+);
+
+const CHIPS = [
+  { name: 'Gym', icon: 'Barbell', color: '7FD1A8' },
+  { name: 'Work', icon: 'Briefcase', color: 'EF5B3A' },
+  { name: 'Reading', icon: 'BookOpen', color: '8FC1D4' },
+].map((chip) => ({ ...chip, colorVars: getActivityColorVars(chip.color) }));
+const [, , READING] = CHIPS;
 
 const Step = ({
   number,
@@ -64,6 +82,49 @@ const Step = ({
     <p className="text-base leading-relaxed text-muted-foreground">{text}</p>
     {children}
   </li>
+);
+
+// Made-up activities for the landing, drawn like the starter chips on the
+// first-run dashboard
+const DemoActivities = ({ className }: { className: string }) => (
+  <div className={className} aria-hidden="true">
+    {CHIPS.map((chip) => (
+      <span key={chip.name} className={CHIP_CLASSES}>
+        <ActivityTile
+          icon={chip.icon}
+          colorVars={chip.colorVars}
+          iconSize={20}
+          className="h-9 w-9 rounded-full"
+        />
+        {chip.name}
+      </span>
+    ))}
+    <span className={NEW_CHIP_CLASSES}>+ New</span>
+  </div>
+);
+
+// Like the compact running timer in the sidebar
+const DemoTracker = () => (
+  <div className={RUNNING_TIMER_CLASSES} aria-hidden="true">
+    <ActivityTile
+      icon={READING.icon}
+      colorVars={READING.colorVars}
+      iconSize={22}
+      className="h-10 w-10 rounded-xl"
+    />
+    <span className="flex min-w-0 flex-1 flex-col gap-1">
+      <span className={TIMER_NAME_CLASSES}>
+        <LiveDot />
+        {READING.name}
+      </span>
+      <span className={TIMER_TIME_CLASSES}>
+        <DemoClock startSeconds={833} />
+      </span>
+    </span>
+    <span className={STOP_BUTTON_CLASSES}>
+      <Stop weight="fill" size={14} />
+    </span>
+  </div>
 );
 
 export const Steps = () => (
@@ -89,16 +150,19 @@ export const Steps = () => (
             <div className="flex w-full max-w-xs flex-col gap-2 pt-2">
               <Link
                 href={PUBLIC_ROUTES.signUp}
-                className={cn(AUTH_LINK_CLASSES, 'bg-background font-semibold')}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'bg-background px-3',
+                )}
               >
-                <GoogleLogo className="shrink-0" />
+                <GoogleLogo size="18" className="shrink-0" />
                 Continue with Google
               </Link>
               <Link
                 href={PUBLIC_ROUTES.signUp}
                 className={cn(
-                  AUTH_LINK_CLASSES,
-                  'text-muted-foreground hover:text-foreground',
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'px-3',
                 )}
               >
                 Sign up with email
@@ -110,34 +174,14 @@ export const Steps = () => (
             title="Name what you do"
             text="Work, reading, the gym, a side project. Pick an icon and a color for each."
           >
-            <div className={CHIPS_CLASSES} aria-hidden="true">
-              <span className={CHIP_CLASSES}>Deep work</span>
-              <span className={CHIP_CLASSES}>Reading</span>
-              <span className={CHIP_CLASSES}>Cycling</span>
-              <span
-                className={cn(
-                  CHIP_CLASSES,
-                  'border-dashed text-muted-foreground',
-                )}
-              >
-                + New
-              </span>
-            </div>
+            <DemoActivities className={CHIPS_CLASSES} />
           </Step>
           <Step
             number={3}
             title="Press play"
             text="One timer at a time. Starting another stops the first, so nothing overlaps."
           >
-            <div className={RUNNING_TIMER_CLASSES} aria-hidden="true">
-              <span className={STOP_BUTTON_CLASSES}>
-                <span className="h-2.5 w-2.5 rounded-sm bg-accent-foreground" />
-              </span>
-              <span className="flex-1 text-base font-semibold">Reading</span>
-              <span className="text-xl text-primary">
-                <DemoClock startSeconds={833} showHours={false} />
-              </span>
-            </div>
+            <DemoTracker />
           </Step>
         </ol>
       </div>
