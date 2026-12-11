@@ -24,18 +24,18 @@ const BROWSER_CLASSES = cn(
   'overflow-hidden rounded-[14px] border bg-card',
   'shadow-[0_40px_80px_-40px_rgba(11,26,33,0.6)]',
 );
-// Sizes in % of the browser window, so the phone covers the same spot of the
-// dashboard at any width
+// Sizes in % of the browser window (cqw for the phone's corners), so the phone
+// covers the same spot of the dashboard at any width
 const BROWSER_BAR_CLASSES =
   'flex items-center gap-[1%] border-b bg-raised px-[2%] py-[1.6%]';
 const BROWSER_DOT_CLASSES = 'aspect-square w-[1.4%] rounded-full bg-border';
 const PHONE_CLASSES = cn(
   'absolute -right-[9%] top-[25%] w-[26%] overflow-hidden',
-  'rounded-[34px] bg-[#56656C] p-1 dark:bg-[#0A1418]',
+  'rounded-[5cqw] bg-[#56656C] p-[0.6cqw] dark:bg-[#0A1418]',
   'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
 );
 
-const PHONE_SCREEN_CLASSES = 'overflow-hidden rounded-[30px] bg-background';
+const PHONE_SCREEN_CLASSES = 'overflow-hidden rounded-[4.4cqw] bg-background';
 const DYNAMIC_ISLAND_CLASSES =
   'mx-auto my-[3%] aspect-[3.4/1] w-[28%] rounded-full bg-black';
 
@@ -55,7 +55,7 @@ export const CTASection = () => (
         </LinkButton>
       </div>
       <div className={SCREENS_CLASSES} aria-hidden="true">
-        <div className="relative">
+        <div className="relative [container-type:inline-size]">
           <div className={BROWSER_CLASSES}>
             <div className={BROWSER_BAR_CLASSES}>
               <span className={BROWSER_DOT_CLASSES} />

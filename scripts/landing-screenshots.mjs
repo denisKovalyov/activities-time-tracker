@@ -14,7 +14,7 @@ const CHROME =
 const TIME_ZONE = 'Europe/Kyiv';
 const THEMES = ['dark', 'light'];
 const DESKTOP = { width: 1440, height: 900, mobile: false };
-const PHONE = { width: 390, height: 740, mobile: true };
+const PHONE = { width: 390, height: 800, mobile: true };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

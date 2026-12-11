@@ -32,9 +32,10 @@ const LINE_CLASSES = cn(
   'from-accent to-border',
   'md:block',
 );
-// Two rows at most: pt-2 + 2 chips of 48 px + gap-2
+// Two rows at most: pt-2 + 2 chips of 48 px + gap-2 + pb-1 for the border
 const CHIPS_CLASSES = cn(
-  'flex max-h-[112px] flex-wrap justify-center gap-2 overflow-hidden pt-2',
+  'flex max-h-[116px] flex-wrap justify-center gap-2 overflow-hidden',
+  'pb-1 pt-2',
   'md:justify-start',
 );
 const RUNNING_TIMER_CLASSES = cn(
