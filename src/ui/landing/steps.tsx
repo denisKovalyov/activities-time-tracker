@@ -32,8 +32,9 @@ const LINE_CLASSES = cn(
   'from-accent to-border',
   'md:block',
 );
+// Two rows at most: pt-2 + 2 chips of 48 px + gap-2
 const CHIPS_CLASSES = cn(
-  'flex flex-wrap justify-center gap-2 pt-2',
+  'flex max-h-[112px] flex-wrap justify-center gap-2 overflow-hidden pt-2',
   'md:justify-start',
 );
 const RUNNING_TIMER_CLASSES = cn(
@@ -50,19 +51,19 @@ const TIMER_TIME_CLASSES =
   'text-lg font-light tabular-nums leading-tight text-primary';
 const CHIP_CLASSES = cn(
   'inline-flex min-h-12 items-center gap-2.5 rounded-full border bg-raised',
-  'py-1.5 pl-1.5 pr-4 text-[15px] font-bold',
+  'py-1.5 pl-1.5 pr-3.5 text-[15px] font-bold',
 );
 const NEW_CHIP_CLASSES = cn(
-  'inline-flex min-h-12 items-center rounded-full border border-dashed px-4',
+  'inline-flex min-h-12 items-center rounded-full border border-dashed px-3.5',
   'text-[15px] font-bold text-muted-foreground',
 );
 
 const CHIPS = [
-  { name: 'Deep work', icon: 'Briefcase', color: 'EF5B3A' },
+  { name: 'Gym', icon: 'Barbell', color: '7FD1A8' },
+  { name: 'Work', icon: 'Briefcase', color: 'EF5B3A' },
   { name: 'Reading', icon: 'BookOpen', color: '8FC1D4' },
-  { name: 'Workout', icon: 'Barbell', color: 'F2A3B3' },
 ].map((chip) => ({ ...chip, colorVars: getActivityColorVars(chip.color) }));
-const [, READING] = CHIPS;
+const [, , READING] = CHIPS;
 
 const Step = ({
   number,
@@ -151,15 +152,18 @@ export const Steps = () => (
                 href={PUBLIC_ROUTES.signUp}
                 className={cn(
                   buttonVariants({ variant: 'outline', size: 'lg' }),
-                  'bg-background',
+                  'bg-background px-3',
                 )}
               >
-                <GoogleLogo size="18" />
+                <GoogleLogo size="18" className="shrink-0" />
                 Continue with Google
               </Link>
               <Link
                 href={PUBLIC_ROUTES.signUp}
-                className={buttonVariants({ variant: 'outline', size: 'lg' })}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'px-3',
+                )}
               >
                 Sign up with email
               </Link>
