@@ -148,9 +148,11 @@ async function main() {
       [userId, rows.activity, rows.day, rows.start, rows.end, TIME_ZONE],
     );
 
-    // Today is laid out back from now, so it looks full at any hour
-    let end = Date.now() - (RUNNING ? 16 : 2) * 60000;
-    for (const [key, minutes] of TODAY) {
+    // Today is laid out back from now, so it looks full at any hour; without
+    // a running timer, Reading has just been stopped
+    let end = Date.now() - (RUNNING ? 16 : 1) * 60000;
+    const today = RUNNING ? TODAY : [['reading', 14], ...TODAY];
+    for (const [key, minutes] of today) {
       const start = end - minutes * 60000;
       await client.sql`
         INSERT INTO time_entry (user_id, activity_id, started_at, ended_at)

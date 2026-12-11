@@ -96,6 +96,10 @@ const main = async () => {
       await sleep(4000);
     };
     const save = async (name, clip) => {
+      // The dev-mode indicator, when taken from the dev server
+      await evaluate(
+        `document.querySelectorAll('nextjs-portal').forEach((el) => el.remove())`,
+      );
       const { data } = await send('Page.captureScreenshot', {
         format: 'png',
         ...(clip && { clip: { ...clip, scale: 1 } }),
