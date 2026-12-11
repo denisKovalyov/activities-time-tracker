@@ -48,13 +48,6 @@ shows charts for the day, the last 7 days, the week and the month.
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/statistics-phone-dark.png" />
-    <img src="public/landing/screens/statistics-phone-light.png" alt="Statistics on a phone" width="300" />
-  </picture>
-</p>
-
 ## Tech stack
 
 | Area      | Tools                                                                                       |
