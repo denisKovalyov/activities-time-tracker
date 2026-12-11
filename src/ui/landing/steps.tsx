@@ -32,7 +32,7 @@ const LINE_CLASSES = cn(
   'from-accent to-border',
   'md:block',
 );
-// Two rows at most: pt-2 + 2 chips of 48 px + gap-2 + pb-1 for the border
+// At most two rows of chips, the rest is clipped
 const CHIPS_CLASSES = cn(
   'flex max-h-[116px] flex-wrap justify-center gap-2 overflow-hidden',
   'pb-1 pt-2',

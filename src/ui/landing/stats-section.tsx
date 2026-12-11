@@ -1,9 +1,9 @@
 import { ThemedScreenshot } from '@/ui/landing/themed-screenshot';
 import { cn } from '@/lib/utils/common';
-import last7DaysDark from '../../../public/landing/screens/last-7-days-dark.png';
-import last7DaysLight from '../../../public/landing/screens/last-7-days-light.png';
-import thisWeekDark from '../../../public/landing/screens/this-week-dark.png';
-import thisWeekLight from '../../../public/landing/screens/this-week-light.png';
+import last7DaysDark from '@public/landing/screens/last-7-days-dark.png';
+import last7DaysLight from '@public/landing/screens/last-7-days-light.png';
+import thisWeekDark from '@public/landing/screens/this-week-dark.png';
+import thisWeekLight from '@public/landing/screens/this-week-light.png';
 
 const SECTION_CLASSES = cn(
   'mx-auto flex max-w-content flex-col items-center gap-12 px-5 py-24',

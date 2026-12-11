@@ -2,10 +2,10 @@ import { LinkButton } from '@/ui/landing/link-button';
 import { ThemedScreenshot } from '@/ui/landing/themed-screenshot';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
-import dashboardDark from '../../../public/landing/screens/dashboard-desktop-dark.png';
-import dashboardLight from '../../../public/landing/screens/dashboard-desktop-light.png';
-import statisticsPhoneDark from '../../../public/landing/screens/statistics-phone-dark.png';
-import statisticsPhoneLight from '../../../public/landing/screens/statistics-phone-light.png';
+import dashboardDark from '@public/landing/screens/dashboard-desktop-dark.png';
+import dashboardLight from '@public/landing/screens/dashboard-desktop-light.png';
+import statisticsPhoneDark from '@public/landing/screens/statistics-phone-dark.png';
+import statisticsPhoneLight from '@public/landing/screens/statistics-phone-light.png';
 
 const CONTENT_CLASSES = cn(
   'mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24',
@@ -39,6 +39,38 @@ const PHONE_SCREEN_CLASSES = 'overflow-hidden rounded-[4.4cqw] bg-background';
 const DYNAMIC_ISLAND_CLASSES =
   'mx-auto my-[3%] aspect-[3.4/1] w-[28%] rounded-full bg-black';
 
+// The desktop dashboard in a browser window
+const Browser = () => (
+  <div className={BROWSER_CLASSES}>
+    <div className={BROWSER_BAR_CLASSES}>
+      <span className={BROWSER_DOT_CLASSES} />
+      <span className={BROWSER_DOT_CLASSES} />
+      <span className={BROWSER_DOT_CLASSES} />
+    </div>
+    <ThemedScreenshot
+      light={dashboardLight}
+      dark={dashboardDark}
+      sizes="(min-width: 1024px) 45vw, 90vw"
+      className="h-auto w-full"
+    />
+  </div>
+);
+
+// The statistics on a phone
+const Phone = () => (
+  <div className={PHONE_CLASSES}>
+    <div className={PHONE_SCREEN_CLASSES}>
+      <div className={DYNAMIC_ISLAND_CLASSES} />
+      <ThemedScreenshot
+        light={statisticsPhoneLight}
+        dark={statisticsPhoneDark}
+        sizes="(min-width: 1024px) 12vw, 26vw"
+        className="h-auto w-full"
+      />
+    </div>
+  </div>
+);
+
 export const CTASection = () => (
   <section className="border-t border-border bg-card">
     <div className={CONTENT_CLASSES}>
@@ -56,30 +88,8 @@ export const CTASection = () => (
       </div>
       <div className={SCREENS_CLASSES} aria-hidden="true">
         <div className="relative [container-type:inline-size]">
-          <div className={BROWSER_CLASSES}>
-            <div className={BROWSER_BAR_CLASSES}>
-              <span className={BROWSER_DOT_CLASSES} />
-              <span className={BROWSER_DOT_CLASSES} />
-              <span className={BROWSER_DOT_CLASSES} />
-            </div>
-            <ThemedScreenshot
-              light={dashboardLight}
-              dark={dashboardDark}
-              sizes="(min-width: 1024px) 45vw, 90vw"
-              className="h-auto w-full"
-            />
-          </div>
-          <div className={PHONE_CLASSES}>
-            <div className={PHONE_SCREEN_CLASSES}>
-              <div className={DYNAMIC_ISLAND_CLASSES} />
-              <ThemedScreenshot
-                light={statisticsPhoneLight}
-                dark={statisticsPhoneDark}
-                sizes="(min-width: 1024px) 12vw, 26vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
+          <Browser />
+          <Phone />
         </div>
       </div>
     </div>
