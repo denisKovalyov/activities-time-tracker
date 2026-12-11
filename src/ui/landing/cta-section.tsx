@@ -13,7 +13,7 @@ const CONTENT_CLASSES = cn(
   'sm:px-8 lg:flex-row lg:text-left',
 );
 const TEXT_COLUMN_CLASSES = cn(
-  'flex min-w-0 flex-col items-center gap-6',
+  'flex flex-col items-center gap-6',
   'lg:flex-1 lg:items-start',
 );
 const SCREENS_CLASSES = cn(
@@ -30,7 +30,7 @@ const BROWSER_BAR_CLASSES =
   'flex items-center gap-[1%] border-b bg-raised px-[2%] py-[1.6%]';
 const BROWSER_DOT_CLASSES = 'aspect-square w-[1.4%] rounded-full bg-border';
 const PHONE_CLASSES = cn(
-  'absolute -right-[9%] top-[23%] w-[26%] overflow-hidden',
+  'absolute -right-[9%] top-[26%] w-[26%] overflow-hidden',
   'rounded-[34px] bg-[#56656C] p-1 dark:bg-[#0A1418]',
   'shadow-[0_30px_60px_-30px_rgba(11,26,33,0.7)]',
 );
@@ -44,7 +44,7 @@ export const CTASection = () => (
     <div className={CONTENT_CLASSES}>
       <div className={TEXT_COLUMN_CLASSES}>
         <h2 className="m-0 text-[clamp(32px,4vw,48px)] leading-tight">
-          Every minute, in&nbsp;motion.
+          Every&nbsp;minute, in&nbsp;motion.
         </h2>
         <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
           Start the timer on your laptop, stop it from your phone on the way
