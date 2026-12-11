@@ -439,7 +439,7 @@ import {
   XCircle,
   YinYang,
   YoutubeLogo,
-} from '@phosphor-icons/react';
+} from '@phosphor-icons/react/dist/ssr';
 
 export const icons = {
   Airplane,
