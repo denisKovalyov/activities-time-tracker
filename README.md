@@ -19,26 +19,27 @@ shows charts for the day, the last 7 days, the week and the month.
   server saves the change.
 - **Statistics.** Charts per day, last 7 days, week and month, including the
   timer that is still running.
-- **Activities.** Name, color and icon, search, drag-and-drop reordering.
+- **Activities.** Name, color and icon, drag-and-drop reordering.
 - **Accounts.** Sign up with email and password (with email verification) or
   with Google, reset a forgotten password, change your name and password,
   delete the account with all its data.
 - **Time zones.** Days follow the user's time zone, so "today" always means the
   user's today.
-- **Responsive.** Works on desktop and mobile, with light and dark themes that follow the system.
+- **Responsive.** Works on desktop and mobile, with light and dark themes;
+  pick one in the settings or follow the system.
 
 ## Tech stack
 
-| Area      | Tools                                                                                  |
-| --------- | -------------------------------------------------------------------------------------- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, server actions), React 19, TypeScript    |
-| UI        | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) on Radix UI, Recharts, Phosphor Icons |
-| Forms     | React Hook Form, Zod (the same schemas validate on the client and the server)          |
-| Data      | PostgreSQL via `@vercel/postgres`, raw SQL, no ORM                                     |
-| Auth      | Auth.js (NextAuth v5): email and password with bcrypt, Google OAuth                    |
-| Email     | React Email templates, sent with Brevo                                                 |
-| Testing   | Vitest, Testing Library, integration tests against a real Postgres                     |
-| Tooling   | ESLint, Prettier, Husky with lint-staged, GitHub Actions CI, Vercel                    |
+| Area      | Tools                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, server actions), React 19, TypeScript         |
+| UI        | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) on Radix UI, Framer Motion, Phosphor Icons |
+| Forms     | React Hook Form, Zod (the same schemas validate on the client and the server)               |
+| Data      | PostgreSQL via `@vercel/postgres`, raw SQL, no ORM                                          |
+| Auth      | Auth.js (NextAuth v5): email and password with bcrypt, Google OAuth                         |
+| Email     | React Email templates, sent with Brevo                                                      |
+| Testing   | Vitest, Testing Library, integration tests against a real Postgres                          |
+| Tooling   | ESLint, Prettier, Husky with lint-staged, GitHub Actions CI, Vercel                         |
 
 ## Architecture
 
