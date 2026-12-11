@@ -7,12 +7,7 @@ import { Form, FormFieldInput } from '@/ui/common/form';
 import { InputPassword } from '@/ui/common/form/input-password';
 import { PasswordField } from '@/ui/auth/password-field';
 import { Button } from '@/ui/common/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from '@/ui/common/card';
+import { SettingsCard } from '@/ui/settings/settings-card';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { ChangePasswordSchema } from '@/lib/validation';
@@ -61,42 +56,40 @@ export const PasswordForm = ({
     });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardDescription>
-          {hasPassword
-            ? 'Change the password you sign in with'
-            : 'Set a password to sign in with your email too, not only with Google'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="max-w-sm space-y-4"
-          >
-            <input
-              type="email"
-              autoComplete="username"
-              value={email}
-              readOnly
-              hidden
+    <SettingsCard
+      title="Password"
+      description={
+        hasPassword
+          ? 'Change the password you sign in with.'
+          : 'Set a password to sign in with your email too, not only with Google.'
+      }
+    >
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex max-w-[360px] flex-col gap-4"
+        >
+          <input
+            type="email"
+            autoComplete="username"
+            value={email}
+            readOnly
+            hidden
+          />
+          {hasPassword && (
+            <FormFieldInput
+              name="currentPassword"
+              label="Current password"
+              inputComponent={InputPassword}
+              autoComplete="current-password"
             />
-            {hasPassword && (
-              <FormFieldInput
-                name="currentPassword"
-                label="Current password"
-                inputComponent={InputPassword}
-                autoComplete="current-password"
-              />
-            )}
-            <PasswordField name="newPassword" label="New password" />
-            <Button type="submit" loading={isPending}>
-              {hasPassword ? 'Change password' : 'Set password'}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+          )}
+          <PasswordField name="newPassword" label="New password" />
+          <Button type="submit" className="mt-1 self-start" loading={isPending}>
+            {hasPassword ? 'Change password' : 'Set password'}
+          </Button>
+        </form>
+      </Form>
+    </SettingsCard>
   );
 };

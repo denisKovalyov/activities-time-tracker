@@ -1,27 +1,44 @@
-import { useState } from 'react';
-import { CheckCircle, Trash } from '@phosphor-icons/react';
+import { Fragment, useState, useTransition } from 'react';
 
 import { Button } from '@/ui/common/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-} from '@/ui/common/card';
 import { DeleteAccountDialog } from '@/ui/settings/delete-account-dialog';
 import { NameForm } from '@/ui/settings/name-form';
+import { ThemeCard } from '@/ui/settings/theme-card';
+import { SettingsCard, SettingsRow } from '@/ui/settings/settings-card';
+import { HelpCard, type Support } from '@/ui/settings/help-card';
+import { toast } from '@/ui/hooks/use-toast';
+import { resendVerificationEmail } from '@/lib/actions/settings';
+import { requestFailed } from '@/lib/actions/utils/result';
 import { type Day, formatReadableDate } from '@/lib/utils/day';
+import { cn } from '@/lib/utils/common';
 import type { User } from '@/lib/types';
 
-export type AccountDetails = Pick<User, 'name' | 'email' | 'email_verified'> & {
+export type AccountDetails = Pick<User, 'name' | 'email'> & {
   hasPassword: boolean;
   createdDay: Day;
-  updatedDay: Day;
+  isVerified: boolean;
 };
 
-const SUB_TITLE = 'Make changes to your account';
-const paramNameStyle = 'min-w-28 text-muted-foreground';
+const VERIFIED_BADGE_CLASSES = cn(
+  'inline-flex items-center rounded-full bg-success/10 px-2.5 py-0.5',
+  'text-sm font-bold text-success',
+);
+const DANGER_BUTTON_CLASSES = cn(
+  'border-destructive bg-destructive/10 text-destructive',
+  'hover:bg-destructive/20 hover:text-destructive',
+);
+
+// Lets a long address wrap before "@", not in the middle of a word
+const EmailText = ({ email }: { email: string }) => (
+  <span className="mr-2.5 [overflow-wrap:anywhere]">
+    {email.split(/(?=@)/).map((part, index) => (
+      <Fragment key={index}>
+        {index > 0 && <wbr />}
+        {part}
+      </Fragment>
+    ))}
+  </span>
+);
 
 // Both formats are rendered and CSS shows one, so the server and the client
 // render the same HTML
@@ -32,65 +49,90 @@ const ReadableDay = ({ day }: { day: Day }) => (
   </>
 );
 
-export const Account = ({ account }: { account: AccountDetails }) => {
+const SendVerificationButton = () => {
+  const [isPending, startTransition] = useTransition();
+
+  const handleClick = () =>
+    startTransition(async () => {
+      const result = await resendVerificationEmail().catch(() =>
+        requestFailed(),
+      );
+      toast(
+        result.ok
+          ? { title: 'Verification email sent!', variant: 'success' }
+          : { title: result.message, variant: 'destructive' },
+      );
+    });
+
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      className="text-sm"
+      loading={isPending}
+      onClick={handleClick}
+    >
+      Verify email
+    </Button>
+  );
+};
+
+const ProfileCard = ({ account }: { account: AccountDetails }) => (
+  <SettingsCard
+    title="Profile"
+    description="Your name shows in the menu and in emails."
+  >
+    <NameForm name={account.name} />
+    <SettingsRow label="Email">
+      <span className="leading-8">
+        <EmailText email={account.email} />
+        {account.isVerified ? (
+          <span className={VERIFIED_BADGE_CLASSES}>Verified</span>
+        ) : (
+          <SendVerificationButton />
+        )}
+      </span>
+    </SettingsRow>
+    <SettingsRow label="Member since">
+      <ReadableDay day={account.createdDay} />
+    </SettingsRow>
+  </SettingsCard>
+);
+
+export const Account = ({
+  account,
+  support,
+}: {
+  account: AccountDetails;
+  support: Support;
+}) => {
   const [showDeletionDialog, setShowDeletionDialog] = useState(false);
 
   const handleDialogOpenClose = () => setShowDeletionDialog((state) => !state);
 
   return (
-    <>
-      <Card>
-        <CardHeader>
-          <CardDescription>{SUB_TITLE}</CardDescription>
-        </CardHeader>
-        <CardContent className="text-sm sm:text-base">
-          <div className="mb-6 max-w-sm">
-            <NameForm name={account.name} />
-          </div>
-
-          <div className="mb-4 flex">
-            <span className={`flex items-center ${paramNameStyle}`}>
-              <span>Email</span>
-              {account.email_verified ? (
-                <CheckCircle
-                  className="ml-1 h-4 w-4 text-success"
-                  weight="bold"
-                />
-              ) : null}
-            </span>
-            <span className="truncate px-4">{account.email}</span>
-          </div>
-
-          <div className="mb-4 flex">
-            <span className={paramNameStyle}>Created At</span>
-            <span className="truncate px-4">
-              <ReadableDay day={account.createdDay} />
-            </span>
-          </div>
-
-          <div className="flex">
-            <span className={paramNameStyle}>Updated At</span>
-            <span className="truncate px-4">
-              <ReadableDay day={account.updatedDay} />
-            </span>
-          </div>
-        </CardContent>
-        <CardFooter>
+    <div className="flex flex-col gap-5">
+      <ProfileCard account={account} />
+      <ThemeCard />
+      <HelpCard support={support} />
+      <SettingsCard
+        title="Delete account"
+        description="Removes your activities and all tracked time. This can't be undone."
+        aside={
           <Button
-            size="sm"
-            variant="destructive"
+            variant="outline"
+            className={DANGER_BUTTON_CLASSES}
             onClick={handleDialogOpenClose}
           >
-            <span className="mr-1.5">Delete Account</span>
-            <Trash size="14" />
+            Delete account
           </Button>
-        </CardFooter>
-      </Card>
+        }
+      />
 
       <DeleteAccountDialog
         show={showDeletionDialog}
         onOpenChange={handleDialogOpenClose}
       />
-    </>
+    </div>
   );
 };

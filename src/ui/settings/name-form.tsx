@@ -1,23 +1,32 @@
-import { type KeyboardEvent, useEffect, useState, useTransition } from 'react';
+import { type KeyboardEvent, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { PencilSimple, X } from '@phosphor-icons/react';
 
-import { Form, FormFieldInput } from '@/ui/common/form';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/ui/common/form/form';
+import { Input } from '@/ui/common/form/input';
 import { Button } from '@/ui/common/button';
-import { INPUT_CLASSES } from '@/ui/common/form/input';
-import { cn } from '@/lib/utils/common';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
 import { requestFailed } from '@/lib/actions/utils/result';
+import { SETTINGS_ROW_CLASSES } from '@/ui/settings/settings-card';
+import { cn } from '@/lib/utils/common';
 
 type NameValues = z.infer<typeof NameSchema>;
 
+const LABEL_CLASSES =
+  'text-base font-normal leading-normal text-muted-foreground';
+
 export const NameForm = ({ name }: { name: string }) => {
-  const [isEditing, setIsEditing] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<NameValues>({
@@ -25,21 +34,8 @@ export const NameForm = ({ name }: { name: string }) => {
     defaultValues: { name },
   });
 
-  const savedName = form.formState.defaultValues?.name || '';
-  const showInput = isEditing || !savedName;
-
-  useEffect(() => {
-    if (isEditing) form.setFocus('name');
-  }, [isEditing, form]);
-
-  const handleCancel = () => {
-    if (isPending) return;
-    form.reset();
-    setIsEditing(false);
-  };
-
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape') handleCancel();
+    if (event.key === 'Escape' && !isPending) form.reset();
   };
 
   const onSubmit = (values: NameValues) =>
@@ -48,7 +44,6 @@ export const NameForm = ({ name }: { name: string }) => {
 
       if (result.ok) {
         form.reset(values);
-        setIsEditing(false);
         toast({ title: 'Name was saved!', variant: 'success' });
         return;
       }
@@ -62,67 +57,39 @@ export const NameForm = ({ name }: { name: string }) => {
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className="flex items-start gap-2"
-      >
-        <div className="flex-1">
-          <FormFieldInput
-            name="name"
-            label="Name"
-            placeholder="Add your name"
-            autoComplete="name"
-            onKeyDown={handleKeyDown}
-            readOnly={isPending}
-            renderCustomInput={
-              showInput
-                ? undefined
-                : () => (
-                    <div
-                      className={cn(INPUT_CLASSES, 'items-center opacity-50')}
-                    >
-                      <span className="truncate">{savedName}</span>
-                    </div>
-                  )
-            }
-          />
-        </div>
-        {showInput ? (
-          <>
-            <Button
-              type="submit"
-              className="mt-[22px] h-11"
-              loading={isPending}
-              disabled={!form.formState.isDirty}
-            >
-              Save
-            </Button>
-            {savedName && (
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                className="mt-[22px] h-11 w-11 rounded-xl"
-                aria-label="Cancel"
-                disabled={isPending}
-                onClick={handleCancel}
-              >
-                <X size={16} />
-              </Button>
-            )}
-          </>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="mt-[22px] h-11 w-11 rounded-xl"
-            aria-label="Edit name"
-            onClick={() => setIsEditing(true)}
-          >
-            <PencilSimple size={16} />
-          </Button>
-        )}
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem className={cn(SETTINGS_ROW_CLASSES, 'space-y-0')}>
+              <FormLabel className={LABEL_CLASSES}>Name</FormLabel>
+              <div className="flex min-w-0 flex-col gap-2">
+                <div className="flex gap-2">
+                  <FormControl>
+                    <Input
+                      placeholder="Add your name"
+                      autoComplete="name"
+                      className="max-w-xs"
+                      readOnly={isPending}
+                      onKeyDown={handleKeyDown}
+                      {...field}
+                    />
+                  </FormControl>
+                  <Button
+                    type="submit"
+                    className="h-11"
+                    loading={isPending}
+                    disabled={!form.formState.isDirty}
+                  >
+                    Save
+                  </Button>
+                </div>
+                <FormMessage />
+              </div>
+            </FormItem>
+          )}
+        />
       </form>
     </Form>
   );
