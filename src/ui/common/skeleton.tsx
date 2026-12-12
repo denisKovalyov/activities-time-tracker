@@ -26,11 +26,14 @@ export const LoadingPage = ({
   className?: string;
   children: ReactNode;
 }) => (
-  <div aria-busy="true" className={cn(LOADING_CLASSES, className)}>
-    {/* Screen readers announce that the page is loading */}
+  <>
+    {/* Screen readers announce that the page is loading; outside the busy
+        block, as they may wait for it to finish before reading it */}
     <span role="status" className="sr-only">
       Loading
     </span>
-    {children}
-  </div>
+    <div aria-busy="true" className={cn(LOADING_CLASSES, className)}>
+      {children}
+    </div>
+  </>
 );
