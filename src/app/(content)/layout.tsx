@@ -6,6 +6,7 @@ import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
 import { PageName } from '@/ui/layout/page-name';
+import { TitleTimer } from '@/ui/layout/title-timer';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
@@ -64,6 +65,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
       totalsCountedAt={now.getTime()}
     >
       <KeepDataFresh day={today} timeZone={timeZone} />
+      <TitleTimer activities={trackerActivities} />
 
       <div className="flex h-dvh w-full">
         <aside className={SIDEBAR_CLASSES}>
