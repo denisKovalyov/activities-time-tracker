@@ -1,5 +1,6 @@
-// Takes the landing screenshots from the demo account (npm run db:seed-demo)
-// with headless Chrome, in both themes, into public/landing/screens.
+// Takes the landing and README screenshots from the demo account
+// (npm run db:seed-demo) with headless Chrome, in both themes, into
+// public/landing/screens and docs/screenshots.
 // Usage: npm run landing:screenshots [-- https://app-url]
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,7 +8,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const BASE = process.argv[2] || 'http://localhost:4000';
-const OUT_DIR = 'public/landing/screens';
+const LANDING_DIR = 'public/landing/screens';
+const README_DIR = 'docs/screenshots';
 const CHROME =
   process.env.CHROME ||
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -48,7 +50,7 @@ const openChrome = async () => {
   }
   if (!socket) {
     chrome.kill();
-    rmSync(profile, { recursive: true, force: true });
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10 });
     throw new Error('Chrome did not start');
   }
   await new Promise((resolve) => socket.addEventListener('open', resolve));
@@ -70,9 +72,11 @@ const openChrome = async () => {
   const evaluate = async (expression) =>
     (await send('Runtime.evaluate', { expression, returnByValue: true })).result
       .value;
-  const close = () => {
+  const close = async () => {
     socket.close();
+    const exited = new Promise((resolve) => chrome.once('exit', resolve));
     chrome.kill();
+    await exited;
     rmSync(profile, { recursive: true, force: true });
   };
 
@@ -84,7 +88,8 @@ const main = async () => {
   if (!DEMO_EMAIL || !DEMO_PASSWORD) {
     throw new Error('Set DEMO_EMAIL and DEMO_PASSWORD in .env');
   }
-  mkdirSync(OUT_DIR, { recursive: true });
+  mkdirSync(LANDING_DIR, { recursive: true });
+  mkdirSync(README_DIR, { recursive: true });
 
   const { send, evaluate, close } = await openChrome();
   try {
@@ -99,7 +104,7 @@ const main = async () => {
       await send('Page.navigate', { url: `${BASE}${path}` });
       await sleep(4000);
     };
-    const save = async (name, clip) => {
+    const save = async (file, clip) => {
       // The dev-mode indicator, when taken from the dev server
       await evaluate(
         `document.querySelectorAll('nextjs-portal').forEach((el) => el.remove())`,
@@ -108,7 +113,6 @@ const main = async () => {
         format: 'png',
         ...(clip && { clip: { ...clip, scale: 1 } }),
       });
-      const file = `${OUT_DIR}/${name}.png`;
       writeFileSync(file, Buffer.from(data, 'base64'));
       console.log(file);
     };
@@ -144,19 +148,33 @@ const main = async () => {
     for (const theme of THEMES) {
       await evaluate(`localStorage.setItem('theme', '${theme}')`);
 
+      const landing = (name) => `${LANDING_DIR}/${name}-${theme}.png`;
+      const readme = (name) => `${README_DIR}/${name}-${theme}.png`;
+
       await resize(DESKTOP);
       await open('/dashboard');
-      await save(`dashboard-desktop-${theme}`);
+      await save(landing('dashboard-desktop'));
       await open('/statistics');
-      await save(`last-7-days-${theme}`, await cardRect('Last 7 days'));
-      await save(`this-week-${theme}`, await cardRect('This week'));
+      await save(landing('last-7-days'), await cardRect('Last 7 days'));
+      await save(landing('today'), await cardRect('Today'));
 
       await resize(PHONE);
       await open('/statistics');
-      await save(`statistics-phone-${theme}`);
+      await save(readme('statistics-phone'));
+      await open('/dashboard');
+      await save(landing('dashboard-phone'));
+      // Tapping an activity on a phone opens its menu, and Edit there the dialog
+      const tap = (selector, text) =>
+        evaluate(`[...document.querySelectorAll('${selector}')]
+          .find((el) => el.textContent.trim() === '${text}').click()`);
+      await tap('main span', 'Deep work');
+      await sleep(1000);
+      await tap('[role=dialog] button, [role=menuitem]', 'Edit');
+      await sleep(1500);
+      await save(readme('edit-activity-phone'));
     }
   } finally {
-    close();
+    await close();
   }
 };
 
