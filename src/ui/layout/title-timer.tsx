@@ -26,10 +26,10 @@ export const TitleTimer = ({
 }) => {
   const { activeId } = useTimer();
   const seconds = useRunningActivitySeconds();
-  const hidden = useIsTabHidden();
+  const isTabHidden = useIsTabHidden();
   const name = activities.find(({ id }) => id === activeId)?.name;
-  const showTimer = hidden && name !== undefined;
-  const title = `${name} · ${calculateTimeValues(seconds).join(':')}`;
+  const showTimer = isTabHidden && name !== undefined;
+  const timerTitle = `${name} · ${calculateTimeValues(seconds).join(':')}`;
 
   // Layout effects: a hidden tab paints no frames, so passive effects would
   // wait for the next clock tick. Writing the title blocks nothing here.
@@ -44,8 +44,8 @@ export const TitleTimer = ({
   }, [showTimer]);
 
   useLayoutEffect(() => {
-    if (showTimer) document.title = title;
-  }, [showTimer, title]);
+    if (showTimer) document.title = timerTitle;
+  }, [showTimer, timerTitle]);
 
   return null;
 };
