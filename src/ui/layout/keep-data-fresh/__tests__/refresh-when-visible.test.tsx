@@ -10,6 +10,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
+const SETTLE_DELAY = 300;
 
 let visibilityState: DocumentVisibilityState;
 
@@ -38,14 +39,27 @@ afterEach(() => {
 });
 
 describe('RefreshWhenVisible', () => {
-  it('refreshes when the tab is shown, not when it is hidden', () => {
+  it('refreshes when the tab is shown, not when it is hidden', async () => {
     render(<RefreshWhenVisible />);
 
     setVisibility('hidden');
+    await tick(SETTLE_DELAY);
     expect(refresh).not.toHaveBeenCalled();
 
     setVisibility('visible');
+    await tick(SETTLE_DELAY);
     expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not refresh when the tab is hidden again right away', async () => {
+    render(<RefreshWhenVisible />);
+
+    setVisibility('visible');
+    await tick(SETTLE_DELAY / 2);
+    setVisibility('hidden');
+    await tick(SETTLE_DELAY);
+
+    expect(refresh).not.toHaveBeenCalled();
   });
 
   it('refreshes once when the tab is shown and focused together', async () => {
@@ -53,18 +67,21 @@ describe('RefreshWhenVisible', () => {
 
     setVisibility('visible');
     fire('focus');
+    await tick(SETTLE_DELAY);
     expect(refresh).toHaveBeenCalledTimes(1);
 
     await tick(2 * SECOND);
     fire('focus');
+    await tick(SETTLE_DELAY);
     expect(refresh).toHaveBeenCalledTimes(2);
   });
 
-  it('always refreshes when the connection comes back', () => {
+  it('always refreshes when the connection comes back', async () => {
     render(<RefreshWhenVisible />);
 
     // The refresh on focus may have failed while offline
     fire('focus');
+    await tick(SETTLE_DELAY);
     fire('online');
 
     expect(refresh).toHaveBeenCalledTimes(2);

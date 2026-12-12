@@ -7,6 +7,8 @@ import { useRefresh } from '@/ui/layout/keep-data-fresh/use-refresh';
 // Focus and visibilitychange often fire together
 const MIN_REFRESH_INTERVAL = 1000;
 const POLLING_INTERVAL = 60 * 1000;
+// Quick tab switching starts no refresh, so none can finish in a hidden tab
+const SETTLE_DELAY = 300;
 
 // Shows changes made in other tabs or on other devices: refreshes when the tab
 // is shown or focused, when the connection comes back, and every minute while
@@ -16,6 +18,7 @@ export const RefreshWhenVisible = () => {
 
   useEffect(() => {
     let lastRefresh = 0;
+    let settleId: ReturnType<typeof setTimeout> | undefined;
 
     const refreshNow = () => {
       lastRefresh = Date.now();
@@ -27,17 +30,22 @@ export const RefreshWhenVisible = () => {
     const refreshIfVisible = () => {
       if (document.visibilityState === 'visible') refreshThrottled();
     };
+    const refreshWhenSettled = () => {
+      clearTimeout(settleId);
+      settleId = setTimeout(refreshIfVisible, SETTLE_DELAY);
+    };
 
     const intervalId = setInterval(refreshIfVisible, POLLING_INTERVAL);
-    document.addEventListener('visibilitychange', refreshIfVisible);
-    window.addEventListener('focus', refreshThrottled);
+    document.addEventListener('visibilitychange', refreshWhenSettled);
+    window.addEventListener('focus', refreshWhenSettled);
     // Not throttled: a refresh a moment earlier may have failed while offline
     window.addEventListener('online', refreshNow);
 
     return () => {
       clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', refreshIfVisible);
-      window.removeEventListener('focus', refreshThrottled);
+      clearTimeout(settleId);
+      document.removeEventListener('visibilitychange', refreshWhenSettled);
+      window.removeEventListener('focus', refreshWhenSettled);
       window.removeEventListener('online', refreshNow);
     };
   }, [refresh]);

@@ -18,6 +18,15 @@ const useIsTabHidden = () =>
     () => false,
   );
 
+// Long names are cut, so the time still fits a narrow tab
+const MAX_NAME_LENGTH = 10;
+
+const shorten = (name: string) => {
+  const chars = Array.from(name);
+  if (chars.length <= MAX_NAME_LENGTH) return name;
+  return `${chars.slice(0, MAX_NAME_LENGTH).join('').trimEnd()}…`;
+};
+
 // Shows the running timer in the title of a background tab: "Work · 00:12:34".
 export const TitleTimer = ({
   activities,
@@ -29,7 +38,8 @@ export const TitleTimer = ({
   const isTabHidden = useIsTabHidden();
   const name = activities.find(({ id }) => id === activeId)?.name;
   const showTimer = isTabHidden && name !== undefined;
-  const timerTitle = `${name} · ${calculateTimeValues(seconds).join(':')}`;
+  const time = calculateTimeValues(seconds).join(':');
+  const timerTitle = `${shorten(name || '')} · ${time}`;
 
   // Layout effects: a hidden tab paints no frames, so passive effects would
   // wait for the next clock tick. Writing the title blocks nothing here.
@@ -43,8 +53,25 @@ export const TitleTimer = ({
     };
   }, [showTimer]);
 
+  // A refresh that finishes in a hidden tab sets the page's title again:
+  // write the timer title back right away
   useLayoutEffect(() => {
-    if (showTimer) document.title = timerTitle;
+    if (!showTimer) return;
+
+    const writeTitle = () => {
+      if (document.title !== timerTitle) document.title = timerTitle;
+    };
+
+    writeTitle();
+
+    const observer = new MutationObserver(writeTitle);
+    observer.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+
+    return () => observer.disconnect();
   }, [showTimer, timerTitle]);
 
   return null;
