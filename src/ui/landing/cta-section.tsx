@@ -4,8 +4,8 @@ import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
 import dashboardDark from '@public/landing/screens/dashboard-desktop-dark.png';
 import dashboardLight from '@public/landing/screens/dashboard-desktop-light.png';
-import statisticsPhoneDark from '@public/landing/screens/statistics-phone-dark.png';
-import statisticsPhoneLight from '@public/landing/screens/statistics-phone-light.png';
+import dashboardPhoneDark from '@public/landing/screens/dashboard-phone-dark.png';
+import dashboardPhoneLight from '@public/landing/screens/dashboard-phone-light.png';
 
 const CONTENT_CLASSES = cn(
   'mx-auto flex max-w-content flex-col items-center gap-14 px-5 py-24',
@@ -56,14 +56,14 @@ const Browser = () => (
   </div>
 );
 
-// The statistics on a phone
+// The dashboard on a phone
 const Phone = () => (
   <div className={PHONE_CLASSES}>
     <div className={PHONE_SCREEN_CLASSES}>
       <div className={DYNAMIC_ISLAND_CLASSES} />
       <ThemedScreenshot
-        light={statisticsPhoneLight}
-        dark={statisticsPhoneDark}
+        light={dashboardPhoneLight}
+        dark={dashboardPhoneDark}
         sizes="(min-width: 1024px) 12vw, 26vw"
         className="h-auto w-full"
       />

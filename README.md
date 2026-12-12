@@ -39,23 +39,16 @@ shows charts for the day, the last 7 days, the week and the month.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/today-dark.png" />
-    <img src="docs/screenshots/today-light.png" alt="Statistics: today by activity" width="49%" />
+    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-phone-dark.png" />
+    <img src="public/landing/screens/dashboard-phone-light.png" alt="Dashboard on a phone" width="32%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/last-7-days-dark.png" />
-    <img src="public/landing/screens/last-7-days-light.png" alt="Statistics: the last 7 days" width="49%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-phone-dark.png" />
-    <img src="docs/screenshots/dashboard-phone-light.png" alt="Dashboard on a phone" width="300" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/edit-activity-phone-dark.png" />
+    <img src="docs/screenshots/edit-activity-phone-light.png" alt="Editing an activity on a phone" width="32%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/statistics-phone-dark.png" />
-    <img src="public/landing/screens/statistics-phone-light.png" alt="Statistics on a phone" width="300" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/statistics-phone-dark.png" />
+    <img src="docs/screenshots/statistics-phone-light.png" alt="Statistics on a phone" width="32%" />
   </picture>
 </p>
 

@@ -2,8 +2,8 @@ import { ThemedScreenshot } from '@/ui/landing/themed-screenshot';
 import { cn } from '@/lib/utils/common';
 import last7DaysDark from '@public/landing/screens/last-7-days-dark.png';
 import last7DaysLight from '@public/landing/screens/last-7-days-light.png';
-import thisWeekDark from '@public/landing/screens/this-week-dark.png';
-import thisWeekLight from '@public/landing/screens/this-week-light.png';
+import todayDark from '@public/landing/screens/today-dark.png';
+import todayLight from '@public/landing/screens/today-light.png';
 
 const SECTION_CLASSES = cn(
   'mx-auto flex max-w-content flex-col items-center gap-12 px-5 py-24',
@@ -39,8 +39,8 @@ export const StatsSection = () => (
         className={cn(CARD_CLASSES, 'w-[72%] self-start')}
       />
       <ThemedScreenshot
-        light={thisWeekLight}
-        dark={thisWeekDark}
+        light={todayLight}
+        dark={todayDark}
         sizes={CARDS_SIZES}
         className={cn(CARD_CLASSES, 'mt-[22%] w-[74%] justify-self-end')}
       />

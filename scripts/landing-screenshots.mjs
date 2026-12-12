@@ -72,10 +72,12 @@ const openChrome = async () => {
   const evaluate = async (expression) =>
     (await send('Runtime.evaluate', { expression, returnByValue: true })).result
       .value;
-  const close = () => {
+  const close = async () => {
     socket.close();
+    const exited = new Promise((resolve) => chrome.once('exit', resolve));
     chrome.kill();
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10 });
+    await exited;
+    rmSync(profile, { recursive: true, force: true });
   };
 
   return { send, evaluate, close };
@@ -154,17 +156,25 @@ const main = async () => {
       await save(landing('dashboard-desktop'));
       await open('/statistics');
       await save(landing('last-7-days'), await cardRect('Last 7 days'));
-      await save(landing('this-week'), await cardRect('This week'));
-      await save(readme('today'), await cardRect('Today'));
+      await save(landing('today'), await cardRect('Today'));
 
       await resize(PHONE);
       await open('/statistics');
-      await save(landing('statistics-phone'));
+      await save(readme('statistics-phone'));
       await open('/dashboard');
-      await save(readme('dashboard-phone'));
+      await save(landing('dashboard-phone'));
+      // Tapping an activity on a phone opens its menu, and Edit there the dialog
+      const tap = (selector, text) =>
+        evaluate(`[...document.querySelectorAll('${selector}')]
+          .find((el) => el.textContent.trim() === '${text}').click()`);
+      await tap('main span', 'Deep work');
+      await sleep(1000);
+      await tap('[role=dialog] button, [role=menuitem]', 'Edit');
+      await sleep(1500);
+      await save(readme('edit-activity-phone'));
     }
   } finally {
-    close();
+    await close();
   }
 };
 
