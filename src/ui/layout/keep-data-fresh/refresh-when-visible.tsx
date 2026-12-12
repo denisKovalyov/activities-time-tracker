@@ -7,8 +7,7 @@ import { useRefresh } from '@/ui/layout/keep-data-fresh/use-refresh';
 // Focus and visibilitychange often fire together
 const MIN_REFRESH_INTERVAL = 1000;
 const POLLING_INTERVAL = 60 * 1000;
-// Switching tabs back and forth starts no refresh: one that finishes after
-// the tab is hidden again would replace the timer in its title for a moment
+// Quick tab switching starts no refresh, so none can finish in a hidden tab
 const SETTLE_DELAY = 300;
 
 // Shows changes made in other tabs or on other devices: refreshes when the tab

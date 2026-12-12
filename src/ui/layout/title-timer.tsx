@@ -53,8 +53,8 @@ export const TitleTimer = ({
     };
   }, [showTimer]);
 
-  // A refresh started before the tab was hidden may finish after it, and Next
-  // then sets the page's title again: take the timer back at once
+  // A refresh that finishes in a hidden tab sets the page's title again:
+  // write the timer title back right away
   useLayoutEffect(() => {
     if (!showTimer) return;
     const write = () => {
