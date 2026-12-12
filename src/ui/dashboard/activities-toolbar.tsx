@@ -4,6 +4,8 @@ import { Button } from '@/ui/common/button';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { cn } from '@/lib/utils/common';
 
+export const ACTIVITIES_TOOLBAR_CLASSES =
+  'flex flex-wrap items-center gap-x-3 gap-y-1';
 const HINT_CLASSES = cn(
   'min-w-0 flex-1 text-[17px] text-muted-foreground',
   'md:text-xl',
@@ -21,7 +23,7 @@ export const ActivitiesToolbar = ({
   const open = (param: string) => setQueryParams({ [param]: 'true' });
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <div className={ACTIVITIES_TOOLBAR_CLASSES}>
       {reorderMode ? (
         <p className={HINT_CLASSES}>Drag to reorder</p>
       ) : (

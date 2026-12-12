@@ -11,10 +11,15 @@ const TrackedToday = () => (
   </span>
 );
 
+export const DASHBOARD_HEADER_CLASSES =
+  'flex flex-wrap items-end justify-between gap-x-4 gap-y-2';
+export const DASHBOARD_TITLE_CLASSES =
+  'text-[28px] leading-tight md:text-[34px]';
+
 export const DashboardHeader = ({ today }: { today: Day }) => (
-  <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+  <div className={DASHBOARD_HEADER_CLASSES}>
     <div className="flex flex-col gap-1">
-      <h1 className="text-[28px] leading-tight md:text-[34px]">Today</h1>
+      <h1 className={DASHBOARD_TITLE_CLASSES}>Today</h1>
       <span className="text-[15px] text-muted-foreground">
         <span className="xs:hidden">{formatWeekday(today, 'short')}</span>
         <span className="hidden xs:inline">{formatWeekday(today)}</span>

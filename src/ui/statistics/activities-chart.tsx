@@ -13,13 +13,17 @@ import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
 
-const LIST_CLASSES = cn(
+export const ACTIVITIES_CHART_CLASSES = cn(
   'grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px]',
   'sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm',
 );
 const DOT_CLASSES =
   'h-[7px] w-[7px] flex-none rounded-full bg-[--bar-color] sm:h-2 sm:w-2';
 const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
+export const ACTIVITIES_CHART_ROW_CLASSES =
+  'col-span-3 grid grid-cols-subgrid items-center';
+export const ACTIVITIES_CHART_TRACK_CLASSES =
+  'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
 
 const Row = ({
   name,
@@ -35,7 +39,7 @@ const Row = ({
   isRunning?: boolean;
 }) => (
   <li
-    className="col-span-3 grid grid-cols-subgrid items-center"
+    className={ACTIVITIES_CHART_ROW_CLASSES}
     style={{ '--bar-color': color } as CSSProperties}
   >
     <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -44,7 +48,7 @@ const Row = ({
       {/* Screen readers only */}
       {isRunning && <span className="sr-only">(running)</span>}
     </span>
-    <span className="h-2.5 overflow-hidden rounded-full bg-raised sm:h-3">
+    <span className={ACTIVITIES_CHART_TRACK_CLASSES}>
       <span
         className="block h-full rounded-full bg-[--bar-color]"
         style={{
@@ -109,7 +113,7 @@ export const ActivitiesChart = ({
       emptyIcon={ChartBarHorizontal}
     >
       {bars.length > 0 ? (
-        <ul className={LIST_CLASSES}>
+        <ul className={ACTIVITIES_CHART_CLASSES}>
           {bars.map(({ id, name, color, value }) => (
             <Row
               key={id}

@@ -15,12 +15,16 @@ const OPEN_ACTIONS_CLASSES = cn(
   'flex min-w-0 flex-1 items-center gap-3 rounded-[10px] text-left',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 );
-const CARD_CLASSES = cn(
+export const ACTIVITY_CARD_CLASSES = cn(
   'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px]',
   'sm:flex',
 );
+export const ACTIVITY_ROW_CLASSES =
+  'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden';
 const ROW_CLASSES =
   'relative flex items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3';
+export const ACTIVITY_ROW_TILE_CLASSES = 'h-12 w-12 rounded-[14px]';
+export const ACTIVITY_CARD_TILE_CLASSES = 'h-[52px] w-[52px] rounded-[15px]';
 
 // A separate component, so only it re-renders while the timer runs
 const ActivityTime = ({
@@ -93,12 +97,7 @@ export const ActivityCard = ({
 
   return (
     <li>
-      <div
-        className={cn(
-          'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden',
-          border,
-        )}
-      >
+      <div className={cn(ACTIVITY_ROW_CLASSES, border)}>
         <button
           type="button"
           aria-haspopup="dialog"
@@ -115,7 +114,7 @@ export const ActivityCard = ({
             icon={icon}
             colorVars={colorVars}
             iconSize={26}
-            className="h-12 w-12 rounded-[14px]"
+            className={ACTIVITY_ROW_TILE_CLASSES}
           />
           <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
             {name}
@@ -130,13 +129,13 @@ export const ActivityCard = ({
         />
       </div>
 
-      <div className={cn(CARD_CLASSES, border)}>
+      <div className={cn(ACTIVITY_CARD_CLASSES, border)}>
         <div className="flex items-center gap-3">
           <ActivityTile
             icon={icon}
             colorVars={colorVars}
             iconSize={30}
-            className="h-[52px] w-[52px] rounded-[15px]"
+            className={ACTIVITY_CARD_TILE_CLASSES}
           />
           <h3 className="min-w-0 flex-1 text-[17px] font-bold">
             <ActivityName name={name} className="block" />

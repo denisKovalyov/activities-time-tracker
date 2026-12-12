@@ -2,6 +2,11 @@ import { PageTitle } from '@/ui/layout/page-title';
 import { ActivitiesChart } from '@/ui/statistics/activities-chart';
 import { DaysChart } from '@/ui/statistics/days-chart';
 import { EmptyStatistics } from '@/ui/statistics/empty-statistics';
+import {
+  RunningTimerNote,
+  STATISTICS_GRID_CLASSES,
+  STATISTICS_TITLE_CLASSES,
+} from '@/ui/statistics/statistics-card';
 import { getActivityBars } from '@/ui/statistics/utils';
 import { dbListActivities } from '@/lib/db/activities';
 import { dbReadTimerAndStatistics } from '@/lib/db/time-entries';
@@ -16,8 +21,6 @@ import {
 } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
-
-const GRID_CLASSES = 'grid gap-3 sm:gap-5 lg:grid-cols-2';
 
 export default async function Statistics() {
   const [userId, timeZone] = await Promise.all([
@@ -74,15 +77,11 @@ export default async function Statistics() {
 
   return (
     <>
-      <div className="mb-5 flex flex-col gap-1 md:mb-7">
+      <div className={STATISTICS_TITLE_CLASSES}>
         <PageTitle className="md:mb-0">Statistics</PageTitle>
-        {timer && (
-          <p className="text-[15px] text-muted-foreground">
-            Totals include the timer that is running now.
-          </p>
-        )}
+        {timer && <RunningTimerNote />}
       </div>
-      <div className={GRID_CLASSES}>
+      <div className={STATISTICS_GRID_CLASSES}>
         {renderActivitiesChart(
           'Today',
           formatWeekday(today),

@@ -31,7 +31,7 @@ const SWAP_IN_CLASSES = cn(
 // Sizes of the large tracker, shared with the idle one; the minimum heights
 // are the running card's, so the card keeps its size when a timer starts or
 // stops
-const LARGE = {
+export const LARGE_TRACKER = {
   card: cn(
     'min-h-[87px] gap-3 rounded-card border-1.5 p-4',
     'xs:min-h-[95px] md:min-h-[120px] md:gap-5 md:px-7 md:py-6',
@@ -86,7 +86,10 @@ export const Tracker = ({
       className={cn(
         'flex items-center border-accent shadow-running',
         isLarge
-          ? cn(LARGE.card, 'animate-tracker-start motion-reduce:animate-none')
+          ? cn(
+              LARGE_TRACKER.card,
+              'animate-tracker-start motion-reduce:animate-none',
+            )
           : 'gap-2.5 rounded-2xl border-1.5 p-2 pl-2.5',
         className,
       )}
@@ -95,11 +98,13 @@ export const Tracker = ({
         icon={activity.icon}
         colorVars={activity.colorVars}
         iconSize={isLarge ? 28 : 22}
-        className={isLarge ? LARGE.tile : 'h-10 w-10 rounded-xl'}
+        className={isLarge ? LARGE_TRACKER.tile : 'h-10 w-10 rounded-xl'}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {isLarge && (
-          <span className={cn(LARGE.label, SWAP_IN_CLASSES, 'text-primary')}>
+          <span
+            className={cn(LARGE_TRACKER.label, SWAP_IN_CLASSES, 'text-primary')}
+          >
             <LiveDot />
             Running
           </span>
@@ -107,7 +112,7 @@ export const Tracker = ({
         <span
           className={
             isLarge
-              ? LARGE.name
+              ? LARGE_TRACKER.name
               : 'flex items-center gap-1.5 text-[15px] font-bold leading-tight'
           }
         >
@@ -119,17 +124,21 @@ export const Tracker = ({
         <RunTime
           className={
             isLarge
-              ? cn(LARGE.timeBelowName, SWAP_IN_CLASSES, 'duration-300')
+              ? cn(LARGE_TRACKER.timeBelowName, SWAP_IN_CLASSES, 'duration-300')
               : 'text-lg leading-tight'
           }
         />
       </div>
       {isLarge && (
-        <RunTime className={cn(LARGE.timeBesideName, SWAP_IN_CLASSES)} />
+        <RunTime
+          className={cn(LARGE_TRACKER.timeBesideName, SWAP_IN_CLASSES)}
+        />
       )}
       <Button
         size="icon"
-        className={isLarge ? LARGE.button : 'h-11 w-11 flex-none rounded-full'}
+        className={
+          isLarge ? LARGE_TRACKER.button : 'h-11 w-11 flex-none rounded-full'
+        }
         aria-label={`Stop ${activity.name}`}
         onClick={stop}
       >
@@ -148,19 +157,22 @@ export const IdleTracker = ({
   stoppedAgo: string;
   onContinue: () => void;
 }) => (
-  <section aria-label="Timer" className={cn(IDLE_CARD_CLASSES, LARGE.card)}>
+  <section
+    aria-label="Timer"
+    className={cn(IDLE_CARD_CLASSES, LARGE_TRACKER.card)}
+  >
     {activity && (
       <ActivityTile
         icon={activity.icon}
         colorVars={activity.colorVars}
         iconSize={28}
-        className={cn(LARGE.tile, 'opacity-85')}
+        className={cn(LARGE_TRACKER.tile, 'opacity-85')}
       />
     )}
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       {activity ? (
         <>
-          <span className={cn(LARGE.name, 'text-muted-foreground')}>
+          <span className={cn(LARGE_TRACKER.name, 'text-muted-foreground')}>
             <ActivityName name={activity.name} />
           </span>
           <span
@@ -174,7 +186,7 @@ export const IdleTracker = ({
           </span>
         </>
       ) : (
-        <span className={LARGE.name}>Start an activity below</span>
+        <span className={LARGE_TRACKER.name}>Start an activity below</span>
       )}
     </div>
     {activity && (
@@ -182,7 +194,7 @@ export const IdleTracker = ({
         <Button
           variant="outline"
           size="icon"
-          className={cn(LARGE.button, 'lg:hidden')}
+          className={cn(LARGE_TRACKER.button, 'lg:hidden')}
           aria-label={`Continue ${activity.name}`}
           onClick={onContinue}
         >

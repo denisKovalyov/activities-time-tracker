@@ -1,15 +1,36 @@
+import type { ReactNode } from 'react';
+
 import { cn } from '@/lib/utils/common';
 
-function Skeleton({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('animate-pulse rounded-md bg-primary/10', className)}
-      {...props}
-    />
-  );
-}
+// Fades in after a moment, so a page that loads fast shows no skeleton
+const LOADING_CLASSES = cn(
+  'delay-200 duration-300 animate-in fade-in-0 fill-mode-both',
+  'motion-reduce:animate-none',
+);
 
-export { Skeleton };
+export const Skeleton = ({ className }: { className?: string }) => (
+  <div
+    aria-hidden="true"
+    className={cn(
+      'animate-pulse rounded-md bg-secondary motion-reduce:animate-none',
+      className,
+    )}
+  />
+);
+
+// Wraps a page skeleton shown while the page loads
+export const LoadingPage = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) => (
+  <div aria-busy="true" className={cn(LOADING_CLASSES, className)}>
+    {/* Screen readers announce that the page is loading */}
+    <span role="status" className="sr-only">
+      Loading
+    </span>
+    {children}
+  </div>
+);

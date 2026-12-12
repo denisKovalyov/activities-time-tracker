@@ -9,6 +9,8 @@ import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import type { Day } from '@/lib/utils/day';
 
+export const DASHBOARD_CLASSES = 'flex flex-col gap-5 md:gap-7';
+
 export const Dashboard = ({
   activities,
   today,
@@ -20,7 +22,7 @@ export const Dashboard = ({
   const reorderMode = Boolean(searchParams.get('reorder'));
 
   return (
-    <div className="flex flex-col gap-5 md:gap-7">
+    <div className={DASHBOARD_CLASSES}>
       <DashboardHeader today={today} />
       <DashboardTracker activities={activities} />
       {activities.length ? (

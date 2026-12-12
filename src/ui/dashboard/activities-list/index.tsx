@@ -11,7 +11,7 @@ import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { cn } from '@/lib/utils/common';
 
-const GRID_CLASSES = cn(
+export const ACTIVITIES_GRID_CLASSES = cn(
   'grid grid-cols-1 gap-2',
   'sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4',
 );
@@ -60,7 +60,7 @@ export const ActivitiesList = ({
 
   return (
     <>
-      <ul className={GRID_CLASSES}>
+      <ul className={ACTIVITIES_GRID_CLASSES}>
         {activitiesList.map((activity) => (
           <ActivityCard
             key={activity.id}

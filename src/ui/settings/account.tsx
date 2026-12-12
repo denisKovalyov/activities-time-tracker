@@ -1,3 +1,5 @@
+'use client';
+
 import { Fragment, useState, useTransition } from 'react';
 
 import { Button } from '@/ui/common/button';
@@ -77,11 +79,13 @@ const SendVerificationButton = () => {
   );
 };
 
+export const PROFILE_CARD = {
+  title: 'Profile',
+  description: 'Your name shows in the menu and in emails.',
+};
+
 const ProfileCard = ({ account }: { account: AccountDetails }) => (
-  <SettingsCard
-    title="Profile"
-    description="Your name shows in the menu and in emails."
-  >
+  <SettingsCard {...PROFILE_CARD}>
     <NameForm name={account.name} />
     <SettingsRow label="Email">
       <span className="leading-8">

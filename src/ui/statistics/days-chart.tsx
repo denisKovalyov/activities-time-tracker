@@ -13,7 +13,9 @@ import { cn } from '@/lib/utils/common';
 // Room above the tallest bar for its label
 const MAX_BAR_HEIGHT = 78;
 
-const COLUMN_CLASSES = cn(
+export const DAYS_CHART_CLASSES =
+  'flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5';
+export const DAYS_CHART_COLUMN_CLASSES = cn(
   'flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5',
   'sm:gap-2',
 );
@@ -21,7 +23,7 @@ const VALUE_CLASSES = cn(
   'hidden whitespace-nowrap text-xs tabular-nums text-muted-foreground',
   'sm:block',
 );
-const BAR_CLASSES = cn(
+export const DAYS_CHART_BAR_CLASSES = cn(
   'w-full rounded-b-sm rounded-t-md',
   'sm:rounded-b-[3px] sm:rounded-t-lg',
 );
@@ -57,11 +59,11 @@ export const DaysChart = ({
     >
       {total > 0 || timer ? (
         // Ordered list is used for semantics only: the days render in time order
-        <ol className="flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5">
+        <ol className={DAYS_CHART_CLASSES}>
           {bars.map(({ day, value }) => {
             const isToday = day === today;
             return (
-              <li key={day} className={COLUMN_CLASSES}>
+              <li key={day} className={DAYS_CHART_COLUMN_CLASSES}>
                 {/* Screen readers only */}
                 <span className="sr-only">
                   {isToday ? 'Today' : formatDayOfWeek(day)}:{' '}
@@ -72,7 +74,7 @@ export const DaysChart = ({
                 </span>
                 <span
                   className={cn(
-                    BAR_CLASSES,
+                    DAYS_CHART_BAR_CLASSES,
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{
