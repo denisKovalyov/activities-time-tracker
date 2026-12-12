@@ -12,7 +12,10 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({}) }));
 
 const SECOND = 1000;
 const PAGE_TITLE = 'Activities Time Tracker';
-const ACTIVITIES = [{ id: 'a', name: 'Work' }];
+const ACTIVITIES = [
+  { id: 'a', name: 'Work' },
+  { id: 'long', name: 'A very long activity name' },
+];
 
 const ui = (timer: RunningTimer | null) => (
   <TimerProvider
@@ -62,6 +65,26 @@ describe('TitleTimer', () => {
     await tick(1);
 
     expect(document.title).toBe('Work · 01:02:06');
+  });
+
+  it('cuts a long activity name', async () => {
+    render(ui({ ...runningSince(0), activityId: 'long' }));
+
+    setTabHidden(true);
+    await tick(1);
+
+    expect(document.title).toBe('A very lon… · 00:00:01');
+  });
+
+  it('takes the timer back at once when the page sets its title', async () => {
+    render(ui(runningSince(0)));
+    setTabHidden(true);
+    await tick(1);
+
+    document.title = PAGE_TITLE;
+    await act(async () => {});
+
+    expect(document.title).toBe('Work · 00:00:01');
   });
 
   it("keeps the page's title in a visible tab", async () => {
