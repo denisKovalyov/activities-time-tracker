@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 
 import { calculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
@@ -31,8 +31,11 @@ export const TitleTimer = ({
   const showTimer = hidden && name !== undefined;
   const title = `${name} · ${calculateTimeValues(seconds).join(':')}`;
 
+  // Layout effects: a hidden tab paints no frames, so passive effects would
+  // wait for the next clock tick. Writing the title blocks nothing here.
+
   // Keeps the page's title while the timer is shown and puts it back after
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!showTimer) return;
     const pageTitle = document.title;
     return () => {
@@ -40,7 +43,7 @@ export const TitleTimer = ({
     };
   }, [showTimer]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (showTimer) document.title = title;
   }, [showTimer, title]);
 
