@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Icon } from '@phosphor-icons/react';
 
+import { Skeleton } from '@/ui/common/skeleton';
 import { formatDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
@@ -14,11 +15,11 @@ export const RunningTimerNote = () => (
   </p>
 );
 
-export const STATISTICS_CARD_CLASSES = cn(
+const CARD_CLASSES = cn(
   'flex flex-col gap-3.5 rounded-card border bg-card p-4',
   'sm:gap-5 sm:p-6',
 );
-export const STATISTICS_HEADER_CLASSES =
+const HEADER_CLASSES =
   'grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5';
 const EMPTY_CLASSES = cn(
   'flex min-h-32 flex-1 flex-col items-center justify-center gap-3',
@@ -41,8 +42,8 @@ export const StatisticsCard = ({
   emptyIcon: Icon;
   children?: ReactNode;
 }) => (
-  <section className={STATISTICS_CARD_CLASSES}>
-    <div className={STATISTICS_HEADER_CLASSES}>
+  <section className={CARD_CLASSES}>
+    <div className={HEADER_CLASSES}>
       <h2 className="text-base sm:text-lg">{title}</h2>
       <span
         className={cn(
@@ -61,5 +62,25 @@ export const StatisticsCard = ({
         <p>{emptyText}</p>
       </div>
     )}
+  </section>
+);
+
+export const StatisticsCardSkeleton = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) => (
+  <section className={CARD_CLASSES}>
+    {/* Centred to preserve the original height, which differs otherwise
+        because a skeleton has no baseline (no text) */}
+    <div className={cn(HEADER_CLASSES, 'items-center')}>
+      <h2 className="text-base sm:text-lg">{title}</h2>
+      <Skeleton className="my-1 ml-auto h-5 w-20 sm:h-6" />
+      <Skeleton className="my-0.5 h-4 w-28" />
+      <span className="text-right text-sm text-muted-foreground">Total</span>
+    </div>
+    {children}
   </section>
 );

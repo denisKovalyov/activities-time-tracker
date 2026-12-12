@@ -4,7 +4,11 @@ import type { CSSProperties } from 'react';
 import { ChartBarHorizontal } from '@phosphor-icons/react';
 
 import { ActivityName } from '@/ui/common/activity-name';
-import { StatisticsCard } from '@/ui/statistics/statistics-card';
+import { Skeleton } from '@/ui/common/skeleton';
+import {
+  StatisticsCard,
+  StatisticsCardSkeleton,
+} from '@/ui/statistics/statistics-card';
 import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
@@ -13,17 +17,15 @@ import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
 
-export const ACTIVITIES_CHART_CLASSES = cn(
+const LIST_CLASSES = cn(
   'grid grid-cols-[6rem_minmax(0,1fr)_auto] gap-x-2.5 gap-y-3.5 text-[13px]',
   'sm:grid-cols-[7.5rem_minmax(0,1fr)_auto] sm:gap-x-3 sm:gap-y-3 sm:text-sm',
 );
 const DOT_CLASSES =
   'h-[7px] w-[7px] flex-none rounded-full bg-[--bar-color] sm:h-2 sm:w-2';
 const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
-export const ACTIVITIES_CHART_ROW_CLASSES =
-  'col-span-3 grid grid-cols-subgrid items-center';
-export const ACTIVITIES_CHART_TRACK_CLASSES =
-  'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
+const ROW_CLASSES = 'col-span-3 grid grid-cols-subgrid items-center';
+const TRACK_CLASSES = 'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
 
 const Row = ({
   name,
@@ -38,17 +40,14 @@ const Row = ({
   maxValue: number;
   isRunning?: boolean;
 }) => (
-  <li
-    className={ACTIVITIES_CHART_ROW_CLASSES}
-    style={{ '--bar-color': color } as CSSProperties}
-  >
+  <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
     <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
       <span className={cn(DOT_CLASSES, isRunning && PULSE_CLASSES)} />
       <ActivityName name={name} />
       {/* Screen readers only */}
       {isRunning && <span className="sr-only">(running)</span>}
     </span>
-    <span className={ACTIVITIES_CHART_TRACK_CLASSES}>
+    <span className={TRACK_CLASSES}>
       <span
         className="block h-full rounded-full bg-[--bar-color]"
         style={{
@@ -113,7 +112,7 @@ export const ActivitiesChart = ({
       emptyIcon={ChartBarHorizontal}
     >
       {bars.length > 0 ? (
-        <ul className={ACTIVITIES_CHART_CLASSES}>
+        <ul className={LIST_CLASSES}>
           {bars.map(({ id, name, color, value }) => (
             <Row
               key={id}
@@ -137,3 +136,35 @@ export const ActivitiesChart = ({
     </StatisticsCard>
   );
 };
+
+const SKELETON_BARS = [
+  'w-[80%]',
+  'w-[65%]',
+  'w-[50%]',
+  'w-[40%]',
+  'w-[25%]',
+  'w-[15%]',
+];
+
+// Longer periods usually have more activities, so their cards get more rows
+export const ActivitiesChartSkeleton = ({
+  title,
+  rows,
+}: {
+  title: string;
+  rows: number;
+}) => (
+  <StatisticsCardSkeleton title={title}>
+    <ul className={LIST_CLASSES}>
+      {SKELETON_BARS.slice(0, rows).map((width) => (
+        <li key={width} className={ROW_CLASSES}>
+          <Skeleton className="h-3.5 w-20" />
+          <span className={TRACK_CLASSES}>
+            <Skeleton className={cn('h-full rounded-full', width)} />
+          </span>
+          <Skeleton className="h-3.5 w-12" />
+        </li>
+      ))}
+    </ul>
+  </StatisticsCardSkeleton>
+);

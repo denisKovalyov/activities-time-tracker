@@ -1,15 +1,26 @@
 'use client';
 
-import { ActivitiesList } from '@/ui/dashboard/activities-list';
-import { ActivitiesToolbar } from '@/ui/dashboard/activities-toolbar';
-import { DashboardHeader } from '@/ui/dashboard/dashboard-header';
+import { LoadingPage } from '@/ui/common/skeleton';
+import {
+  ActivitiesList,
+  ActivitiesListSkeleton,
+} from '@/ui/dashboard/activities-list';
+import {
+  ActivitiesToolbar,
+  ActivitiesToolbarSkeleton,
+} from '@/ui/dashboard/activities-toolbar';
+import {
+  DashboardHeader,
+  DashboardHeaderSkeleton,
+} from '@/ui/dashboard/dashboard-header';
 import { DashboardTracker } from '@/ui/dashboard/dashboard-tracker';
 import { EmptyDashboard } from '@/ui/dashboard/empty-dashboard';
+import { TrackerSkeleton } from '@/ui/timer/tracker';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import type { Day } from '@/lib/utils/day';
 
-export const DASHBOARD_CLASSES = 'flex flex-col gap-5 md:gap-7';
+const DASHBOARD_CLASSES = 'flex flex-col gap-5 md:gap-7';
 
 export const Dashboard = ({
   activities,
@@ -39,3 +50,12 @@ export const Dashboard = ({
     </div>
   );
 };
+
+export const DashboardSkeleton = () => (
+  <LoadingPage className={DASHBOARD_CLASSES}>
+    <DashboardHeaderSkeleton />
+    <TrackerSkeleton />
+    <ActivitiesToolbarSkeleton />
+    <ActivitiesListSkeleton />
+  </LoadingPage>
+);

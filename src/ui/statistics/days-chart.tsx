@@ -2,7 +2,11 @@
 
 import { ChartBar } from '@phosphor-icons/react';
 
-import { StatisticsCard } from '@/ui/statistics/statistics-card';
+import { Skeleton } from '@/ui/common/skeleton';
+import {
+  StatisticsCard,
+  StatisticsCardSkeleton,
+} from '@/ui/statistics/statistics-card';
 import { sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { DayTotal, RunningTimer } from '@/lib/types';
@@ -13,9 +17,8 @@ import { cn } from '@/lib/utils/common';
 // Room above the tallest bar for its label
 const MAX_BAR_HEIGHT = 78;
 
-export const DAYS_CHART_CLASSES =
-  'flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5';
-export const DAYS_CHART_COLUMN_CLASSES = cn(
+const CHART_CLASSES = 'flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5';
+const COLUMN_CLASSES = cn(
   'flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5',
   'sm:gap-2',
 );
@@ -23,7 +26,7 @@ const VALUE_CLASSES = cn(
   'hidden whitespace-nowrap text-xs tabular-nums text-muted-foreground',
   'sm:block',
 );
-export const DAYS_CHART_BAR_CLASSES = cn(
+const BAR_CLASSES = cn(
   'w-full rounded-b-sm rounded-t-md',
   'sm:rounded-b-[3px] sm:rounded-t-lg',
 );
@@ -59,11 +62,11 @@ export const DaysChart = ({
     >
       {total > 0 || timer ? (
         // Ordered list is used for semantics only: the days render in time order
-        <ol className={DAYS_CHART_CLASSES}>
+        <ol className={CHART_CLASSES}>
           {bars.map(({ day, value }) => {
             const isToday = day === today;
             return (
-              <li key={day} className={DAYS_CHART_COLUMN_CLASSES}>
+              <li key={day} className={COLUMN_CLASSES}>
                 {/* Screen readers only */}
                 <span className="sr-only">
                   {isToday ? 'Today' : formatDayOfWeek(day)}:{' '}
@@ -74,7 +77,7 @@ export const DaysChart = ({
                 </span>
                 <span
                   className={cn(
-                    DAYS_CHART_BAR_CLASSES,
+                    BAR_CLASSES,
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{
@@ -108,3 +111,26 @@ export const DaysChart = ({
     </StatisticsCard>
   );
 };
+
+const SKELETON_BARS = [
+  'h-[45%]',
+  'h-[70%]',
+  'h-[35%]',
+  'h-[78%]',
+  'h-[55%]',
+  'h-[25%]',
+  'h-[60%]',
+];
+
+export const DaysChartSkeleton = () => (
+  <StatisticsCardSkeleton title="Last 7 days">
+    <ol className={CHART_CLASSES}>
+      {SKELETON_BARS.map((height) => (
+        <li key={height} className={COLUMN_CLASSES}>
+          <Skeleton className={cn(BAR_CLASSES, height)} />
+          <Skeleton className="h-3 w-6 sm:h-3.5" />
+        </li>
+      ))}
+    </ol>
+  </StatisticsCardSkeleton>
+);

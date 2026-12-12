@@ -3,6 +3,7 @@
 import { Fragment, useState, useTransition } from 'react';
 
 import { Button } from '@/ui/common/button';
+import { Skeleton } from '@/ui/common/skeleton';
 import { DeleteAccountDialog } from '@/ui/settings/delete-account-dialog';
 import { NameForm } from '@/ui/settings/name-form';
 import { ThemeCard } from '@/ui/settings/theme-card';
@@ -79,13 +80,13 @@ const SendVerificationButton = () => {
   );
 };
 
-export const PROFILE_CARD = {
+const PROFILE = {
   title: 'Profile',
   description: 'Your name shows in the menu and in emails.',
 };
 
 const ProfileCard = ({ account }: { account: AccountDetails }) => (
-  <SettingsCard {...PROFILE_CARD}>
+  <SettingsCard {...PROFILE}>
     <NameForm name={account.name} />
     <SettingsRow label="Email">
       <span className="leading-8">
@@ -99,6 +100,20 @@ const ProfileCard = ({ account }: { account: AccountDetails }) => (
     </SettingsRow>
     <SettingsRow label="Member since">
       <ReadableDay day={account.createdDay} />
+    </SettingsRow>
+  </SettingsCard>
+);
+
+export const ProfileCardSkeleton = () => (
+  <SettingsCard {...PROFILE}>
+    <SettingsRow label="Name">
+      <Skeleton className="h-11 max-w-xs" />
+    </SettingsRow>
+    <SettingsRow label="Email">
+      <Skeleton className="my-2 h-4 w-56" />
+    </SettingsRow>
+    <SettingsRow label="Member since">
+      <Skeleton className="my-1 h-4 w-32" />
     </SettingsRow>
   </SettingsCard>
 );
