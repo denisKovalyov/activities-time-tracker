@@ -1,3 +1,4 @@
+import { LiveDot } from '@/ui/common/live-dot';
 import { DemoClock } from '@/ui/landing/demo-clock';
 import { cn } from '@/lib/utils/common';
 
@@ -86,7 +87,7 @@ export const HeroDial = () => (
     </svg>
     <div className={CENTER_CLASSES}>
       <span className={LABEL_CLASSES}>
-        <span className="h-2 w-2 rounded-full bg-accent" />
+        <LiveDot />
         Road trip
       </span>
       <span className={TIME_CLASSES}>
