@@ -1,6 +1,10 @@
 import { LoadingPage, Skeleton } from '@/ui/common/skeleton';
 import { PageTitle } from '@/ui/layout/page-title';
-import { ProfileCardSkeleton } from '@/ui/settings/account';
+import {
+  DeleteAccountCardSkeleton,
+  ProfileCardSkeleton,
+} from '@/ui/settings/account';
+import { HelpCardSkeleton } from '@/ui/settings/help-card';
 import { ThemeCardSkeleton } from '@/ui/settings/theme-card';
 
 export const SettingsSkeleton = () => (
@@ -10,6 +14,8 @@ export const SettingsSkeleton = () => (
     <div className="mt-6 flex flex-col gap-5">
       <ProfileCardSkeleton />
       <ThemeCardSkeleton />
+      <HelpCardSkeleton />
+      <DeleteAccountCardSkeleton />
     </div>
   </LoadingPage>
 );

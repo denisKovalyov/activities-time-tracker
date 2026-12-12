@@ -6,6 +6,7 @@ import {
   ShieldCheck,
 } from '@phosphor-icons/react';
 
+import { Skeleton } from '@/ui/common/skeleton';
 import { SettingsCard } from '@/ui/settings/settings-card';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils/common';
@@ -16,8 +17,10 @@ const HELP_LINKS_CLASSES = cn(
   '-mx-5 -mb-5 flex flex-col divide-y border-t',
   'sm:-mx-7 sm:-mb-6',
 );
+const ROW_CLASSES = 'flex items-center gap-3 px-5 py-3.5 sm:px-7';
 const LINK_ROW_CLASSES = cn(
-  'group flex items-center gap-3 px-5 py-3.5 sm:px-7',
+  'group',
+  ROW_CLASSES,
   'transition-colors hover:bg-active',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
   'focus-visible:ring-ring',
@@ -60,12 +63,14 @@ const LinkRow = ({
   </a>
 );
 
+const HELP = {
+  title: 'Need help?',
+  description: 'Questions, bugs or ideas: write to us.',
+  className: 'overflow-hidden',
+};
+
 export const HelpCard = ({ support }: { support: Support }) => (
-  <SettingsCard
-    title="Need help?"
-    description="Questions, bugs or ideas: write to us."
-    className="overflow-hidden"
-  >
+  <SettingsCard {...HELP}>
     <div className={HELP_LINKS_CLASSES}>
       <LinkRow
         href={support.href}
@@ -82,6 +87,22 @@ export const HelpCard = ({ support }: { support: Support }) => (
         trailingIcon={<ArrowUpRight size={18} />}
         newTab
       />
+    </div>
+  </SettingsCard>
+);
+
+export const HelpCardSkeleton = () => (
+  <SettingsCard {...HELP}>
+    <div className={HELP_LINKS_CLASSES}>
+      {[1, 2].map((row) => (
+        <div key={row} className={ROW_CLASSES}>
+          <Skeleton className="size-9 shrink-0 rounded-full" />
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-3.5 w-48" />
+          </div>
+        </div>
+      ))}
     </div>
   </SettingsCard>
 );
