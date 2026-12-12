@@ -57,16 +57,20 @@ export const TitleTimer = ({
   // write the timer title back right away
   useLayoutEffect(() => {
     if (!showTimer) return;
-    const write = () => {
+
+    const writeTitle = () => {
       if (document.title !== timerTitle) document.title = timerTitle;
     };
-    write();
-    const observer = new MutationObserver(write);
+
+    writeTitle();
+
+    const observer = new MutationObserver(writeTitle);
     observer.observe(document.head, {
       subtree: true,
       childList: true,
       characterData: true,
     });
+
     return () => observer.disconnect();
   }, [showTimer, timerTitle]);
 
