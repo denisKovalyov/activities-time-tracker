@@ -51,8 +51,8 @@ const CardSkeleton = ({
   children: ReactNode;
 }) => (
   <section className={STATISTICS_CARD_CLASSES}>
-    {/* Centred, unlike the real header: a skeleton has no text, so baseline
-        alignment would push it up and make the header taller */}
+    {/* Centred to preserve the original height, which differs otherwise
+        because a skeleton has no baseline (no text) */}
     <div className={cn(STATISTICS_HEADER_CLASSES, 'items-center')}>
       <h2 className="text-base sm:text-lg">{title}</h2>
       <Skeleton className="my-1 ml-auto h-5 w-20 sm:h-6" />
