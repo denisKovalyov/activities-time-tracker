@@ -7,8 +7,7 @@ import { cn } from '@/lib/utils/common';
 export const STATISTICS_GRID_CLASSES = 'grid gap-3 sm:gap-5 lg:grid-cols-2';
 export const STATISTICS_TITLE_CLASSES = 'mb-5 flex flex-col gap-1 md:mb-7';
 
-// Under the page title while a timer runs; a component, as the loading
-// skeleton shows it too
+// Page subtitle; a component, as the loading skeleton shows it too
 export const RunningTimerNote = () => (
   <p className="text-[15px] text-muted-foreground">
     Totals include the timer that is running now.
