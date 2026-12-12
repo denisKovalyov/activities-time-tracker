@@ -63,14 +63,13 @@ const LinkRow = ({
   </a>
 );
 
-const HELP = {
+const HELP_TEXT = {
   title: 'Need help?',
   description: 'Questions, bugs or ideas: write to us.',
-  className: 'overflow-hidden',
 };
 
 export const HelpCard = ({ support }: { support: Support }) => (
-  <SettingsCard {...HELP}>
+  <SettingsCard {...HELP_TEXT} className="overflow-hidden">
     <div className={HELP_LINKS_CLASSES}>
       <LinkRow
         href={support.href}
@@ -92,7 +91,7 @@ export const HelpCard = ({ support }: { support: Support }) => (
 );
 
 export const HelpCardSkeleton = () => (
-  <SettingsCard {...HELP}>
+  <SettingsCard {...HELP_TEXT} className="overflow-hidden">
     <div className={HELP_LINKS_CLASSES}>
       {[1, 2].map((row) => (
         <div key={row} className={ROW_CLASSES}>

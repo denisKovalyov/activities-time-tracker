@@ -15,7 +15,7 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: 'system', label: 'System' },
 ];
 
-const APPEARANCE = {
+const APPEARANCE_TEXT = {
   title: 'Appearance',
   description: 'System follows the theme of your device.',
 };
@@ -26,7 +26,7 @@ export const ThemeCard = () => {
   const isHydrated = useIsHydrated();
 
   return (
-    <SettingsCard {...APPEARANCE}>
+    <SettingsCard {...APPEARANCE_TEXT}>
       <SegmentedControl
         label="Theme"
         options={THEMES}
@@ -39,7 +39,7 @@ export const ThemeCard = () => {
 };
 
 export const ThemeCardSkeleton = () => (
-  <SettingsCard {...APPEARANCE}>
+  <SettingsCard {...APPEARANCE_TEXT}>
     <Skeleton className="h-11 w-60 rounded-full" />
   </SettingsCard>
 );

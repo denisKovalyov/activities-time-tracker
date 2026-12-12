@@ -80,19 +80,19 @@ const SendVerificationButton = () => {
   );
 };
 
-const DELETE_ACCOUNT = {
+const DELETE_ACCOUNT_TEXT = {
   title: 'Delete account',
   description:
     "Removes your activities and all tracked time. This can't be undone.",
 };
 
-const PROFILE = {
+const PROFILE_TEXT = {
   title: 'Profile',
   description: 'Your name shows in the menu and in emails.',
 };
 
 const ProfileCard = ({ account }: { account: AccountDetails }) => (
-  <SettingsCard {...PROFILE}>
+  <SettingsCard {...PROFILE_TEXT}>
     <NameForm name={account.name} />
     <SettingsRow label="Email">
       <span className="leading-8">
@@ -111,7 +111,7 @@ const ProfileCard = ({ account }: { account: AccountDetails }) => (
 );
 
 export const ProfileCardSkeleton = () => (
-  <SettingsCard {...PROFILE}>
+  <SettingsCard {...PROFILE_TEXT}>
     <SettingsRow label="Name">
       <Skeleton className="h-11 max-w-xs" />
     </SettingsRow>
@@ -126,7 +126,7 @@ export const ProfileCardSkeleton = () => (
 
 export const DeleteAccountCardSkeleton = () => (
   <SettingsCard
-    {...DELETE_ACCOUNT}
+    {...DELETE_ACCOUNT_TEXT}
     aside={<Skeleton className="h-10 w-36 rounded-full" />}
   />
 );
@@ -148,7 +148,7 @@ export const Account = ({
       <ThemeCard />
       <HelpCard support={support} />
       <SettingsCard
-        {...DELETE_ACCOUNT}
+        {...DELETE_ACCOUNT_TEXT}
         aside={
           <Button
             variant="outline"
