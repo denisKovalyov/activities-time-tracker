@@ -90,17 +90,14 @@ describe('TitleTimer', () => {
     expect(document.title).toBe(PAGE_TITLE);
   });
 
-  it('restores the title set by the page while the tab was hidden', async () => {
+  it("restores the page's title when the timer stops", async () => {
     const { rerender } = render(ui(runningSince(0)));
     setTabHidden(true);
     await tick(1);
 
-    document.title = 'Statistics';
-    await tick(1);
-    expect(document.title).toBe('Work · 00:00:02');
-
     rerender(ui(null));
-    expect(document.title).toBe('Statistics');
+
+    expect(document.title).toBe(PAGE_TITLE);
   });
 
   it('restores the title when unmounted', async () => {

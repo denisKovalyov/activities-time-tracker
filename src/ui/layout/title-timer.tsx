@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 
 import { calculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
@@ -19,7 +19,6 @@ const useIsTabHidden = () =>
   );
 
 // Shows the running timer in the title of a background tab: "Work · 00:12:34".
-// A visible tab shows the timer on the page and keeps the page's title.
 export const TitleTimer = ({
   activities,
 }: {
@@ -29,38 +28,21 @@ export const TitleTimer = ({
   const seconds = useRunningActivitySeconds();
   const hidden = useIsTabHidden();
   const name = activities.find(({ id }) => id === activeId)?.name;
-  const title =
-    hidden && name
-      ? `${name} · ${calculateTimeValues(seconds).join(':')}`
-      : null;
+  const showTimer = hidden && name !== undefined;
+  const title = `${name} · ${calculateTimeValues(seconds).join(':')}`;
 
-  // The page's own title, restored when the tab is shown or the timer stops.
-  // Next may set it again on a server render, so a title we didn't write is
-  // the page's one.
-  const pageTitle = useRef<string | null>(null);
-  const written = useRef<string | null>(null);
+  // Keeps the page's title while the timer is shown and puts it back after
+  useEffect(() => {
+    if (!showTimer) return;
+    const pageTitle = document.title;
+    return () => {
+      document.title = pageTitle;
+    };
+  }, [showTimer]);
 
   useEffect(() => {
-    if (title) {
-      if (document.title !== written.current) {
-        pageTitle.current = document.title;
-      }
-      document.title = title;
-      written.current = title;
-    } else if (written.current !== null) {
-      if (pageTitle.current !== null) document.title = pageTitle.current;
-      written.current = null;
-    }
-  }, [title]);
-
-  useEffect(
-    () => () => {
-      if (written.current !== null && pageTitle.current !== null) {
-        document.title = pageTitle.current;
-      }
-    },
-    [],
-  );
+    if (showTimer) document.title = title;
+  }, [showTimer, title]);
 
   return null;
 };
