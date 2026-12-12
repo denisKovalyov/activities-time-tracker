@@ -1,3 +1,5 @@
+'use client';
+
 import { LoadingPage, Skeleton } from '@/ui/common/skeleton';
 import { PageTitle } from '@/ui/layout/page-title';
 import {
