@@ -166,10 +166,27 @@ describe('useActivitiesOrder', () => {
     drop(result, 2, 0);
     // E.g. "b" was deleted in another tab
     rerender({ activities: list('ac') });
+    expect(ids(result.current.activitiesList)).toBe('ca');
     await wait(SAVE_DELAY);
 
     expect(reorderActivities).toHaveBeenCalledWith([
       { id: 'a', previousId: 'c' },
+    ]);
+    await save.finish({ ok: true, data: undefined });
+  });
+
+  it('shows activities added before the save at the end', async () => {
+    const save = deferSave();
+    const { result, rerender } = render();
+
+    drop(result, 2, 0);
+    // E.g. "d" was added in another tab
+    rerender({ activities: list('abcd') });
+    expect(ids(result.current.activitiesList)).toBe('cabd');
+
+    await wait(SAVE_DELAY);
+    expect(reorderActivities).toHaveBeenCalledWith([
+      { id: 'c', previousId: null },
     ]);
     await save.finish({ ok: true, data: undefined });
   });

@@ -17,6 +17,15 @@ import { toast } from '@/ui/hooks/use-toast';
 // ends, so the delay includes that time.
 export const SAVE_DELAY = 1000;
 
+// The waiting order with the current activities: without deleted ones, with
+// new ones at the end, each with its fresh data (e.g. a new name)
+const withCurrent = <T extends Activity>(waiting: T[], current: T[]) => {
+  const byId = new Map(current.map((activity) => [activity.id, activity]));
+  const kept = waiting.flatMap(({ id }) => byId.get(id) || []);
+  const keptIds = new Set(kept.map(({ id }) => id));
+  return [...kept, ...current.filter(({ id }) => !keptIds.has(id))];
+};
+
 export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   const [savedList, setSavedList] = useOptimistic(activities);
   // Dropped, not sent to the server yet
@@ -26,14 +35,15 @@ export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   const timeoutId = useRef<ReturnType<typeof setTimeout>>(undefined);
   const unsaved = useRef<T[] | null>(null);
 
-  const activitiesList = unsavedList || savedList;
+  const activitiesList = unsavedList
+    ? withCurrent(unsavedList, activities)
+    : savedList;
 
   const save = () => {
     clearTimeout(timeoutId.current);
     if (!unsaved.current) return;
-    // Without activities deleted meanwhile, e.g. in another tab
-    const ids = new Set(activities.map(({ id }) => id));
-    const reordered = unsaved.current.filter(({ id }) => ids.has(id));
+    // Activities may have been added or deleted meanwhile, e.g. in another tab
+    const reordered = withCurrent(unsaved.current, activities);
     unsaved.current = null;
 
     const moves = getMoves(
