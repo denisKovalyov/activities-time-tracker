@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Logo } from '@/ui/common/logo';
-import { PagesDataProvider } from '@/ui/layout/pages-data';
+import { HasDataProvider } from '@/ui/layout/has-data';
 import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
@@ -11,7 +11,7 @@ import { TitleTimer } from '@/ui/layout/title-timer';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
-import { dbHasTimeEntries, dbReadTimerAndTotals } from '@/lib/db/time-entries';
+import { dbHasStatistics, dbReadTimerAndTotals } from '@/lib/db/time-entries';
 import { dbGetUserById } from '@/lib/db/users';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { toDay } from '@/lib/utils/day';
@@ -44,12 +44,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const now = new Date();
   const today = toDay(now, timeZone);
 
-  const [user, activities, { timer, lastStopped, totals }, hasTimeEntries] =
+  const [user, activities, { timer, lastStopped, totals }, hasStatistics] =
     await Promise.all([
       dbGetUserById(userId),
       dbListActivities(userId),
       dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
-      dbHasTimeEntries(userId),
+      dbHasStatistics(userId, { today, timeZone, now }),
     ]);
   if (!user) throw new Error('User not found.');
 
@@ -107,12 +107,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
           </header>
 
           <main className={MAIN_CLASSES}>
-            <PagesDataProvider
+            <HasDataProvider
               dashboardHasData={activities.length > 0}
-              statisticsHasData={hasTimeEntries}
+              statisticsHasData={hasStatistics}
             >
               {children}
-            </PagesDataProvider>
+            </HasDataProvider>
           </main>
 
           <div className="flex-none md:hidden">

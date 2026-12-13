@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { dbCreateActivity } from '@/lib/db/activities';
 import {
   type DayRange,
-  dbHasTimeEntries,
+  dbHasStatistics,
   dbReadTimerAndStatistics,
   dbReadTimerAndTotals,
   dbStartTimer,
@@ -297,15 +297,48 @@ describe('getTotalsByDay', () => {
   });
 });
 
-describe('dbHasTimeEntries', () => {
-  it('checks whether the user has time entries', async () => {
-    const other = await create('X', otherUserId);
-    await addEntry(other.id, '2026-11-15T10:00:00Z', null, otherUserId);
-    expect(await dbHasTimeEntries(userId)).toBe(false);
+describe('dbHasStatistics', () => {
+  const check = (today: string, now = `${today}T12:00:00Z`) =>
+    dbHasStatistics(userId, { today, timeZone: 'UTC', now: at(now) });
 
+  it('looks back 7 days at the start of the month, else to the month start', async () => {
     const a = await create('A');
-    await addEntry(a.id, '2026-11-15T10:00:00Z', '2026-11-15T11:00:00Z');
-    expect(await dbHasTimeEntries(userId)).toBe(true);
+    await addEntry(a.id, '2026-10-28T10:00:00Z', '2026-10-28T11:00:00Z');
+
+    expect(await check('2026-11-03')).toBe(true);
+    expect(await check('2026-11-04')).toBe(false);
+    expect(await check('2026-10-31')).toBe(true);
+  });
+
+  it('counts an entry that crosses the start in the user time zone', async () => {
+    const a = await create('A');
+    // 23:00 - 01:00 on Oct 31 - Nov 1 in Kyiv (UTC+2)
+    await addEntry(a.id, '2026-10-31T21:00:00Z', '2026-10-31T23:00:00Z');
+    const kyiv = (timeZone: string) =>
+      dbHasStatistics(userId, {
+        today: '2026-11-20',
+        timeZone,
+        now: at('2026-11-20T12:00:00Z'),
+      });
+
+    expect(await kyiv('UTC')).toBe(false);
+    expect(await kyiv('Europe/Kyiv')).toBe(true);
+  });
+
+  it('counts a running timer started before the range', async () => {
+    const a = await create('A');
+    await addEntry(a.id, '2026-10-01T10:00:00Z');
+
+    expect(await check('2026-11-20')).toBe(true);
+  });
+
+  it("doesn't count zero-length entries and entries of other users", async () => {
+    const a = await create('A');
+    const other = await create('X', otherUserId);
+    await addEntry(a.id, '2026-11-20T10:00:00Z', '2026-11-20T10:00:00Z');
+    await addEntry(other.id, '2026-11-20T10:00:00Z', null, otherUserId);
+
+    expect(await check('2026-11-20')).toBe(false);
   });
 });
 

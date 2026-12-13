@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingPage } from '@/ui/common/skeleton';
-import { usePagesData } from '@/ui/layout/pages-data';
+import { useHasData } from '@/ui/layout/has-data';
 import { PageTitle } from '@/ui/layout/page-title';
 import { ActivitiesChartSkeleton } from '@/ui/statistics/activities-chart';
 import { DaysChartSkeleton } from '@/ui/statistics/days-chart';
@@ -15,7 +15,7 @@ import { useTimer } from '@/ui/timer/timer-provider';
 
 export const StatisticsSkeleton = () => {
   const { activeId } = useTimer();
-  const { dashboardHasData, statisticsHasData } = usePagesData();
+  const { dashboardHasData, statisticsHasData } = useHasData();
 
   if (!statisticsHasData && !activeId) {
     return (
