@@ -96,9 +96,9 @@ export const HelpCardSkeleton = () => (
       {[1, 2].map((row) => (
         <div key={row} className={ROW_CLASSES}>
           <Skeleton className="size-9 shrink-0 rounded-full" />
-          <div className="flex flex-1 flex-col gap-1.5">
-            <Skeleton className="h-4 w-28" />
-            <Skeleton className="h-3.5 w-48" />
+          <div className="flex flex-1 flex-col">
+            <Skeleton className="my-1 h-4 w-28" />
+            <Skeleton className="my-[3px] h-3.5 w-48" />
           </div>
         </div>
       ))}
