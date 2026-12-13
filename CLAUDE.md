@@ -54,6 +54,6 @@ Next.js App Router (Next 16, React 19) app on Vercel Postgres via `@vercel/postg
 
 ## Conventions
 
-- Keep comments minimal: no comments justifying a change; the rationale goes into the commit message.
+- Keep comments minimal: no comments justifying a change; the rationale goes into the commit message. Comment only what the code can't say: a non-obvious why (library quirks, timing, browser behaviour). No comments that restate a name, prop or type; rename instead.
 - Prefer `||` for fallbacks; use `??` only where a falsy value (`0`, `''`, `false`) must be kept.
 - A `className` that doesn't fit on one line goes into an UPPER_CASE `*_CLASSES` constant at the top of the file, built with `cn()` from short strings (base classes, states, breakpoints, each on its own line); short lists stay plain strings, `cva()` takes arrays. Class order and details: `DEVELOPMENT.md` → Code style.

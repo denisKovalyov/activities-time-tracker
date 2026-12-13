@@ -5,10 +5,7 @@ import {
   ActivitiesList,
   ActivitiesListSkeleton,
 } from '@/ui/dashboard/activities-list';
-import {
-  ActivitiesToolbar,
-  ActivitiesToolbarSkeleton,
-} from '@/ui/dashboard/activities-toolbar';
+import { ActivitiesToolbarSkeleton } from '@/ui/dashboard/activities-toolbar';
 import {
   DashboardHeader,
   DashboardHeaderSkeleton,
@@ -36,15 +33,9 @@ export const Dashboard = ({
   return (
     <div className={DASHBOARD_CLASSES}>
       <DashboardHeader today={today} />
-      <DashboardTracker activities={activities} />
+      <DashboardTracker activities={activities} sticky={!reorderMode} />
       {activities.length ? (
-        <>
-          <ActivitiesToolbar
-            count={activities.length}
-            reorderMode={reorderMode}
-          />
-          <ActivitiesList activities={activities} reorderMode={reorderMode} />
-        </>
+        <ActivitiesList activities={activities} reorderMode={reorderMode} />
       ) : (
         <EmptyDashboard />
       )}
