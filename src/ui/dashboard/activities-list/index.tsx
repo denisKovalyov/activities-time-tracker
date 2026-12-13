@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
-import { Reorder } from 'framer-motion';
+import { DragDropProvider } from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 
 import { ActivityActionsSheet } from '@/ui/dashboard/activities-list/activity-actions-sheet';
 import {
   ActivityCard,
   ActivityCardSkeleton,
-  ReorderableActivity,
+  SortableActivityCard,
 } from '@/ui/dashboard/activities-list/activity-card';
-import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
 import { cn } from '@/lib/utils/common';
@@ -17,16 +17,23 @@ const GRID_CLASSES = cn(
   'sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4',
 );
 
+// `activities` in their order, `onReorder` moves one (useActivitiesOrder)
 export const ActivitiesList = ({
   activities,
   reorderMode,
+  isSaving,
+  savingId,
+  onDragStart,
+  onReorder,
 }: {
   activities: ActivityView[];
   reorderMode: boolean;
+  isSaving: boolean;
+  savingId: string | null;
+  onDragStart: () => void;
+  onReorder: (from: number, to: number) => void;
 }) => {
   const { setQueryParams } = useNavigation();
-  const { activitiesList, isSaving, handleReorder, handleDrop } =
-    useActivitiesOrder(activities);
 
   const [actionsFor, setActionsFor] = useState<ActivityView | null>(null);
   // The sheet isn't opened by its own trigger, so focus goes back by hand
@@ -38,31 +45,36 @@ export const ActivitiesList = ({
   const reorder = () => open('reorder', 'true');
   const confirmDelete = (id: string) => open('deleteActivity', id);
 
-  // framer-motion reorders along one axis only, so the grid becomes a column
   if (reorderMode) {
     return (
-      <Reorder.Group
-        values={activitiesList}
-        onReorder={handleReorder}
-        layoutScroll
-        className="flex max-w-2xl flex-col gap-2"
+      <DragDropProvider
+        onDragStart={onDragStart}
+        onDragEnd={(event) => {
+          const { source } = event.operation;
+          if (!isSortable(source)) return;
+          const { initialIndex, index } = source;
+          onReorder(initialIndex, event.canceled ? initialIndex : index);
+        }}
       >
-        {activitiesList.map((activity) => (
-          <ReorderableActivity
-            key={activity.id}
-            activity={activity}
-            dragDisabled={isSaving}
-            onDrop={handleDrop}
-          />
-        ))}
-      </Reorder.Group>
+        <ul className={GRID_CLASSES}>
+          {activities.map((activity, index) => (
+            <SortableActivityCard
+              key={activity.id}
+              activity={activity}
+              index={index}
+              disabled={isSaving}
+              saving={activity.id === savingId}
+            />
+          ))}
+        </ul>
+      </DragDropProvider>
     );
   }
 
   return (
     <>
       <ul className={GRID_CLASSES}>
-        {activitiesList.map((activity) => (
+        {activities.map((activity) => (
           <ActivityCard
             key={activity.id}
             activity={activity}

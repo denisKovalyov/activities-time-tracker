@@ -5,14 +5,18 @@ import { IdleTracker, Tracker } from '@/ui/timer/tracker';
 import { useLastStopped, useTimer } from '@/ui/timer/timer-provider';
 import type { ActivityView } from '@/ui/types';
 import { formatTimeAgo } from '@/lib/utils/time-format';
+import { cn } from '@/lib/utils/common';
 
 const UNKNOWN_ACTIVITY = { name: 'Running timer', icon: '', colorVars: {} };
 
 // Stays at the top on mobile devices while the list scrolls
 export const DashboardTracker = ({
   activities,
+  sticky = true,
 }: {
   activities: ActivityView[];
+  // On mobile devices; off in the reorder mode, where the toolbar sticks
+  sticky?: boolean;
 }) => {
   const { activeId, toggle } = useTimer();
   const { lastStopped, now } = useLastStopped();
@@ -45,7 +49,7 @@ export const DashboardTracker = ({
     <Tracker
       activity={running || { ...UNKNOWN_ACTIVITY, id: activeId }}
       size="large"
-      className="z-10 bg-card max-md:sticky max-md:top-1"
+      className={cn('z-10 bg-card', sticky && 'max-md:sticky max-md:top-1')}
     />
   );
 };
