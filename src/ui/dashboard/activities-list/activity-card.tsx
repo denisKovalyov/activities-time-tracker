@@ -250,8 +250,8 @@ export const ReorderableActivity = ({
           Saving the order
         </span>
       )}
-      {/* Not `disabled`: that would take keyboard focus off the handle of
-          the card just dropped; useSortable stops the dragging */}
+      {/* aria-disabled instead of disabled keeps keyboard focus on the
+          handle of the card just dropped; useSortable stops the dragging */}
       <Button
         ref={handleRef}
         variant="ghost"
