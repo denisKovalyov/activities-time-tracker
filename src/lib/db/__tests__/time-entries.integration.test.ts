@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { dbCreateActivity } from '@/lib/db/activities';
 import {
   type DayRange,
-  dbHasTime,
+  dbHasTimeEntries,
   dbReadTimerAndStatistics,
   dbReadTimerAndTotals,
   dbStartTimer,
@@ -297,34 +297,15 @@ describe('getTotalsByDay', () => {
   });
 });
 
-describe('dbHasTime', () => {
-  it('finds time that overlaps the range in the user time zone', async () => {
-    const a = await create('A');
-    // 00:30 on the 15th in Kyiv, still the 14th in UTC
-    await addEntry(a.id, '2026-11-14T22:30:00Z', '2026-11-14T23:00:00Z');
-
-    expect(await dbHasTime(userId, range({}))).toBe(false);
-    expect(await dbHasTime(userId, range({ timeZone: 'Europe/Kyiv' }))).toBe(
-      true,
-    );
-  });
-
-  it('counts a running timer', async () => {
-    const a = await create('A');
-    await addEntry(a.id, '2026-11-14T23:00:00Z');
-
-    expect(
-      await dbHasTime(userId, range({ now: at('2026-11-15T01:00:00Z') })),
-    ).toBe(true);
-  });
-
-  it("doesn't count zero-length entries and entries of other users", async () => {
-    const a = await create('A');
+describe('dbHasTimeEntries', () => {
+  it('checks whether the user has time entries', async () => {
     const other = await create('X', otherUserId);
-    await addEntry(a.id, '2026-11-15T10:00:00Z', '2026-11-15T10:00:00Z');
-    await addEntry(other.id, '2026-11-15T11:00:00Z', null, otherUserId);
+    await addEntry(other.id, '2026-11-15T10:00:00Z', null, otherUserId);
+    expect(await dbHasTimeEntries(userId)).toBe(false);
 
-    expect(await dbHasTime(userId, range({}))).toBe(false);
+    const a = await create('A');
+    await addEntry(a.id, '2026-11-15T10:00:00Z', '2026-11-15T11:00:00Z');
+    expect(await dbHasTimeEntries(userId)).toBe(true);
   });
 });
 

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Logo } from '@/ui/common/logo';
-import { EmptyPagesProvider } from '@/ui/layout/empty-pages';
+import { PagesDataProvider } from '@/ui/layout/pages-data';
 import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
@@ -11,10 +11,10 @@ import { TitleTimer } from '@/ui/layout/title-timer';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
-import { dbHasTime, dbReadTimerAndTotals } from '@/lib/db/time-entries';
+import { dbHasTimeEntries, dbReadTimerAndTotals } from '@/lib/db/time-entries';
 import { dbGetUserById } from '@/lib/db/users';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
-import { addDays, getMonthStart, toDay } from '@/lib/utils/day';
+import { toDay } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { PROTECTED_ROUTES } from '@/lib/routes';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
@@ -44,17 +44,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const now = new Date();
   const today = toDay(now, timeZone);
 
-  // The statistics page shows the last 7 days and the month
-  const weekAgo = addDays(today, -6);
-  const monthStart = getMonthStart(today);
-  const statisticsFrom = weekAgo < monthStart ? weekAgo : monthStart;
-
-  const [user, activities, { timer, lastStopped, totals }, hasStatistics] =
+  const [user, activities, { timer, lastStopped, totals }, hasTimeEntries] =
     await Promise.all([
       dbGetUserById(userId),
       dbListActivities(userId),
       dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
-      dbHasTime(userId, { from: statisticsFrom, to: today, timeZone, now }),
+      dbHasTimeEntries(userId),
     ]);
   if (!user) throw new Error('User not found.');
 
@@ -112,12 +107,12 @@ export default async function Layout({ children }: { children: ReactNode }) {
           </header>
 
           <main className={MAIN_CLASSES}>
-            <EmptyPagesProvider
-              dashboard={!activities.length}
-              statistics={!hasStatistics}
+            <PagesDataProvider
+              dashboardHasData={activities.length > 0}
+              statisticsHasData={hasTimeEntries}
             >
               {children}
-            </EmptyPagesProvider>
+            </PagesDataProvider>
           </main>
 
           <div className="flex-none md:hidden">

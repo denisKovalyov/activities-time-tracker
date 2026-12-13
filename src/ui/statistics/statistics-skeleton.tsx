@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingPage } from '@/ui/common/skeleton';
-import { useEmptyPages } from '@/ui/layout/empty-pages';
+import { usePagesData } from '@/ui/layout/pages-data';
 import { PageTitle } from '@/ui/layout/page-title';
 import { ActivitiesChartSkeleton } from '@/ui/statistics/activities-chart';
 import { DaysChartSkeleton } from '@/ui/statistics/days-chart';
@@ -15,13 +15,13 @@ import { useTimer } from '@/ui/timer/timer-provider';
 
 export const StatisticsSkeleton = () => {
   const { activeId } = useTimer();
-  const emptyPages = useEmptyPages();
+  const { dashboardHasData, statisticsHasData } = usePagesData();
 
-  if (emptyPages.statistics && !activeId) {
+  if (!statisticsHasData && !activeId) {
     return (
       <LoadingPage>
         <PageTitle>Statistics</PageTitle>
-        <EmptyStatistics hasActivities={!emptyPages.dashboard} disabled />
+        <EmptyStatistics hasActivities={dashboardHasData} loading />
       </LoadingPage>
     );
   }

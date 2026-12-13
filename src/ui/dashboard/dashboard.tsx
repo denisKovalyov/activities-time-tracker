@@ -15,7 +15,7 @@ import {
 } from '@/ui/dashboard/dashboard-header';
 import { DashboardTracker } from '@/ui/dashboard/dashboard-tracker';
 import { EmptyDashboard } from '@/ui/dashboard/empty-dashboard';
-import { useEmptyPages } from '@/ui/layout/empty-pages';
+import { usePagesData } from '@/ui/layout/pages-data';
 import { TrackerSkeleton } from '@/ui/timer/tracker';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
@@ -53,19 +53,19 @@ export const Dashboard = ({
 };
 
 export const DashboardSkeleton = () => {
-  const { dashboard: empty } = useEmptyPages();
+  const { dashboardHasData } = usePagesData();
 
   return (
     <LoadingPage className={DASHBOARD_CLASSES}>
       <DashboardHeaderSkeleton />
-      {empty ? (
-        <EmptyDashboard disabled />
-      ) : (
+      {dashboardHasData ? (
         <>
           <TrackerSkeleton />
           <ActivitiesToolbarSkeleton />
           <ActivitiesListSkeleton />
         </>
+      ) : (
+        <EmptyDashboard loading />
       )}
     </LoadingPage>
   );

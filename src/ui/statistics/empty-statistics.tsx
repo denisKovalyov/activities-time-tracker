@@ -16,13 +16,13 @@ const TEXT_CLASSES = cn(
 );
 
 // Without activities, the button opens the new activity dialog on the
-// dashboard. Disabled while the page loads.
+// dashboard
 export const EmptyStatistics = ({
   hasActivities,
-  disabled,
+  loading,
 }: {
   hasActivities: boolean;
-  disabled?: boolean;
+  loading?: boolean;
 }) => (
   <section className={CARD_CLASSES}>
     <span className="h-16 w-16 text-muted-foreground">
@@ -44,11 +44,11 @@ export const EmptyStatistics = ({
           ? PROTECTED_ROUTES.dashboard
           : `${PROTECTED_ROUTES.dashboard}?addActivity=true`
       }
-      aria-disabled={disabled}
-      tabIndex={disabled ? -1 : undefined}
+      aria-disabled={loading}
+      tabIndex={loading ? -1 : undefined}
       className={cn(
         buttonVariants({ size: 'lg' }),
-        disabled && 'pointer-events-none opacity-50',
+        loading && 'pointer-events-none opacity-50',
       )}
     >
       {hasActivities ? (
