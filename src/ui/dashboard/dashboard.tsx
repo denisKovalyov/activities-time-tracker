@@ -5,15 +5,11 @@ import {
   ActivitiesList,
   ActivitiesListSkeleton,
 } from '@/ui/dashboard/activities-list';
-import {
-  ActivitiesToolbar,
-  ActivitiesToolbarSkeleton,
-} from '@/ui/dashboard/activities-toolbar';
+import { ActivitiesToolbarSkeleton } from '@/ui/dashboard/activities-toolbar';
 import {
   DashboardHeader,
   DashboardHeaderSkeleton,
 } from '@/ui/dashboard/dashboard-header';
-import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
 import { DashboardTracker } from '@/ui/dashboard/dashboard-tracker';
 import { EmptyDashboard } from '@/ui/dashboard/empty-dashboard';
 import { useHasData } from '@/ui/layout/has-data';
@@ -33,30 +29,13 @@ export const Dashboard = ({
 }) => {
   const { searchParams } = useNavigation();
   const reorderMode = Boolean(searchParams.get('reorder'));
-  const { activitiesList, isSaving, savingId, holdSave, reorder, flush } =
-    useActivitiesOrder(activities);
 
   return (
     <div className={DASHBOARD_CLASSES}>
       <DashboardHeader today={today} />
       <DashboardTracker activities={activities} sticky={!reorderMode} />
       {activities.length ? (
-        <>
-          <ActivitiesToolbar
-            count={activities.length}
-            reorderMode={reorderMode}
-            isSaving={isSaving}
-            onDone={flush}
-          />
-          <ActivitiesList
-            activities={activitiesList}
-            reorderMode={reorderMode}
-            isSaving={isSaving}
-            savingId={savingId}
-            onDragStart={holdSave}
-            onReorder={reorder}
-          />
-        </>
+        <ActivitiesList activities={activities} reorderMode={reorderMode} />
       ) : (
         <EmptyDashboard />
       )}

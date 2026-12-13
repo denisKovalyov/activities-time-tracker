@@ -9,13 +9,13 @@ import { cn } from '@/lib/utils/common';
 
 const UNKNOWN_ACTIVITY = { name: 'Running timer', icon: '', colorVars: {} };
 
-// Stays at the top on mobile devices while the list scrolls
+// Stays at the top on mobile devices while the list scrolls, unless `sticky`
+// is off (the reorder mode, where the toolbar sticks)
 export const DashboardTracker = ({
   activities,
   sticky = true,
 }: {
   activities: ActivityView[];
-  // On mobile devices; off in the reorder mode, where the toolbar sticks
   sticky?: boolean;
 }) => {
   const { activeId, toggle } = useTimer();

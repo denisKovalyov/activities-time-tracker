@@ -17,9 +17,6 @@ import { toast } from '@/ui/hooks/use-toast';
 // ends, so the delay includes that time.
 export const SAVE_DELAY = 1000;
 
-// Shows the new order right after a drop and saves it after SAVE_DELAY, so a
-// card dropped by mistake can be grabbed again; `flush` saves at once.
-// Dragging itself is shown by @dnd-kit.
 export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   const [savedList, setSavedList] = useOptimistic(activities);
   // Dropped, not sent to the server yet
@@ -56,19 +53,21 @@ export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
     });
   };
 
-  // `save` with the latest server order, for the timeout and for leaving
+  // The timeout and the cleanup run `save` later, when `activities` may have
+  // changed, so they take it from here
   const latestSave = useRef(save);
   useEffect(() => {
     latestSave.current = save;
   });
-  // Saves a waiting order when the dashboard is left
+  // Saves the waiting order when the user goes to another page
   useEffect(() => () => latestSave.current(), []);
 
   // While a card is dragged, the waiting order isn't saved
   const holdSave = () => clearTimeout(timeoutId.current);
 
-  // Moves the activity at `from` to `to` and saves the order after SAVE_DELAY;
-  // a card dropped in its place only starts the delay again
+  // Moves the activity at `from` to `to` and restarts the save delay that
+  // holdSave paused. Also when the card is dropped in its place, as an order
+  // from an earlier drop may still be waiting.
   const reorder = (from: number, to: number) => {
     if (from !== to) {
       const reordered = [...activitiesList];

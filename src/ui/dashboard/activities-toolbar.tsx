@@ -7,15 +7,14 @@ import { useNavigation } from '@/ui/hooks/use-navigation';
 import { cn } from '@/lib/utils/common';
 
 const TOOLBAR_CLASSES = 'flex flex-wrap items-center gap-x-3 gap-y-1';
-// Keeps Done in reach in a long grid; covers the main padding, so the cards
-// scroll under it
+// Keeps Done in reach in a long grid. Negative margins stretch the background
+// over the side padding of `main`, so the scrolled cards don't show at its
+// edges.
 const STICKY_CLASSES = cn(
   'sticky top-0 z-10 -mx-4 -my-2 bg-background px-4 py-2',
   'transition-shadow duration-200',
   'md:-mx-10 md:px-10',
 );
-// A line and a soft shadow while the cards scroll under it; shadows don't
-// change the height, unlike a border
 const STUCK_CLASSES =
   'shadow-[0_1px_0_hsl(var(--border)),0_10px_16px_-12px_rgb(0_0_0/0.45)]';
 const HINT_CLASSES = cn(
@@ -23,7 +22,8 @@ const HINT_CLASSES = cn(
   'md:text-xl',
 );
 
-// Whether the sticky element has reached the top of the scrolling `main`
+// Whether the sticky element has reached the top of the scrolling area (the
+// `main` element)
 const useIsStuck = (enabled: boolean) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isStuck, setIsStuck] = useState(false);
@@ -59,9 +59,7 @@ export const ActivitiesToolbar = ({
 }: {
   count: number;
   reorderMode: boolean;
-  // The new order is being saved
   isSaving: boolean;
-  // Saves an order that waits for SAVE_DELAY
   onDone: () => void;
 }) => {
   const { setQueryParams, clearQueryParams } = useNavigation();

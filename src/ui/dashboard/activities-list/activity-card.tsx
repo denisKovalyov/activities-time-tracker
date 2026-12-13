@@ -22,8 +22,9 @@ const CARD_CLASSES = cn(
 );
 const MOBILE_ROW_CLASSES =
   'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden';
-// A row on mobile devices, a card from the sm breakpoint. @dnd-kit marks the
-// dragged card and the copy that keeps its place with data attributes.
+// A row on mobile devices, a card from the sm breakpoint. @dnd-kit sets
+// data-dnd-dragging on the dragged card and data-dnd-placeholder on the
+// hidden copy it leaves in the card's slot.
 const SORTABLE_CARD_CLASSES = cn(
   'flex flex-wrap items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3',
   'sm:gap-y-[18px] sm:rounded-card sm:p-[18px]',
@@ -33,8 +34,8 @@ const SORTABLE_CARD_CLASSES = cn(
   'data-[dnd-placeholder]:border-chart-bar data-[dnd-placeholder]:bg-transparent',
   '[&[data-dnd-placeholder]>*]:invisible',
 );
-// Slower and softer than the default (250 ms); @dnd-kit drops it when the
-// system asks to reduce motion
+// A bit slower and softer than the default (250 ms); @dnd-kit skips it when
+// the system asks to reduce motion
 const SORTABLE_TRANSITION = {
   duration: 350,
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
@@ -208,18 +209,16 @@ export const ActivityCardSkeleton = () => (
   </li>
 );
 
-// An activity in the reorder mode: dragged by its handle, the time is muted.
-// `saving`: its drop is being saved, a spinner takes the handle's place.
-export const SortableActivityCard = ({
+export const ReorderableActivity = ({
   activity,
   index,
   disabled,
-  saving,
+  showSpinner,
 }: {
   activity: ActivityView;
   index: number;
   disabled: boolean;
-  saving: boolean;
+  showSpinner: boolean;
 }) => {
   const { id, name, icon, colorVars } = activity;
   const { ref, handleRef } = useSortable({
@@ -230,12 +229,13 @@ export const SortableActivityCard = ({
   });
 
   return (
-    // The ref is on the grid item itself: @dnd-kit moves it among its
+    // The ref should be on the grid item itself: @dnd-kit moves it among its
     // siblings while sorting
     <li ref={ref} className={SORTABLE_CARD_CLASSES}>
       <ActivityTile
         icon={icon}
         colorVars={colorVars}
+        // Between the row's 26 and the card's 30, as one markup serves both
         iconSize={28}
         className={SORTABLE_TILE_CLASSES}
       />
@@ -245,7 +245,7 @@ export const SortableActivityCard = ({
       <span className={SORTABLE_TIME_CLASSES}>
         <ActivityTime activityId={id} running={false} />
       </span>
-      {saving && (
+      {showSpinner && (
         <span
           role="status"
           className="flex h-11 w-11 flex-none p-3 text-primary"
@@ -260,7 +260,7 @@ export const SortableActivityCard = ({
         size="icon"
         className={cn(
           'h-11 w-11 flex-none cursor-grab touch-none',
-          saving && 'hidden',
+          showSpinner && 'hidden',
         )}
         aria-label={`Drag ${name}`}
         disabled={disabled}
