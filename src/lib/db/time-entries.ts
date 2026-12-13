@@ -1,5 +1,5 @@
 import 'server-only';
-import type { VercelPoolClient } from '@vercel/postgres';
+import { sql, type VercelPoolClient } from '@vercel/postgres';
 
 import { withSnapshot, withUserLock } from '@/lib/db/transaction';
 import type {
@@ -278,3 +278,33 @@ export const dbReadTimerAndStatistics = (
     weekTotals: await queryTotalsByActivity(client, userId, ranges.week),
     monthTotals: await queryTotalsByActivity(client, userId, ranges.month),
   }));
+
+// Whether the statistics page has time to show: the days of its ranges, the
+// last 7 days and the month, up to now
+export async function dbHasStatistics(
+  userId: string,
+  { today, timeZone, now }: { today: string; timeZone: string; now: Date },
+): Promise<boolean> {
+  try {
+    const result = await sql.query<{ has_time: boolean }>(
+      `WITH bounds AS (
+        -- Today and the 6 days before it, or the month if it started earlier
+        SELECT (
+          LEAST(date_trunc('month', $2::date)::date, $2::date - 6)::timestamp
+          AT TIME ZONE $3
+        ) AS range_start
+      )
+      SELECT EXISTS (
+        SELECT 1 FROM time_entry e, bounds
+        WHERE e.user_id=$1
+          AND COALESCE(e.ended_at, $4) > range_start
+          AND COALESCE(e.ended_at, $4) > e.started_at
+      ) AS has_time`,
+      [userId, today, timeZone, now],
+    );
+    return result.rows[0].has_time;
+  } catch (error) {
+    console.error('DB: Failed to check statistics:', error);
+    throw new Error('Failed to check statistics.');
+  }
+}

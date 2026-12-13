@@ -1,0 +1,21 @@
+'use client';
+
+import { type ReactNode, createContext, useContext } from 'react';
+
+type HasData = { dashboard: boolean; statistics: boolean };
+
+const HasDataContext = createContext<HasData>({
+  dashboard: true,
+  statistics: true,
+});
+
+// Whether the dashboard and statistics have data, to show the right loading
+// state
+export const HasDataProvider = ({
+  children,
+  ...value
+}: HasData & { children: ReactNode }) => (
+  <HasDataContext.Provider value={value}>{children}</HasDataContext.Provider>
+);
+
+export const useHasData = () => useContext(HasDataContext);

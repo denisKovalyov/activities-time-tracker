@@ -15,6 +15,7 @@ import {
 } from '@/ui/dashboard/dashboard-header';
 import { DashboardTracker } from '@/ui/dashboard/dashboard-tracker';
 import { EmptyDashboard } from '@/ui/dashboard/empty-dashboard';
+import { useHasData } from '@/ui/layout/has-data';
 import { TrackerSkeleton } from '@/ui/timer/tracker';
 import type { ActivityView } from '@/ui/types';
 import { useNavigation } from '@/ui/hooks/use-navigation';
@@ -51,11 +52,21 @@ export const Dashboard = ({
   );
 };
 
-export const DashboardSkeleton = () => (
-  <LoadingPage className={DASHBOARD_CLASSES}>
-    <DashboardHeaderSkeleton />
-    <TrackerSkeleton />
-    <ActivitiesToolbarSkeleton />
-    <ActivitiesListSkeleton />
-  </LoadingPage>
-);
+export const DashboardSkeleton = () => {
+  const hasData = useHasData();
+
+  return (
+    <LoadingPage className={DASHBOARD_CLASSES}>
+      <DashboardHeaderSkeleton />
+      {hasData.dashboard ? (
+        <>
+          <TrackerSkeleton />
+          <ActivitiesToolbarSkeleton />
+          <ActivitiesListSkeleton />
+        </>
+      ) : (
+        <EmptyDashboard loading />
+      )}
+    </LoadingPage>
+  );
+};

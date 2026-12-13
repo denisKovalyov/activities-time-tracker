@@ -1,9 +1,11 @@
 'use client';
 
 import { LoadingPage } from '@/ui/common/skeleton';
+import { useHasData } from '@/ui/layout/has-data';
 import { PageTitle } from '@/ui/layout/page-title';
 import { ActivitiesChartSkeleton } from '@/ui/statistics/activities-chart';
 import { DaysChartSkeleton } from '@/ui/statistics/days-chart';
+import { EmptyStatistics } from '@/ui/statistics/empty-statistics';
 import {
   RunningTimerNote,
   STATISTICS_GRID_CLASSES,
@@ -13,6 +15,16 @@ import { useTimer } from '@/ui/timer/timer-provider';
 
 export const StatisticsSkeleton = () => {
   const { activeId } = useTimer();
+  const hasData = useHasData();
+
+  if (!hasData.statistics && !activeId) {
+    return (
+      <LoadingPage>
+        <PageTitle>Statistics</PageTitle>
+        <EmptyStatistics hasActivities={hasData.dashboard} loading />
+      </LoadingPage>
+    );
+  }
 
   return (
     <LoadingPage>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Logo } from '@/ui/common/logo';
+import { HasDataProvider } from '@/ui/layout/has-data';
 import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
@@ -10,7 +11,7 @@ import { TitleTimer } from '@/ui/layout/title-timer';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
-import { dbReadTimerAndTotals } from '@/lib/db/time-entries';
+import { dbHasStatistics, dbReadTimerAndTotals } from '@/lib/db/time-entries';
 import { dbGetUserById } from '@/lib/db/users';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
 import { toDay } from '@/lib/utils/day';
@@ -43,11 +44,13 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const now = new Date();
   const today = toDay(now, timeZone);
 
-  const [user, activities, { timer, lastStopped, totals }] = await Promise.all([
-    dbGetUserById(userId),
-    dbListActivities(userId),
-    dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
-  ]);
+  const [user, activities, { timer, lastStopped, totals }, hasStatistics] =
+    await Promise.all([
+      dbGetUserById(userId),
+      dbListActivities(userId),
+      dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
+      dbHasStatistics(userId, { today, timeZone, now }),
+    ]);
   if (!user) throw new Error('User not found.');
 
   const trackerActivities = activities.map(({ id, name, icon, color }) => ({
@@ -103,7 +106,14 @@ export default async function Layout({ children }: { children: ReactNode }) {
             <SignOutIconButton variant="outline" />
           </header>
 
-          <main className={MAIN_CLASSES}>{children}</main>
+          <main className={MAIN_CLASSES}>
+            <HasDataProvider
+              dashboard={activities.length > 0}
+              statistics={hasStatistics}
+            >
+              {children}
+            </HasDataProvider>
+          </main>
 
           <div className="flex-none md:hidden">
             <MiniTracker
