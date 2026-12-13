@@ -19,7 +19,6 @@ const GRID_CLASSES = cn(
   'sm:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] sm:gap-4',
 );
 
-// The toolbar and the grid; a fragment, so the dashboard spaces them
 export const ActivitiesList = ({
   activities,
   reorderMode,

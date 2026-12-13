@@ -7,9 +7,7 @@ import { useNavigation } from '@/ui/hooks/use-navigation';
 import { cn } from '@/lib/utils/common';
 
 const TOOLBAR_CLASSES = 'flex flex-wrap items-center gap-x-3 gap-y-1';
-// Keeps Done in reach in a long grid. Negative margins stretch the background
-// over the side padding of `main`, so the scrolled cards don't show at its
-// edges.
+// Keeps Done in reach in a long grid
 const STICKY_CLASSES = cn(
   'sticky top-0 z-10 -mx-4 -my-2 bg-background px-4 py-2',
   'transition-shadow duration-200',
