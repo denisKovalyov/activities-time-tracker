@@ -142,6 +142,38 @@ describe('useActivitiesOrder', () => {
     await save.finish({ ok: true, data: undefined });
   });
 
+  it('saves when the tab is hidden', async () => {
+    const save = deferSave();
+    const { result } = render();
+
+    drop(result, 2, 0);
+    const visibility = vi
+      .spyOn(document, 'visibilityState', 'get')
+      .mockReturnValue('hidden');
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+
+    expect(reorderActivities).toHaveBeenCalledTimes(1);
+    visibility.mockRestore();
+    await save.finish({ ok: true, data: undefined });
+  });
+
+  it('leaves out activities deleted before the save', async () => {
+    const save = deferSave();
+    const { result, rerender } = render();
+
+    drop(result, 2, 0);
+    // E.g. "b" was deleted in another tab
+    rerender({ activities: list('ac') });
+    await wait(SAVE_DELAY);
+
+    expect(reorderActivities).toHaveBeenCalledWith([
+      { id: 'a', previousId: 'c' },
+    ]);
+    await save.finish({ ok: true, data: undefined });
+  });
+
   it('keeps the new order when old data comes during the save', async () => {
     const save = deferSave();
     const { result, rerender } = render();

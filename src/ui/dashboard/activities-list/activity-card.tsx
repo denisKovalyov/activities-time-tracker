@@ -246,26 +246,31 @@ export const ReorderableActivity = ({
         <ActivityTime activityId={id} running={false} />
       </span>
       {showSpinner && (
-        <span
-          role="status"
-          className="flex h-11 w-11 flex-none p-3 text-primary"
-        >
-          <Spinner />
-          <span className="sr-only">Saving the order</span>
+        <span role="status" className="sr-only">
+          Saving the order
         </span>
       )}
+      {/* Not `disabled`: that would take keyboard focus off the handle of
+          the card just dropped; useSortable stops the dragging */}
       <Button
         ref={handleRef}
         variant="ghost"
         size="icon"
         className={cn(
           'h-11 w-11 flex-none cursor-grab touch-none',
-          showSpinner && 'hidden',
+          disabled && 'cursor-default',
+          disabled && !showSpinner && 'opacity-50',
         )}
         aria-label={`Drag ${name}`}
-        disabled={disabled}
+        aria-disabled={disabled}
       >
-        <DotsSixVertical weight="bold" size={20} />
+        {showSpinner ? (
+          <span className="h-5 w-4 text-primary">
+            <Spinner />
+          </span>
+        ) : (
+          <DotsSixVertical weight="bold" size={20} />
+        )}
       </Button>
     </li>
   );

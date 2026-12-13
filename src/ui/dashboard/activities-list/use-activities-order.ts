@@ -30,8 +30,10 @@ export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
 
   const save = () => {
     clearTimeout(timeoutId.current);
-    const reordered = unsaved.current;
-    if (!reordered) return;
+    if (!unsaved.current) return;
+    // Without activities deleted meanwhile, e.g. in another tab
+    const ids = new Set(activities.map(({ id }) => id));
+    const reordered = unsaved.current.filter(({ id }) => ids.has(id));
     unsaved.current = null;
 
     const moves = getMoves(
@@ -59,8 +61,22 @@ export const useActivitiesOrder = <T extends Activity>(activities: T[]) => {
   useEffect(() => {
     latestSave.current = save;
   });
-  // Saves the waiting order when the user goes to another page
-  useEffect(() => () => latestSave.current(), []);
+  // Saves the waiting order when the user goes to another page, hides the tab
+  // or closes it. A closed page may cut the request off.
+  useEffect(() => {
+    const saveNow = () => latestSave.current();
+    const saveIfHidden = () => {
+      if (document.visibilityState === 'hidden') saveNow();
+    };
+    document.addEventListener('visibilitychange', saveIfHidden);
+    window.addEventListener('pagehide', saveNow);
+
+    return () => {
+      document.removeEventListener('visibilitychange', saveIfHidden);
+      window.removeEventListener('pagehide', saveNow);
+      saveNow();
+    };
+  }, []);
 
   // While a card is dragged, the waiting order isn't saved
   const holdSave = () => clearTimeout(timeoutId.current);
