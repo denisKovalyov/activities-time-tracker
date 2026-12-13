@@ -1,0 +1,6 @@
+import { SettingsSkeleton } from '@/ui/settings/settings-skeleton';
+
+// The skeletons live next to the components they copy, so they change together
+export default function Loading() {
+  return <SettingsSkeleton />;
+}

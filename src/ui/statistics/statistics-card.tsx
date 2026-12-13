@@ -1,8 +1,19 @@
 import type { ReactNode } from 'react';
 import type { Icon } from '@phosphor-icons/react';
 
+import { Skeleton } from '@/ui/common/skeleton';
 import { formatDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
+
+export const STATISTICS_GRID_CLASSES = 'grid gap-3 sm:gap-5 lg:grid-cols-2';
+export const STATISTICS_TITLE_CLASSES = 'mb-5 flex flex-col gap-1 md:mb-7';
+
+// Page subtitle; a component, as the loading skeleton shows it too
+export const RunningTimerNote = () => (
+  <p className="text-[15px] text-muted-foreground">
+    Totals include the timer that is running now.
+  </p>
+);
 
 const CARD_CLASSES = cn(
   'flex flex-col gap-3.5 rounded-card border bg-card p-4',
@@ -51,5 +62,25 @@ export const StatisticsCard = ({
         <p>{emptyText}</p>
       </div>
     )}
+  </section>
+);
+
+export const StatisticsCardSkeleton = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) => (
+  <section className={CARD_CLASSES}>
+    {/* Centred to preserve the original height, which differs otherwise
+        because a skeleton has no baseline (no text) */}
+    <div className={cn(HEADER_CLASSES, 'items-center')}>
+      <h2 className="text-base sm:text-lg">{title}</h2>
+      <Skeleton className="my-1 ml-auto h-5 w-20 sm:h-6" />
+      <Skeleton className="my-0.5 h-4 w-28" />
+      <span className="text-right text-sm text-muted-foreground">Total</span>
+    </div>
+    {children}
   </section>
 );

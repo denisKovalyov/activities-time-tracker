@@ -3,6 +3,7 @@ import { Play, Stop } from '@phosphor-icons/react';
 import { ActivityName } from '@/ui/common/activity-name';
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
+import { Skeleton } from '@/ui/common/skeleton';
 import { LiveDot } from '@/ui/common/live-dot';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
 import { useRunningActivitySeconds, useTimer } from '@/ui/timer/timer-provider';
@@ -199,5 +200,17 @@ export const IdleTracker = ({
         </Button>
       </>
     )}
+  </section>
+);
+
+export const TrackerSkeleton = () => (
+  <section className={cn('flex items-center bg-card', LARGE.card)}>
+    <Skeleton className={LARGE.tile} />
+    <div className="flex min-w-0 flex-1 flex-col gap-2">
+      <Skeleton className="h-4 w-24" />
+      <Skeleton className="h-6 w-40" />
+    </div>
+    <Skeleton className="hidden h-12 w-60 lg:block" />
+    <Skeleton className={LARGE.button} />
   </section>
 );

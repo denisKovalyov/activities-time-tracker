@@ -4,6 +4,7 @@ import { Reorder } from 'framer-motion';
 import { ActivityActionsSheet } from '@/ui/dashboard/activities-list/activity-actions-sheet';
 import {
   ActivityCard,
+  ActivityCardSkeleton,
   ReorderableActivity,
 } from '@/ui/dashboard/activities-list/activity-card';
 import { useActivitiesOrder } from '@/ui/dashboard/activities-list/use-activities-order';
@@ -86,3 +87,13 @@ export const ActivitiesList = ({
     </>
   );
 };
+
+const SKELETON_CARDS = 6;
+
+export const ActivitiesListSkeleton = () => (
+  <ul className={GRID_CLASSES}>
+    {Array.from({ length: SKELETON_CARDS }, (_, index) => (
+      <ActivityCardSkeleton key={index} />
+    ))}
+  </ul>
+);

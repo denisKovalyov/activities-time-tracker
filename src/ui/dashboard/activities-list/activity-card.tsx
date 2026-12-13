@@ -5,6 +5,7 @@ import { DotsSixVertical, Play, Stop } from '@phosphor-icons/react';
 import { ActivityName } from '@/ui/common/activity-name';
 import { ActivityTile } from '@/ui/common/activity-tile';
 import { Button } from '@/ui/common/button';
+import { Skeleton } from '@/ui/common/skeleton';
 import { ActivityMenu } from '@/ui/dashboard/activities-list/activity-menu';
 import type { ActivityView } from '@/ui/types';
 import { useCalculateTimeValues } from '@/ui/hooks/use-calculate-time-values';
@@ -19,8 +20,12 @@ const CARD_CLASSES = cn(
   'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px]',
   'sm:flex',
 );
+const MOBILE_ROW_CLASSES =
+  'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden';
 const ROW_CLASSES =
   'relative flex items-center gap-3 rounded-[14px] border bg-card p-2.5 pl-3';
+const ROW_TILE_CLASSES = 'h-12 w-12 rounded-[14px]';
+const CARD_TILE_CLASSES = 'h-[52px] w-[52px] rounded-[15px]';
 
 // A separate component, so only it re-renders while the timer runs
 const ActivityTime = ({
@@ -93,12 +98,7 @@ export const ActivityCard = ({
 
   return (
     <li>
-      <div
-        className={cn(
-          'flex items-center gap-3 rounded-[14px] bg-card p-2.5 pl-3 sm:hidden',
-          border,
-        )}
-      >
+      <div className={cn(MOBILE_ROW_CLASSES, border)}>
         <button
           type="button"
           aria-haspopup="dialog"
@@ -115,7 +115,7 @@ export const ActivityCard = ({
             icon={icon}
             colorVars={colorVars}
             iconSize={26}
-            className="h-12 w-12 rounded-[14px]"
+            className={ROW_TILE_CLASSES}
           />
           <span className="min-w-0 flex-1 truncate text-[15px] font-bold">
             {name}
@@ -136,7 +136,7 @@ export const ActivityCard = ({
             icon={icon}
             colorVars={colorVars}
             iconSize={30}
-            className="h-[52px] w-[52px] rounded-[15px]"
+            className={CARD_TILE_CLASSES}
           />
           <h3 className="min-w-0 flex-1 text-[17px] font-bold">
             <ActivityName name={name} className="block" />
@@ -162,6 +162,27 @@ export const ActivityCard = ({
     </li>
   );
 };
+
+export const ActivityCardSkeleton = () => (
+  <li>
+    <div className={cn(MOBILE_ROW_CLASSES, 'border')}>
+      <Skeleton className={ROW_TILE_CLASSES} />
+      <Skeleton className="h-4 max-w-28 flex-1" />
+      <Skeleton className="h-4 w-16" />
+      <Skeleton className="h-10 w-10 rounded-full" />
+    </div>
+    <div className={cn(CARD_CLASSES, 'border')}>
+      <div className="flex items-center gap-3">
+        <Skeleton className={CARD_TILE_CLASSES} />
+        <Skeleton className="h-[18px] w-28" />
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <Skeleton className="h-8 w-36" />
+        <Skeleton className="h-11 w-11 rounded-full" />
+      </div>
+    </div>
+  </li>
+);
 
 // A row with a drag handle in the reorder mode
 export const ReorderableActivity = ({

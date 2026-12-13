@@ -1,6 +1,9 @@
+'use client';
+
 import { Fragment, useState, useTransition } from 'react';
 
 import { Button } from '@/ui/common/button';
+import { Skeleton } from '@/ui/common/skeleton';
 import { DeleteAccountDialog } from '@/ui/settings/delete-account-dialog';
 import { NameForm } from '@/ui/settings/name-form';
 import { ThemeCard } from '@/ui/settings/theme-card';
@@ -77,11 +80,19 @@ const SendVerificationButton = () => {
   );
 };
 
+const DELETE_ACCOUNT_TEXT = {
+  title: 'Delete account',
+  description:
+    "Removes your activities and all tracked time. This can't be undone.",
+};
+
+const PROFILE_TEXT = {
+  title: 'Profile',
+  description: 'Your name shows in the menu and in emails.',
+};
+
 const ProfileCard = ({ account }: { account: AccountDetails }) => (
-  <SettingsCard
-    title="Profile"
-    description="Your name shows in the menu and in emails."
-  >
+  <SettingsCard {...PROFILE_TEXT}>
     <NameForm name={account.name} />
     <SettingsRow label="Email">
       <span className="leading-8">
@@ -97,6 +108,27 @@ const ProfileCard = ({ account }: { account: AccountDetails }) => (
       <ReadableDay day={account.createdDay} />
     </SettingsRow>
   </SettingsCard>
+);
+
+export const ProfileCardSkeleton = () => (
+  <SettingsCard {...PROFILE_TEXT}>
+    <SettingsRow label="Name">
+      <Skeleton className="h-11 max-w-xs" />
+    </SettingsRow>
+    <SettingsRow label="Email">
+      <Skeleton className="my-2 h-4 w-56" />
+    </SettingsRow>
+    <SettingsRow label="Member since">
+      <Skeleton className="my-1 h-4 w-32" />
+    </SettingsRow>
+  </SettingsCard>
+);
+
+export const DeleteAccountCardSkeleton = () => (
+  <SettingsCard
+    {...DELETE_ACCOUNT_TEXT}
+    aside={<Skeleton className="h-10 w-36 rounded-full" />}
+  />
 );
 
 export const Account = ({
@@ -116,8 +148,7 @@ export const Account = ({
       <ThemeCard />
       <HelpCard support={support} />
       <SettingsCard
-        title="Delete account"
-        description="Removes your activities and all tracked time. This can't be undone."
+        {...DELETE_ACCOUNT_TEXT}
         aside={
           <Button
             variant="outline"
