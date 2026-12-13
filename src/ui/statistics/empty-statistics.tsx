@@ -16,11 +16,13 @@ const TEXT_CLASSES = cn(
 );
 
 // Without activities, the button opens the new activity dialog on the
-// dashboard
+// dashboard. Disabled while the page loads.
 export const EmptyStatistics = ({
   hasActivities,
+  disabled,
 }: {
   hasActivities: boolean;
+  disabled?: boolean;
 }) => (
   <section className={CARD_CLASSES}>
     <span className="h-16 w-16 text-muted-foreground">
@@ -36,21 +38,27 @@ export const EmptyStatistics = ({
           : 'Create an activity and start its timer, and your time for today, the week and the month shows up here.'}
       </p>
     </div>
-    {hasActivities ? (
-      <Link
-        href={PROTECTED_ROUTES.dashboard}
-        className={buttonVariants({ size: 'lg' })}
-      >
-        Go to the dashboard
-      </Link>
-    ) : (
-      <Link
-        href={`${PROTECTED_ROUTES.dashboard}?addActivity=true`}
-        className={buttonVariants({ size: 'lg' })}
-      >
-        <Plus weight="bold" size={16} />
-        Create your first activity
-      </Link>
-    )}
+    <Link
+      href={
+        hasActivities
+          ? PROTECTED_ROUTES.dashboard
+          : `${PROTECTED_ROUTES.dashboard}?addActivity=true`
+      }
+      aria-disabled={disabled}
+      tabIndex={disabled ? -1 : undefined}
+      className={cn(
+        buttonVariants({ size: 'lg' }),
+        disabled && 'pointer-events-none opacity-50',
+      )}
+    >
+      {hasActivities ? (
+        'Go to the dashboard'
+      ) : (
+        <>
+          <Plus weight="bold" size={16} />
+          Create your first activity
+        </>
+      )}
+    </Link>
   </section>
 );

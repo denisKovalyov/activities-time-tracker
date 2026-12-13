@@ -1,5 +1,5 @@
 import 'server-only';
-import type { VercelPoolClient } from '@vercel/postgres';
+import { sql, type VercelPoolClient } from '@vercel/postgres';
 
 import { withSnapshot, withUserLock } from '@/lib/db/transaction';
 import type {
@@ -251,6 +251,34 @@ export const dbReadTimerAndTotals = (
     lastStopped: await queryLastStopped(client, userId),
     totals: await queryTotalsByActivity(client, userId, range),
   }));
+
+// Whether the range has any tracked time, a running timer included
+export async function dbHasTime(
+  userId: string,
+  range: DayRange,
+): Promise<boolean> {
+  try {
+    const result = await sql.query<{ has_time: boolean }>(
+      `WITH bounds AS (
+        SELECT
+          ($2::date::timestamp AT TIME ZONE $4) AS range_start,
+          (($3::date + 1)::timestamp AT TIME ZONE $4) AS range_end
+      )
+      SELECT EXISTS (
+        SELECT 1 FROM time_entry e, bounds
+        WHERE e.user_id=$1
+          AND e.started_at < range_end
+          AND COALESCE(e.ended_at, $5) > range_start
+          AND COALESCE(e.ended_at, $5) > e.started_at
+      ) AS has_time`,
+      rangeParams(userId, range),
+    );
+    return result.rows[0].has_time;
+  } catch (error) {
+    console.error('DB: Failed to check tracked time:', error);
+    throw new Error('Failed to check tracked time.');
+  }
+}
 
 export type StatisticsRanges = {
   days: DayRange;

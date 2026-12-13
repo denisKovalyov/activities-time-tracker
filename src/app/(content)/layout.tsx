@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { Logo } from '@/ui/common/logo';
+import { EmptyPagesProvider } from '@/ui/layout/empty-pages';
 import { KeepDataFresh } from '@/ui/layout/keep-data-fresh';
 import { MiniTracker } from '@/ui/layout/mini-tracker';
 import { BottomNavigation, SidebarNavigation } from '@/ui/layout/navigation';
@@ -10,10 +11,10 @@ import { TitleTimer } from '@/ui/layout/title-timer';
 import { SignOutIconButton, UserBlock } from '@/ui/layout/user-block';
 import { TimerProvider } from '@/ui/timer/timer-provider';
 import { dbListActivities } from '@/lib/db/activities';
-import { dbReadTimerAndTotals } from '@/lib/db/time-entries';
+import { dbHasTime, dbReadTimerAndTotals } from '@/lib/db/time-entries';
 import { dbGetUserById } from '@/lib/db/users';
 import { getActivityColorVars } from '@/lib/utils/activity-color';
-import { toDay } from '@/lib/utils/day';
+import { addDays, getMonthStart, toDay } from '@/lib/utils/day';
 import { getUserId } from '@/lib/actions/utils/get-user-id';
 import { PROTECTED_ROUTES } from '@/lib/routes';
 import { getUserTimeZone } from '@/app/(content)/next-api-helpers';
@@ -43,11 +44,18 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const now = new Date();
   const today = toDay(now, timeZone);
 
-  const [user, activities, { timer, lastStopped, totals }] = await Promise.all([
-    dbGetUserById(userId),
-    dbListActivities(userId),
-    dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
-  ]);
+  // The statistics page shows the last 7 days and the month
+  const weekAgo = addDays(today, -6);
+  const monthStart = getMonthStart(today);
+  const statisticsFrom = weekAgo < monthStart ? weekAgo : monthStart;
+
+  const [user, activities, { timer, lastStopped, totals }, hasStatistics] =
+    await Promise.all([
+      dbGetUserById(userId),
+      dbListActivities(userId),
+      dbReadTimerAndTotals(userId, { from: today, to: today, timeZone, now }),
+      dbHasTime(userId, { from: statisticsFrom, to: today, timeZone, now }),
+    ]);
   if (!user) throw new Error('User not found.');
 
   const trackerActivities = activities.map(({ id, name, icon, color }) => ({
@@ -103,7 +111,14 @@ export default async function Layout({ children }: { children: ReactNode }) {
             <SignOutIconButton variant="outline" />
           </header>
 
-          <main className={MAIN_CLASSES}>{children}</main>
+          <main className={MAIN_CLASSES}>
+            <EmptyPagesProvider
+              dashboard={!activities.length}
+              statistics={!hasStatistics}
+            >
+              {children}
+            </EmptyPagesProvider>
+          </main>
 
           <div className="flex-none md:hidden">
             <MiniTracker

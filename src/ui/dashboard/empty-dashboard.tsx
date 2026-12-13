@@ -40,7 +40,8 @@ const STARTERS = [
   colorVars: getActivityColorVars(starter.color),
 }));
 
-export const EmptyDashboard = () => {
+// Disabled while the page loads
+export const EmptyDashboard = ({ disabled }: { disabled?: boolean }) => {
   const { setQueryParams } = useNavigation();
   const openNewActivityDialog = () => setQueryParams({ addActivity: 'true' });
   const [isPending, startTransition] = useTransition();
@@ -70,7 +71,7 @@ export const EmptyDashboard = () => {
           more any time.
         </p>
       </div>
-      <Button size="lg" onClick={openNewActivityDialog}>
+      <Button size="lg" disabled={disabled} onClick={openNewActivityDialog}>
         <Plus weight="bold" size={16} />
         New activity
       </Button>
@@ -83,7 +84,7 @@ export const EmptyDashboard = () => {
             <button
               key={starter.name}
               type="button"
-              disabled={isPending}
+              disabled={disabled || isPending}
               aria-busy={creatingName === starter.name && isPending}
               className={STARTER_CLASSES}
               onClick={() => create(starter)}
