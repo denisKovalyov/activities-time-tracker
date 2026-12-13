@@ -288,6 +288,7 @@ export async function dbHasStatistics(
   try {
     const result = await sql.query<{ has_time: boolean }>(
       `WITH bounds AS (
+        -- Today and the 6 days before it, or the month if it started earlier
         SELECT (
           LEAST(date_trunc('month', $2::date)::date, $2::date - 6)::timestamp
           AT TIME ZONE $3

@@ -15,13 +15,13 @@ import { useTimer } from '@/ui/timer/timer-provider';
 
 export const StatisticsSkeleton = () => {
   const { activeId } = useTimer();
-  const { dashboardHasData, statisticsHasData } = useHasData();
+  const hasData = useHasData();
 
-  if (!statisticsHasData && !activeId) {
+  if (!hasData.statistics && !activeId) {
     return (
       <LoadingPage>
         <PageTitle>Statistics</PageTitle>
-        <EmptyStatistics hasActivities={dashboardHasData} loading />
+        <EmptyStatistics hasActivities={hasData.dashboard} loading />
       </LoadingPage>
     );
   }

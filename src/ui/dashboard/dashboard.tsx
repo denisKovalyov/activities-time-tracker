@@ -53,12 +53,12 @@ export const Dashboard = ({
 };
 
 export const DashboardSkeleton = () => {
-  const { dashboardHasData } = useHasData();
+  const hasData = useHasData();
 
   return (
     <LoadingPage className={DASHBOARD_CLASSES}>
       <DashboardHeaderSkeleton />
-      {dashboardHasData ? (
+      {hasData.dashboard ? (
         <>
           <TrackerSkeleton />
           <ActivitiesToolbarSkeleton />

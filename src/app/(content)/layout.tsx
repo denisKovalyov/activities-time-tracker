@@ -108,8 +108,8 @@ export default async function Layout({ children }: { children: ReactNode }) {
 
           <main className={MAIN_CLASSES}>
             <HasDataProvider
-              dashboardHasData={activities.length > 0}
-              statisticsHasData={hasStatistics}
+              dashboard={activities.length > 0}
+              statistics={hasStatistics}
             >
               {children}
             </HasDataProvider>
