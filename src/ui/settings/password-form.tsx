@@ -10,9 +10,13 @@ import { Button } from '@/ui/common/button';
 import { SettingsCard } from '@/ui/settings/settings-card';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
-import { ChangePasswordSchema } from '@/lib/validation';
+import {
+  ChangePasswordSchema,
+  ChangePasswordWithCurrentSchema,
+} from '@/lib/validation';
 import { changePassword } from '@/lib/actions/settings';
 import { requestFailed } from '@/lib/actions/utils/result';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 
 type PasswordValues = z.infer<typeof ChangePasswordSchema>;
 
@@ -26,7 +30,9 @@ export const PasswordForm = ({
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<PasswordValues>({
-    resolver: zodResolver(ChangePasswordSchema),
+    resolver: zodResolver(
+      hasPassword ? ChangePasswordWithCurrentSchema : ChangePasswordSchema,
+    ),
     defaultValues: { currentPassword: '', newPassword: '' },
   });
 
@@ -65,29 +71,35 @@ export const PasswordForm = ({
       }
     >
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex max-w-[360px] flex-col gap-4"
-        >
-          <input
-            type="email"
-            autoComplete="username"
-            value={email}
-            readOnly
-            hidden
-          />
-          {hasPassword && (
-            <FormFieldInput
-              name="currentPassword"
-              label="Current password"
-              inputComponent={InputPassword}
-              autoComplete="current-password"
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <PendingFieldset
+            pending={isPending}
+            className="flex max-w-[360px] flex-col gap-4"
+          >
+            <input
+              type="email"
+              autoComplete="username"
+              value={email}
+              readOnly
+              hidden
             />
-          )}
-          <PasswordField name="newPassword" label="New password" />
-          <Button type="submit" className="mt-1 self-start" loading={isPending}>
-            {hasPassword ? 'Change password' : 'Set password'}
-          </Button>
+            {hasPassword && (
+              <FormFieldInput
+                name="currentPassword"
+                label="Current password"
+                inputComponent={InputPassword}
+                autoComplete="current-password"
+              />
+            )}
+            <PasswordField name="newPassword" label="New password" />
+            <Button
+              type="submit"
+              className="mt-1 self-start"
+              loading={isPending}
+            >
+              {hasPassword ? 'Change password' : 'Set password'}
+            </Button>
+          </PendingFieldset>
         </form>
       </Form>
     </SettingsCard>

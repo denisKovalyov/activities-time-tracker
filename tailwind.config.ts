@@ -92,6 +92,11 @@ const config = {
         dialog: '0 30px 80px -30px rgb(0 0 0 / 0.6)',
         running: '0 0 0 4px hsl(var(--accent) / var(--glow-opacity))',
       },
+      backgroundImage: {
+        // A tint over the field's own background colour
+        invalid:
+          'linear-gradient(hsl(var(--destructive) / var(--invalid-opacity)) 0 0)',
+      },
       animation: {
         'hero-drift': 'hero-drift 24s ease-in-out infinite alternate',
         orbit: 'spin 14s linear infinite',

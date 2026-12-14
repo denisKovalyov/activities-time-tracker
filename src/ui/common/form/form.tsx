@@ -12,7 +12,16 @@ import {
   useFormContext,
 } from 'react-hook-form';
 import { cn } from '@/lib/utils/common';
-import { useId } from 'react';
+import { useId, useState } from 'react';
+
+// Always rendered, so it can open and close by height; while closed, the
+// negative margin cancels the gap of its FormItem
+const MESSAGE_CLASSES = cn(
+  '-mt-2 grid grid-rows-[0fr] opacity-0',
+  'transition-[grid-template-rows,opacity] duration-200 ease-in-out',
+  'motion-reduce:transition-none',
+  'data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100',
+);
 
 const Form = FormProvider;
 
@@ -76,7 +85,7 @@ const FormItem = ({ className, ...props }: React.ComponentProps<'div'>) => {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div className={cn('space-y-2', className)} {...props} />
+      <div className={cn('flex flex-col gap-2', className)} {...props} />
     </FormItemContext.Provider>
   );
 };
@@ -85,15 +94,9 @@ const FormLabel = ({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) => {
-  const { error, formItemId } = useFormField();
+  const { formItemId } = useFormField();
 
-  return (
-    <Label
-      className={cn(error && 'text-destructive', className)}
-      htmlFor={formItemId}
-      {...props}
-    />
-  );
+  return <Label className={className} htmlFor={formItemId} {...props} />;
 };
 
 const FormControl = (props: React.ComponentProps<typeof Slot>) => {
@@ -129,45 +132,38 @@ const FormDescription = ({
   );
 };
 
-const FormMessage = ({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'p'>) => {
+const FormMessage = ({ className }: { className?: string }) => {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error?.message) : children;
+  const message = error?.message;
+  // The last message stays while the block closes
+  const [shownMessage, setShownMessage] = useState(message);
 
-  if (!body) {
-    return null;
-  }
+  if (message && message !== shownMessage) setShownMessage(message);
 
   return (
-    <FormErrorMessage id={formMessageId} {...props}>
-      {body}
-    </FormErrorMessage>
+    <div
+      data-open={Boolean(message)}
+      aria-hidden={!message}
+      className={cn(MESSAGE_CLASSES, className)}
+    >
+      <div className="min-h-0 overflow-hidden">
+        <div className="flex items-center pt-2 text-destructive">
+          <WarningCircle
+            weight="duotone"
+            size="16"
+            className="mr-1 flex-none"
+          />
+          <p
+            id={formMessageId}
+            className="text-[0.8rem] font-medium leading-tight"
+          >
+            {shownMessage}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
-
-const FormErrorMessage = ({
-  className,
-  children,
-  id,
-  ...props
-}: React.ComponentProps<'p'>) => (
-  <div className="flex items-center text-destructive">
-    <WarningCircle weight="duotone" size="16" className="mr-1 flex-none" />
-    <p
-      id={id}
-      className={cn(
-        'text-[0.8rem] font-medium leading-tight text-destructive',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </p>
-  </div>
-);
 
 export {
   useFormField,
@@ -177,6 +173,5 @@ export {
   FormControl,
   FormDescription,
   FormMessage,
-  FormErrorMessage,
   FormField,
 };

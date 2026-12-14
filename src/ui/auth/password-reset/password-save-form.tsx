@@ -18,6 +18,7 @@ import {
   checkResetPasswordLink,
   saveNewPassword,
 } from '@/lib/actions/auth/reset-password';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 
 const showError = (title: string) => toast({ title, variant: 'destructive' });
 
@@ -73,19 +74,18 @@ export function PasswordSaveForm() {
       </Heading>
 
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
-          <PasswordField label="New password" />
-          <Button
-            type="submit"
-            size="lg"
-            className="mt-2 w-full"
-            loading={isPending}
-          >
-            Save and sign in
-          </Button>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <PendingFieldset pending={isPending} className="flex flex-col gap-4">
+            <PasswordField label="New password" />
+            <Button
+              type="submit"
+              size="lg"
+              className="mt-2 w-full"
+              loading={isPending}
+            >
+              Save and sign in
+            </Button>
+          </PendingFieldset>
         </form>
       </Form>
     </div>
