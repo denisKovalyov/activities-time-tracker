@@ -32,23 +32,15 @@ shows charts for the day, the last 7 days, the week and the month.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-desktop-dark.png" />
-    <img src="public/landing/screens/dashboard-desktop-light.png" alt="Dashboard with a running timer" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-desktop-dark.png" />
+    <img src="docs/screenshots/dashboard-desktop-light.png" alt="Dashboard with a running timer" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-phone-dark.png" />
-    <img src="public/landing/screens/dashboard-phone-light.png" alt="Dashboard on a phone" width="32%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/edit-activity-phone-dark.png" />
-    <img src="docs/screenshots/edit-activity-phone-light.png" alt="Editing an activity on a phone" width="32%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/statistics-phone-dark.png" />
-    <img src="docs/screenshots/statistics-phone-light.png" alt="Statistics on a phone" width="32%" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phones-dark.png" />
+    <img src="docs/screenshots/phones-light.png" alt="Dashboard, editing an activity and statistics on a phone" width="100%" />
   </picture>
 </p>
 
