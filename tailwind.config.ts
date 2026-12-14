@@ -92,6 +92,10 @@ const config = {
         dialog: '0 30px 80px -30px rgb(0 0 0 / 0.6)',
         running: '0 0 0 4px hsl(var(--accent) / var(--glow-opacity))',
       },
+      backgroundColor: {
+        // Behind a group of controls (the icon grid)
+        'invalid-group': 'hsl(var(--invalid-group))',
+      },
       backgroundImage: {
         // A tint over the field's own background colour
         invalid:

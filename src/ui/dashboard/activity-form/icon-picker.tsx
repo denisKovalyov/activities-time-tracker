@@ -12,9 +12,9 @@ import { Icon, icons as iconsMap } from '@/ui/common/icon';
 import { cn } from '@/lib/utils/common';
 
 const ICON_BUTTON_CLASSES = cn(
-  'flex h-12 items-center justify-center rounded-xl border text-foreground',
-  'transition-[color,background-color,border-color,opacity]',
-  'disabled:opacity-50 group-aria-[invalid=true]:border-destructive/60',
+  'flex h-12 items-center justify-center rounded-xl border bg-card',
+  'text-foreground transition-[color,background-color,border-color,opacity]',
+  'disabled:opacity-50',
   'hover:bg-active focus-visible:outline-none focus-visible:ring-2',
   'focus-visible:ring-ring',
 );
@@ -24,7 +24,8 @@ const SEARCH_ICON_CLASSES = cn(
 );
 const GRID_CLASSES = cn(
   'grid h-40 auto-rows-max grid-cols-[repeat(auto-fill,minmax(44px,1fr))]',
-  'group gap-1.5 overflow-y-auto p-0.5',
+  'gap-1.5 overflow-y-auto rounded-xl p-0.5 transition-colors',
+  'aria-[invalid=true]:bg-invalid-group',
 );
 const EMPTY_CLASSES =
   'flex h-40 items-center justify-center text-sm text-muted-foreground';
