@@ -12,7 +12,8 @@ const CUSTOM_BADGE_CLASSES = cn(
   'justify-center rounded-full border bg-card text-foreground',
 );
 const SWATCH_CLASSES = cn(
-  'h-[34px] w-[34px] rounded-full transition-shadow',
+  'h-[34px] w-[34px] rounded-full transition-[box-shadow,opacity]',
+  'disabled:opacity-50',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
   'focus-visible:ring-offset-2 focus-visible:ring-offset-card',
 );

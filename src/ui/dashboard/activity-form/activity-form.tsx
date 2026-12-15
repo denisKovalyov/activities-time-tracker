@@ -1,4 +1,9 @@
-import { useCallback, useId, useMemo, useTransition } from 'react';
+import {
+  type TransitionStartFunction,
+  useCallback,
+  useId,
+  useMemo,
+} from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useForm, useWatch } from 'react-hook-form';
@@ -29,6 +34,7 @@ import {
   retrieveUpdatedValues,
 } from '@/ui/dashboard/activity-form/utils';
 import { cn } from '@/lib/utils/common';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 
 const BUTTONS_CLASSES = cn(
   'mt-auto flex flex-col-reverse gap-2.5 pt-1',
@@ -43,13 +49,16 @@ export function ActivityForm({
   onCancel,
   activities,
   activityId,
+  pending,
+  startTransition,
 }: {
   onSubmit: () => void;
   onCancel: () => void;
   activities: Activity[];
   activityId: string | null;
+  pending: boolean;
+  startTransition: TransitionStartFunction;
 }) {
-  const [isPending, startTransition] = useTransition();
   const colourLabelId = useId();
 
   const editable = activityId
@@ -136,61 +145,62 @@ export function ActivityForm({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className="flex flex-col gap-[22px]"
+        className="flex flex-col"
       >
-        <ActivityPreview
-          activityId={activityId}
-          name={name}
-          icon={icon}
-          color={color}
-        />
+        <PendingFieldset
+          pending={pending}
+          className="flex flex-1 flex-col gap-[22px]"
+        >
+          <ActivityPreview
+            activityId={activityId}
+            name={name}
+            icon={icon}
+            color={color}
+          />
 
-        <FormFieldInput name="name" label="Name" autoComplete="off" />
+          <FormFieldInput name="name" label="Name" autoComplete="off" />
 
-        <FormField
-          control={control}
-          name="icon"
-          render={({ fieldState }) => (
-            <FormItem>
-              <FormLabel>Icon</FormLabel>
-              <FormControl>
-                <IconPicker
-                  selected={icon}
-                  onSelect={handleIconChange}
-                  invalid={Boolean(fieldState.error)}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <FormField
+            control={control}
+            name="icon"
+            render={() => (
+              <FormItem>
+                <FormLabel>Icon</FormLabel>
+                <FormControl>
+                  <IconPicker selected={icon} onSelect={handleIconChange} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-        <FormField
-          control={control}
-          name="color"
-          render={() => (
-            <FormItem>
-              <FormLabel id={colourLabelId}>Colour</FormLabel>
-              <FormControl>
-                <ColorPicker
-                  aria-labelledby={colourLabelId}
-                  value={color}
-                  onChange={handleColorChange}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <FormField
+            control={control}
+            name="color"
+            render={() => (
+              <FormItem>
+                <FormLabel id={colourLabelId}>Colour</FormLabel>
+                <FormControl>
+                  <ColorPicker
+                    aria-labelledby={colourLabelId}
+                    value={color}
+                    onChange={handleColorChange}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-        <div className={BUTTONS_CLASSES}>
-          <Button type="button" variant="outline" onClick={onCancel}>
-            Cancel
-          </Button>
-          <Button type="submit" loading={isPending} disabled={disableSubmit}>
-            {activityId ? 'Save changes' : 'Create activity'}
-          </Button>
-        </div>
+          <div className={BUTTONS_CLASSES}>
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={pending} disabled={disableSubmit}>
+              {activityId ? 'Save changes' : 'Create activity'}
+            </Button>
+          </div>
+        </PendingFieldset>
       </form>
     </Form>
   );

@@ -112,28 +112,41 @@ export const ActivitySchema = z.object({
     message: 'Hex color must be 6 characters long (e.g., FF5733)',
   }),
   icon: z.string().min(2, {
-    message: REQUIRED_MESSAGE,
+    message: 'Please pick an icon',
   }),
 });
 
 export const EditActivitySchema = ActivitySchema.partial();
 
+export const NAME_MAX_LENGTH = 255;
+
 export const NameSchema = z.object({
-  name: z.string().trim().max(255, {
-    message: 'Name should have at most 255 symbols',
-  }),
+  name: z
+    .string()
+    .trim()
+    .max(NAME_MAX_LENGTH, {
+      message: `Name should have at most ${NAME_MAX_LENGTH} symbols`,
+    }),
 });
 
+const changePasswordSchema = (currentPassword: z.ZodString) =>
+  z
+    .object({
+      currentPassword,
+      newPassword: PasswordComplexity,
+    })
+    .refine(
+      ({ currentPassword, newPassword }) => currentPassword !== newPassword,
+      {
+        message: 'Should differ from the current password',
+        path: ['newPassword'],
+      },
+    );
+
 // The current password is empty for accounts created with Google
-export const ChangePasswordSchema = z
-  .object({
-    currentPassword: z.string(),
-    newPassword: PasswordComplexity,
-  })
-  .refine(
-    ({ currentPassword, newPassword }) => currentPassword !== newPassword,
-    {
-      message: 'Should differ from the current password',
-      path: ['newPassword'],
-    },
-  );
+export const ChangePasswordSchema = changePasswordSchema(z.string());
+
+// The form asks for the current password only when the account has one
+export const ChangePasswordWithCurrentSchema = changePasswordSchema(
+  z.string().min(1, { message: REQUIRED_MESSAGE }),
+);

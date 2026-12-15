@@ -12,8 +12,9 @@ import { Icon, icons as iconsMap } from '@/ui/common/icon';
 import { cn } from '@/lib/utils/common';
 
 const ICON_BUTTON_CLASSES = cn(
-  'flex h-12 items-center justify-center rounded-xl border text-foreground',
-  'transition-colors',
+  'flex h-12 items-center justify-center rounded-xl border bg-card',
+  'text-foreground transition-[color,background-color,border-color,opacity]',
+  'disabled:opacity-50',
   'hover:bg-active focus-visible:outline-none focus-visible:ring-2',
   'focus-visible:ring-ring',
 );
@@ -23,7 +24,8 @@ const SEARCH_ICON_CLASSES = cn(
 );
 const GRID_CLASSES = cn(
   'grid h-40 auto-rows-max grid-cols-[repeat(auto-fill,minmax(44px,1fr))]',
-  'gap-1.5 overflow-y-auto p-0.5',
+  'gap-1.5 overflow-y-auto rounded-xl p-0.5 transition-colors',
+  'aria-[invalid=true]:bg-invalid-group',
 );
 const EMPTY_CLASSES =
   'flex h-40 items-center justify-center text-sm text-muted-foreground';
@@ -76,16 +78,16 @@ const IconOption = memo(function IconOption({
   );
 });
 
-// Other props (the label's id, error references) go to the search field
+// The label's id goes to the search field, the error state to the grid
 export function IconPicker({
   selected,
   onSelect,
-  invalid,
+  'aria-invalid': invalid,
+  'aria-describedby': describedBy,
   ...inputProps
 }: Omit<ComponentProps<'input'>, 'onSelect'> & {
   selected: string;
   onSelect: (icon: string) => void;
-  invalid?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const grid = useRef<HTMLDivElement>(null);
@@ -122,7 +124,7 @@ export function IconPicker({
           type="search"
           aria-label="Search icons"
           placeholder="Search icons"
-          className={cn('pl-10', invalid && 'border-destructive')}
+          className="pl-10"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           // Enter in the search must not submit the activity
@@ -134,6 +136,8 @@ export function IconPicker({
           ref={grid}
           role="radiogroup"
           aria-label="Icon"
+          aria-invalid={invalid}
+          aria-describedby={describedBy}
           className={GRID_CLASSES}
           onKeyDown={handleKeyDown}
         >
