@@ -12,6 +12,13 @@ describe('time-format', () => {
       expect(formatDuration(5 * MINUTE + 59.9)).toBe('5 min');
     });
 
+    it('shows seconds under a minute', () => {
+      expect(formatDuration(0.4)).toBe('0 sec');
+      expect(formatDuration(12.9)).toBe('12 sec');
+      expect(formatDuration(59.9, { short: true })).toBe('59 sec');
+      expect(formatDuration(MINUTE)).toBe('1 min');
+    });
+
     it('shows hours and padded minutes from an hour', () => {
       expect(formatDuration(HOUR)).toBe('1 h 00 min');
       expect(formatDuration(25 * HOUR + 5 * MINUTE)).toBe('25 h 05 min');
