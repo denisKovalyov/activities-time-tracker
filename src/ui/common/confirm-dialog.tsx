@@ -37,7 +37,12 @@ export const ConfirmDialog = ({
   onConfirm: () => void;
   pending?: boolean;
 }) => (
-  <Dialog open={open} onOpenChange={onOpenChange}>
+  <Dialog
+    open={open}
+    onOpenChange={(value) => {
+      if (!pending) onOpenChange(value);
+    }}
+  >
     <DialogContent
       role="alertdialog"
       fullScreenMobile={false}
@@ -55,7 +60,9 @@ export const ConfirmDialog = ({
       </DialogHeader>
       <DialogFooter className="pt-1">
         <DialogClose asChild>
-          <Button variant="outline">Cancel</Button>
+          <Button variant="outline" disabled={pending}>
+            Cancel
+          </Button>
         </DialogClose>
         <Button variant="destructive" loading={pending} onClick={onConfirm}>
           {confirmLabel}

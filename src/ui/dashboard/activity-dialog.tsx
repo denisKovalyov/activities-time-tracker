@@ -1,5 +1,6 @@
 'use client';
 
+import { useTransition } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -13,6 +14,7 @@ import type { Activity } from '@/lib/types';
 
 export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
   const { searchParams, clearQueryParams } = useNavigation();
+  const [isPending, startTransition] = useTransition();
 
   const addActivity = searchParams.get('addActivity');
   const editActivityId = searchParams.get('editActivity');
@@ -20,7 +22,12 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
   const isOpen = Boolean(addActivity || editable);
 
   return (
-    <Dialog open={isOpen} onOpenChange={clearQueryParams}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={() => {
+        if (!isPending) clearQueryParams();
+      }}
+    >
       <DialogContent className="grid-rows-[auto_1fr] sm:max-w-[540px]">
         <DialogHeader>
           <DialogTitle>
@@ -35,6 +42,8 @@ export const ActivityDialog = ({ activities }: { activities: Activity[] }) => {
           activities={activities}
           onSubmit={clearQueryParams}
           onCancel={clearQueryParams}
+          pending={isPending}
+          startTransition={startTransition}
         />
       </DialogContent>
     </Dialog>
