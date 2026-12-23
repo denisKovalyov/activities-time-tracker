@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import sharp from 'sharp';
 
 const BASE = process.argv[2] || 'http://localhost:4000';
 const LANDING_DIR = 'public/landing/screens';
@@ -18,7 +19,76 @@ const THEMES = ['dark', 'light'];
 const DESKTOP = { width: 1440, height: 900, mobile: false };
 const PHONE = { width: 390, height: 800, mobile: true };
 
+// The landing draws a browser and a phone around its screenshots. GitHub
+// strips CSS from README images, so their frame is drawn into the image, in
+// the theme's --border colour.
+const FRAME_COLORS = { light: 'hsl(189,18%,86%)', dark: 'hsl(194,36%,22%)' };
+const DESKTOP_FRAME = { radius: 36, stroke: 4 };
+const PHONE_FRAME = { radius: 40, stroke: 3 };
+// The README shows the phones as one image as wide as the desktop one, so
+// their outer edges line up with it
+const PHONES_GAP = 100;
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const frame = async (file, theme, { radius, stroke }) => {
+  const { width, height } = await sharp(file).metadata();
+  const svg = (shape) =>
+    Buffer.from(`<svg width="${width}" height="${height}">${shape}</svg>`);
+  const inset = stroke / 2;
+
+  return sharp(file)
+    .composite([
+      {
+        input: svg(
+          `<rect width="${width}" height="${height}" rx="${radius}" />`,
+        ),
+        blend: 'dest-in',
+      },
+      {
+        input: svg(
+          `<rect x="${inset}" y="${inset}" width="${width - stroke}"
+            height="${height - stroke}" rx="${radius - inset}" fill="none"
+            stroke="${FRAME_COLORS[theme]}" stroke-width="${stroke}" />`,
+        ),
+      },
+    ])
+    .png()
+    .toBuffer();
+};
+
+const saveFramedDesktop = async (source, file, theme) => {
+  await sharp(await frame(source, theme, DESKTOP_FRAME))
+    .png({ compressionLevel: 9 })
+    .toFile(file);
+  console.log(file);
+};
+
+const saveFramedPhones = async (sources, file, theme) => {
+  const phones = await Promise.all(
+    sources.map((source) => frame(source, theme, PHONE_FRAME)),
+  );
+  const { width, height } = await sharp(phones[0]).metadata();
+
+  await sharp({
+    create: {
+      width: phones.length * width + (phones.length - 1) * PHONES_GAP,
+      height,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite(
+      phones.map((input, index) => ({
+        input,
+        left: index * (width + PHONES_GAP),
+        top: 0,
+      })),
+    )
+    .png({ compressionLevel: 9 })
+    .toFile(file);
+  console.log(file);
+};
 
 // A minimal Chrome DevTools Protocol client
 const openChrome = async () => {
@@ -90,6 +160,8 @@ const main = async () => {
   }
   mkdirSync(LANDING_DIR, { recursive: true });
   mkdirSync(README_DIR, { recursive: true });
+  // Phone screens that the README shows only inside the phones image
+  const phonesDir = mkdtempSync(join(tmpdir(), 'readme-phones-'));
 
   const { send, evaluate, close } = await openChrome();
   try {
@@ -150,6 +222,7 @@ const main = async () => {
 
       const landing = (name) => `${LANDING_DIR}/${name}-${theme}.png`;
       const readme = (name) => `${README_DIR}/${name}-${theme}.png`;
+      const phone = (name) => `${phonesDir}/${name}-${theme}.png`;
 
       await resize(DESKTOP);
       await open('/dashboard');
@@ -160,7 +233,7 @@ const main = async () => {
 
       await resize(PHONE);
       await open('/statistics');
-      await save(readme('statistics-phone'));
+      await save(phone('statistics-phone'));
       await open('/dashboard');
       await save(landing('dashboard-phone'));
       // Tapping an activity on a phone opens its menu, and Edit there the dialog
@@ -171,10 +244,26 @@ const main = async () => {
       await sleep(1000);
       await tap('[role=dialog] button, [role=menuitem]', 'Edit');
       await sleep(1500);
-      await save(readme('edit-activity-phone'));
+      await save(phone('edit-activity-phone'));
+
+      await saveFramedDesktop(
+        landing('dashboard-desktop'),
+        readme('dashboard-desktop'),
+        theme,
+      );
+      await saveFramedPhones(
+        [
+          landing('dashboard-phone'),
+          phone('edit-activity-phone'),
+          phone('statistics-phone'),
+        ],
+        readme('phones'),
+        theme,
+      );
     }
   } finally {
     await close();
+    rmSync(phonesDir, { recursive: true, force: true });
   }
 };
 
