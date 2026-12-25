@@ -102,8 +102,13 @@ const config = {
         'logo-intro-sweep': 'logo-intro-sweep 4.2s ease-in-out 0.6s 1 both',
         'tracker-start': 'tracker-start 0.3s ease-out',
         'tracker-stop': 'tracker-stop 0.3s ease-out',
+        'bar-grow-x': 'bar-grow-x 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
+        'bar-grow-y': 'bar-grow-y 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
       },
       keyframes: {
+        // Only `from`, so the bar grows to the size set in its style
+        'bar-grow-x': { from: { width: '0' } },
+        'bar-grow-y': { from: { height: '0' } },
         'tracker-start': {
           from: {
             borderColor: 'hsl(var(--border))',

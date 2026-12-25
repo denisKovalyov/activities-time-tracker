@@ -30,6 +30,12 @@ const BAR_CLASSES = cn(
   'w-full rounded-b-sm rounded-t-md',
   'sm:rounded-b-[3px] sm:rounded-t-lg',
 );
+// Grows in on mount; later changes, like today's live time, are short, so
+// the bar keeps up with the number
+const BAR_MOTION_CLASSES = cn(
+  'animate-bar-grow-y transition-[height] ease-out [transition-duration:300ms]',
+  'motion-reduce:animate-none motion-reduce:transition-none',
+);
 
 // One column per day, the oldest first; today's grows live
 export const DaysChart = ({
@@ -78,6 +84,7 @@ export const DaysChart = ({
                 <span
                   className={cn(
                     BAR_CLASSES,
+                    BAR_MOTION_CLASSES,
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{

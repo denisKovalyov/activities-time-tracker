@@ -26,6 +26,13 @@ const DOT_CLASSES =
 const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
 const ROW_CLASSES = 'col-span-3 grid grid-cols-subgrid items-center';
 const TRACK_CLASSES = 'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
+// Grows in on mount; later changes, like the running activity's live time,
+// are short, so the bar keeps up with the number
+const BAR_CLASSES = cn(
+  'block h-full rounded-full bg-[--bar-color]',
+  'animate-bar-grow-x transition-[width] ease-out [transition-duration:300ms]',
+  'motion-reduce:animate-none motion-reduce:transition-none',
+);
 
 const Row = ({
   name,
@@ -49,7 +56,7 @@ const Row = ({
     </span>
     <span className={TRACK_CLASSES}>
       <span
-        className="block h-full rounded-full bg-[--bar-color]"
+        className={BAR_CLASSES}
         style={{
           width: maxValue ? `${(value / maxValue) * 100}%` : 0,
           minWidth: value > 0 ? 2 : 0,
