@@ -26,7 +26,7 @@ const DOT_CLASSES =
 const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
 const ROW_CLASSES = 'col-span-3 grid grid-cols-subgrid items-center';
 const TRACK_CLASSES = 'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
-// [transition-duration] instead of duration-300 is set on purpose: with
+// [transition-duration] instead of duration-300 is used on purpose: with
 // tailwindcss-animate, duration-300 would also set animation-duration to 0.3s
 const BAR_CLASSES = cn(
   'block h-full rounded-full bg-[--bar-color]',

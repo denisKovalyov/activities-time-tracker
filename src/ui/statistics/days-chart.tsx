@@ -30,7 +30,7 @@ const BAR_CLASSES = cn(
   'w-full rounded-b-sm rounded-t-md',
   'sm:rounded-b-[3px] sm:rounded-t-lg',
 );
-// [transition-duration] instead of duration-300 is set on purpose: with
+// [transition-duration] instead of duration-300 is used on purpose: with
 // tailwindcss-animate, duration-300 would also set animation-duration to 0.3s
 const BAR_MOTION_CLASSES = cn(
   'animate-bar-grow-y transition-[height] ease-out [transition-duration:300ms]',
