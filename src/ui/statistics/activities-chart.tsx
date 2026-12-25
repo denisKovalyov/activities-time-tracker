@@ -26,8 +26,8 @@ const DOT_CLASSES =
 const PULSE_CLASSES = 'animate-pulse motion-reduce:animate-none';
 const ROW_CLASSES = 'col-span-3 grid grid-cols-subgrid items-center';
 const TRACK_CLASSES = 'h-2.5 overflow-hidden rounded-full bg-raised sm:h-3';
-// Grows in on mount; later changes, like the running activity's live time,
-// are short, so the bar keeps up with the number
+// [transition-duration] instead of duration-300 on purpose: with
+// tailwindcss-animate, duration-300 would also set animation-duration to 0.3s
 const BAR_CLASSES = cn(
   'block h-full rounded-full bg-[--bar-color]',
   'animate-bar-grow-x transition-[width] ease-out [transition-duration:300ms]',
