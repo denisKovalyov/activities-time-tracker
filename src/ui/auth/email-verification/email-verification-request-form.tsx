@@ -1,13 +1,13 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { restartEmailVerification } from '@/lib/actions/auth/email-verification';
+import { Button } from '@/ui/common/button';
 import { toast } from '@/ui/hooks/use-toast';
 import { Heading } from '@/ui/auth/common/heading';
 import { LinkPrompt } from '@/ui/auth/common/link-prompt';
-import { ResendButton } from './resend-button';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function EmailVerificationRequestForm() {
@@ -15,19 +15,17 @@ export function EmailVerificationRequestForm() {
   const email = searchParams.get('email');
   const verificationSent = Boolean(searchParams.get('verification_sent'));
 
-  const [formState, action] = useActionState(
-    () => restartEmailVerification(email),
-    undefined,
-  );
+  const [isPending, startTransition] = useTransition();
 
-  useEffect(() => {
-    if (!formState) return;
+  const resend = () =>
+    startTransition(async () => {
+      const result = await restartEmailVerification(email);
 
-    toast({
-      title: formState.message,
-      variant: formState.success ? 'success' : 'destructive',
+      toast({
+        title: result.message,
+        variant: result.success ? 'success' : 'destructive',
+      });
     });
-  }, [formState]);
 
   const emailText = email && (
     <strong className="text-foreground">{email}</strong>
@@ -44,9 +42,15 @@ export function EmailVerificationRequestForm() {
         Open the link from the email, then sign&nbsp;in.
       </Heading>
 
-      <form action={action}>
-        <ResendButton />
-      </form>
+      <Button
+        variant="outline"
+        size="lg"
+        className="w-full"
+        loading={isPending}
+        onClick={resend}
+      >
+        Send the link again
+      </Button>
 
       <LinkPrompt text="Already verified?" href={PUBLIC_ROUTES.signIn}>
         Sign in
