@@ -32,38 +32,30 @@ shows charts for the day, the last 7 days, the week and the month.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-desktop-dark.png" />
-    <img src="public/landing/screens/dashboard-desktop-light.png" alt="Dashboard with a running timer" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-desktop-dark.png" />
+    <img src="docs/screenshots/dashboard-desktop-light.png" alt="Dashboard with a running timer" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/landing/screens/dashboard-phone-dark.png" />
-    <img src="public/landing/screens/dashboard-phone-light.png" alt="Dashboard on a phone" width="32%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/edit-activity-phone-dark.png" />
-    <img src="docs/screenshots/edit-activity-phone-light.png" alt="Editing an activity on a phone" width="32%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/statistics-phone-dark.png" />
-    <img src="docs/screenshots/statistics-phone-light.png" alt="Statistics on a phone" width="32%" />
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phones-dark.png" />
+    <img src="docs/screenshots/phones-light.png" alt="Dashboard, editing an activity and statistics on a phone" width="100%" />
   </picture>
 </p>
 
 ## Tech stack
 
-| Area      | Tools                                                                                       |
-| --------- | ------------------------------------------------------------------------------------------- |
-| Framework | [Next.js 16](https://nextjs.org) (App Router, server actions), React 19, TypeScript         |
-| UI        | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) on Radix UI, Framer Motion, Phosphor Icons |
-| Forms     | React Hook Form, Zod (the same schemas validate on the client and the server)               |
-| Data      | PostgreSQL via `@vercel/postgres`, raw SQL, no ORM                                          |
-| Auth      | Auth.js (NextAuth v5): email and password with bcrypt, Google OAuth                         |
-| Email     | React Email templates, sent with Brevo                                                      |
-| Testing   | Vitest, Testing Library, integration tests against a real Postgres                          |
-| Tooling   | ESLint, Prettier, Husky with lint-staged, GitHub Actions CI, Vercel                         |
+| Area      | Tools                                                                                                       |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, server actions), React 19, TypeScript                         |
+| UI        | Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) on Radix UI, [dnd kit](https://dndkit.com), Phosphor Icons |
+| Forms     | React Hook Form, Zod (the same schemas validate on the client and the server)                               |
+| Data      | PostgreSQL via `@vercel/postgres`, raw SQL, no ORM                                                          |
+| Auth      | Auth.js (NextAuth v5): email and password with bcrypt, Google OAuth                                         |
+| Email     | React Email templates, sent with Brevo                                                                      |
+| Testing   | Vitest, Testing Library, integration tests against a real Postgres                                          |
+| Tooling   | ESLint, Prettier, Husky with lint-staged, GitHub Actions CI, Vercel                                         |
 
 ## Architecture
 

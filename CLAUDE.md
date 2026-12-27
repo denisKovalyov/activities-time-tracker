@@ -25,6 +25,7 @@ npm run test:integration:docker  # src/lib/db against Postgres 16 in Docker
 - Integration tests (`*.integration.test.ts`) drop and recreate all tables and refuse to run against anything but `localhost` (`TEST_DATABASE_URL`, default `postgres://postgres@localhost:54329/postgres`). Unit tests exclude them.
 - Unit tests run in Node; tests that need the DOM (hooks, components) set `// @vitest-environment jsdom` at the top of the file.
 - The pre-commit hook runs lint-staged (eslint + prettier check), `typecheck` and `npm test`. CI runs the same checks plus the integration tests.
+- Landing and README screenshots are taken by `npm run landing:screenshots` (headless Chrome, the demo account from `npm run db:seed-demo`, `DEMO_EMAIL`/`DEMO_PASSWORD` in `.env`, the app running). The README images in `docs/screenshots` are framed and combined by the script, so redo them with it, not by hand.
 - DB schema lives in `scripts/db-setup.js` (`npm run db:setup`; `db:restart` drops and recreates everything). There are no real migrations yet: `scripts/db-migrate.js` is an empty stub.
 
 ## Architecture
