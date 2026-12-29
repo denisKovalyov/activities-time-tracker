@@ -8,6 +8,7 @@ import { Button } from '@/ui/common/button';
 import { toast } from '@/ui/hooks/use-toast';
 import { Heading } from '@/ui/auth/common/heading';
 import { LinkPrompt } from '@/ui/auth/common/link-prompt';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function EmailVerificationRequestForm() {
@@ -32,7 +33,7 @@ export function EmailVerificationRequestForm() {
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <PendingFieldset pending={isPending} className="flex flex-col gap-6">
       <Heading title="Verify your email">
         {verificationSent ? (
           <>We sent a verification link to {emailText || 'your email'}.</>
@@ -55,6 +56,6 @@ export function EmailVerificationRequestForm() {
       <LinkPrompt text="Already verified?" href={PUBLIC_ROUTES.signIn}>
         Sign in
       </LinkPrompt>
-    </div>
+    </PendingFieldset>
   );
 }
