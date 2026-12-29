@@ -56,7 +56,16 @@ export const PendingFieldset = ({
     const invalidTarget = invalid?.matches(FOCUSABLE)
       ? invalid
       : invalid?.querySelector<HTMLElement>(FOCUSABLE);
-    (invalidTarget || lastFocused.current)?.focus();
+    const saved = lastFocused.current;
+    // The saved field can end up disabled, like Save in a form that has
+    // nothing to save after a reset
+    const savedTarget =
+      saved?.isConnected && !saved.matches(':disabled')
+        ? saved
+        : [...fieldset.current.querySelectorAll<HTMLElement>(FOCUSABLE)].find(
+            (element) => !element.matches(':disabled'),
+          );
+    (invalidTarget || savedTarget)?.focus();
   }, [pending]);
 
   return (

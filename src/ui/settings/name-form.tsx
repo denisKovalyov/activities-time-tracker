@@ -30,11 +30,7 @@ export const NameForm = ({ name }: { name: string }) => {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<NameValues>({
-    resolver: zodResolver(
-      z.object({
-        name: z.string().trim(),
-      }),
-    ),
+    resolver: zodResolver(NameSchema),
     defaultValues: { name },
   });
 
@@ -75,7 +71,7 @@ export const NameForm = ({ name }: { name: string }) => {
                       <Input
                         placeholder="Add your name"
                         autoComplete="name"
-                        // maxLength={NAME_MAX_LENGTH}
+                        maxLength={NAME_MAX_LENGTH}
                         className="max-w-xs"
                         onKeyDown={handleKeyDown}
                         {...field}

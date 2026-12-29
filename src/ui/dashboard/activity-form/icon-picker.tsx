@@ -124,6 +124,8 @@ export function IconPicker({
           type="search"
           aria-label="Search icons"
           placeholder="Search icons"
+          // Without results there is no grid to carry the error
+          aria-describedby={found.length ? undefined : describedBy}
           className="pl-10"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
