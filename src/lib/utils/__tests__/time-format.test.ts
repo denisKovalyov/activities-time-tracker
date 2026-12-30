@@ -36,11 +36,14 @@ describe('time-format', () => {
       );
     });
 
-    it('uses short units after hours when compact', () => {
+    it('shortens two units when compact', () => {
       const compact = { compact: true };
       expect(formatDuration(12.9, compact)).toBe('12 sec');
       expect(formatDuration(5 * MINUTE, compact)).toBe('5 min');
       expect(formatDuration(HOUR + 5 * MINUTE, compact)).toBe('1h 05m');
+      expect(
+        formatDuration(5 * MINUTE + 7, { ...compact, withSeconds: true }),
+      ).toBe('5m 07s');
     });
   });
 

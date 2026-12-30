@@ -12,7 +12,11 @@ import {
 import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
-import { formatDuration, roundDuration } from '@/lib/utils/time-format';
+import {
+  type DurationOptions,
+  formatDuration,
+  roundDuration,
+} from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
@@ -39,14 +43,14 @@ const Row = ({
   color,
   value,
   maxBarValue,
-  withSeconds,
+  format,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
   maxBarValue: number;
-  withSeconds: boolean;
+  format: DurationOptions;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -62,7 +66,7 @@ const Row = ({
         style={{
           // Rounded like the label, so equal labels get equal bars
           width: maxBarValue
-            ? `${(roundDuration(value, { withSeconds }) / maxBarValue) * 100}%`
+            ? `${(roundDuration(value, format) / maxBarValue) * 100}%`
             : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
@@ -74,7 +78,7 @@ const Row = ({
         isRunning ? 'text-primary' : 'text-muted-foreground',
       )}
     >
-      {formatDuration(value, { withSeconds })}
+      {formatDuration(value, format)}
     </span>
   </li>
 );
@@ -88,12 +92,14 @@ export const ActivitiesChart = ({
   timer,
   totalsCountedAt,
   withSeconds = false,
+  compactLabels = false,
 }: {
   title: string;
   dates: string;
   emptyText: string;
   items: ActivityBar[];
   withSeconds?: boolean;
+  compactLabels?: boolean;
   timer: RunningTimer | null;
   // When the tracked values were calculated; live time is added on top
   totalsCountedAt: number;
@@ -109,6 +115,7 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
+  const format = { withSeconds, compact: compactLabels };
   const maxBarValue = Math.max(
     0,
     ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
@@ -134,7 +141,7 @@ export const ActivitiesChart = ({
               color={color}
               value={value}
               maxBarValue={maxBarValue}
-              withSeconds={withSeconds}
+              format={format}
               isRunning={id === runningId}
             />
           ))}
@@ -144,7 +151,7 @@ export const ActivitiesChart = ({
               color={OTHERS_COLOR}
               value={others.value}
               maxBarValue={maxBarValue}
-              withSeconds={withSeconds}
+              format={format}
             />
           )}
         </ul>
