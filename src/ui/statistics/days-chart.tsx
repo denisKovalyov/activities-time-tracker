@@ -53,9 +53,9 @@ export const DaysChart = ({
   const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
   const bars = days.map(({ day, seconds }) => {
     const value = day === today ? seconds + liveSeconds : seconds;
-    // As the labels show, so equal labels get equal bars; today keeps its
-    // exact time while a timer runs, to grow every second
-    const size = day === today && timer ? value : roundDuration(value);
+    // As the labels show, so equal labels get equal bars and a stopped timer
+    // doesn't change its bar
+    const size = roundDuration(value);
     return { day, value, size };
   });
   const total = sumValues(bars);

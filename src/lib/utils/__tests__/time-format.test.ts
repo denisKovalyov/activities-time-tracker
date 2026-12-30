@@ -24,6 +24,18 @@ describe('time-format', () => {
       expect(formatDuration(25 * HOUR + 5 * MINUTE)).toBe('25 h 05 min');
     });
 
+    it('adds seconds under an hour withSeconds', () => {
+      const withSeconds = { withSeconds: true };
+      expect(formatDuration(0, withSeconds)).toBe('0 min');
+      expect(formatDuration(12.9, withSeconds)).toBe('12 sec');
+      expect(formatDuration(16 * MINUTE + 5.9, withSeconds)).toBe(
+        '16 min 05 sec',
+      );
+      expect(formatDuration(HOUR + 5 * MINUTE + 12, withSeconds)).toBe(
+        '1 h 05 min',
+      );
+    });
+
     it('drops "min" after hours when short', () => {
       expect(formatDuration(HOUR + 5 * MINUTE, { short: true })).toBe('1 h 05');
       expect(formatDuration(5 * MINUTE, { short: true })).toBe('5 min');
@@ -36,6 +48,12 @@ describe('time-format', () => {
       expect(roundDuration(59.9)).toBe(59);
       expect(roundDuration(MINUTE)).toBe(MINUTE);
       expect(roundDuration(10 * MINUTE + 59)).toBe(10 * MINUTE);
+    });
+
+    it('keeps seconds under an hour withSeconds', () => {
+      const withSeconds = { withSeconds: true };
+      expect(roundDuration(10 * MINUTE + 59.9, withSeconds)).toBe(659);
+      expect(roundDuration(HOUR + 59, withSeconds)).toBe(HOUR);
     });
   });
 

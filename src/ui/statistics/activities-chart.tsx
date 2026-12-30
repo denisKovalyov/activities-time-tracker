@@ -38,15 +38,15 @@ const Row = ({
   name,
   color,
   value,
-  size,
   maxSize,
+  withSeconds,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
-  size: number;
   maxSize: number;
+  withSeconds: boolean;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -60,7 +60,11 @@ const Row = ({
       <span
         className={BAR_CLASSES}
         style={{
-          width: maxSize ? `${(size / maxSize) * 100}%` : 0,
+          // As the label shows, so equal labels get equal bars and a stopped
+          // timer doesn't change its bar
+          width: maxSize
+            ? `${(roundDuration(value, { withSeconds }) / maxSize) * 100}%`
+            : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
       />
@@ -68,12 +72,10 @@ const Row = ({
     <span
       className={cn(
         'text-right tabular-nums',
-        isRunning
-          ? cn(PULSE_CLASSES, 'text-foreground')
-          : 'text-muted-foreground',
+        isRunning ? 'text-primary' : 'text-muted-foreground',
       )}
     >
-      {formatDuration(value)}
+      {formatDuration(value, { withSeconds })}
     </span>
   </li>
 );
@@ -86,11 +88,13 @@ export const ActivitiesChart = ({
   items,
   timer,
   totalsCountedAt,
+  withSeconds = false,
 }: {
   title: string;
   dates: string;
   emptyText: string;
   items: ActivityBar[];
+  withSeconds?: boolean;
   timer: RunningTimer | null;
   // When the tracked values were calculated; live time is added on top
   totalsCountedAt: number;
@@ -106,11 +110,12 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  // As the labels show, so equal labels get equal bars; the running activity
-  // keeps its exact time to grow every second
-  const sizeOf = ({ id, value }: { id?: string; value: number }) =>
-    id === runningId ? value : roundDuration(value);
-  const maxSize = Math.max(0, ...bars.map(sizeOf), others ? sizeOf(others) : 0);
+  const maxSize = Math.max(
+    0,
+    ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
+      roundDuration(value, { withSeconds }),
+    ),
+  );
 
   return (
     <StatisticsCard
@@ -119,6 +124,7 @@ export const ActivitiesChart = ({
       total={total}
       emptyText={emptyText}
       emptyIcon={ChartBarHorizontal}
+      withSeconds={withSeconds}
     >
       {bars.length > 0 ? (
         <ul className={LIST_CLASSES}>
@@ -128,8 +134,8 @@ export const ActivitiesChart = ({
               name={name}
               color={color}
               value={value}
-              size={sizeOf({ id, value })}
               maxSize={maxSize}
+              withSeconds={withSeconds}
               isRunning={id === runningId}
             />
           ))}
@@ -138,8 +144,8 @@ export const ActivitiesChart = ({
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
-              size={sizeOf(others)}
               maxSize={maxSize}
+              withSeconds={withSeconds}
             />
           )}
         </ul>
