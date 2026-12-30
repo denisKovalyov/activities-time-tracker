@@ -92,14 +92,12 @@ export const ActivitiesChart = ({
   timer,
   totalsCountedAt,
   withSeconds = false,
-  compactLabels = false,
 }: {
   title: string;
   dates: string;
   emptyText: string;
   items: ActivityBar[];
   withSeconds?: boolean;
-  compactLabels?: boolean;
   timer: RunningTimer | null;
   // When the tracked values were calculated; live time is added on top
   totalsCountedAt: number;
@@ -115,7 +113,7 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const formatOptions = { withSeconds, compact: compactLabels };
+  const formatOptions = { withSeconds, compact: true };
   const maxBarValue = Math.max(
     0,
     ...[...bars, ...(others ? [others] : [])].map(({ value }) =>

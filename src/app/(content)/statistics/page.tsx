@@ -51,7 +51,7 @@ export default async function Statistics() {
     dates: string,
     emptyText: string,
     totals: Record<string, number>,
-    { withSeconds = false, compactLabels = false } = {},
+    { withSeconds = false } = {},
   ) => (
     <ActivitiesChart
       title={title}
@@ -59,7 +59,6 @@ export default async function Statistics() {
       emptyText={emptyText}
       items={getActivityBars(activities, totals, runningId)}
       withSeconds={withSeconds}
-      compactLabels={compactLabels}
       {...live}
     />
   );
@@ -90,7 +89,7 @@ export default async function Statistics() {
           formatWeekday(today),
           'No time tracked today yet.',
           todayTotals,
-          { withSeconds: true, compactLabels: true },
+          { withSeconds: true },
         )}
         <DaysChart days={days} today={today} {...live} />
         {renderActivitiesChart(
