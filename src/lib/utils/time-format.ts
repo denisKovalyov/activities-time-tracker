@@ -7,7 +7,7 @@ type DurationOptions = { compact?: boolean; withSeconds?: boolean };
 const pad = (value: number) => String(value).padStart(2, '0');
 
 // Drops what the label doesn't show: keeps whole seconds under a minute (under
-// an hour withSeconds), otherwise only whole minutes
+// an hour with the withSeconds flag), otherwise only whole minutes
 export const roundDuration = (
   seconds: number,
   { withSeconds = false }: DurationOptions = {},
