@@ -11,18 +11,20 @@ import { SignUpSchema } from '@/lib/validation';
 import { signUp } from '@/lib/actions/auth/sign-up';
 import { Button } from '@/ui/common/button';
 import { Form, FormFieldInput } from '@/ui/common/form';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 import { toast } from '@/ui/hooks/use-toast';
 import { TextSeparator } from '@/ui/common/separator';
 import { PasswordField } from './password-field';
 import { Heading } from './common/heading';
 import { LinkPrompt } from './common/link-prompt';
-import { GoogleSignInForm } from './common/google-sign-in-form';
+import { GoogleSignInButton, useGoogleSignIn } from './google-sign-in-button';
 import { SyncTimeZoneCookie } from './sync-time-zone-cookie';
 import { matchFieldErrors } from '@/lib/utils/ui';
 import { PUBLIC_ROUTES } from '@/lib/routes';
 
 export function SignUpForm() {
   const [isPending, startTransition] = useTransition();
+  const [isGooglePending, signInWithGoogle] = useGoogleSignIn();
 
   const form = useForm<z.infer<typeof SignUpSchema>>({
     resolver: zodResolver(SignUpSchema),
@@ -51,14 +53,17 @@ export function SignUpForm() {
         Start tracking where your hours go.
       </Heading>
 
-      <GoogleSignInForm />
-      <TextSeparator text="or with email" />
+      <PendingFieldset
+        pending={isPending || isGooglePending}
+        className="flex flex-col gap-6"
+      >
+        <GoogleSignInButton
+          loading={isGooglePending}
+          onClick={signInWithGoogle}
+        />
+        <TextSeparator text="or with email" />
 
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <Form form={form} onSubmit={onSubmit} className="flex flex-col gap-4">
           <FormFieldInput
             name="email"
             label="Email"
@@ -75,26 +80,29 @@ export function SignUpForm() {
           >
             Sign up
           </Button>
-        </form>
-      </Form>
+        </Form>
 
-      <div className="flex flex-col gap-3">
-        <p className="text-center text-sm text-muted-foreground">
-          By signing up, you accept our{' '}
-          <Link
-            href={PUBLIC_ROUTES.privacyPolicy}
-            target="_blank"
-            className="font-bold text-primary hover:underline"
+        <div className="flex flex-col gap-3">
+          <p className="text-center text-sm text-muted-foreground">
+            By signing up, you accept our{' '}
+            <Link
+              href={PUBLIC_ROUTES.privacyPolicy}
+              target="_blank"
+              className="font-bold text-primary hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
+
+          <LinkPrompt
+            text="Already have an account?"
+            href={PUBLIC_ROUTES.signIn}
           >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-
-        <LinkPrompt text="Already have an account?" href={PUBLIC_ROUTES.signIn}>
-          Sign in
-        </LinkPrompt>
-      </div>
+            Sign in
+          </LinkPrompt>
+        </div>
+      </PendingFieldset>
     </div>
   );
 }

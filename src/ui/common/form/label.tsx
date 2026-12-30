@@ -6,8 +6,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/common';
 
 const labelVariants = cva([
-  'block text-sm font-bold leading-none',
+  'block text-sm font-bold leading-none transition-opacity',
   'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+  '[fieldset:disabled_&]:opacity-50',
 ]);
 
 const Label = ({

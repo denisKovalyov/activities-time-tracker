@@ -1,4 +1,9 @@
-import { useCallback, useId, useMemo, useTransition } from 'react';
+import {
+  type TransitionStartFunction,
+  useCallback,
+  useId,
+  useMemo,
+} from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useForm, useWatch } from 'react-hook-form';
@@ -29,6 +34,7 @@ import {
   retrieveUpdatedValues,
 } from '@/ui/dashboard/activity-form/utils';
 import { cn } from '@/lib/utils/common';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 
 const BUTTONS_CLASSES = cn(
   'mt-auto flex flex-col-reverse gap-2.5 pt-1',
@@ -43,13 +49,16 @@ export function ActivityForm({
   onCancel,
   activities,
   activityId,
+  pending,
+  startTransition,
 }: {
   onSubmit: () => void;
   onCancel: () => void;
   activities: Activity[];
   activityId: string | null;
+  pending: boolean;
+  startTransition: TransitionStartFunction;
 }) {
-  const [isPending, startTransition] = useTransition();
   const colourLabelId = useId();
 
   const editable = activityId
@@ -133,10 +142,10 @@ export function ActivityForm({
     : false;
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(handleSubmit)}
-        className="flex flex-col gap-[22px]"
+    <Form form={form} onSubmit={handleSubmit} className="flex flex-col">
+      <PendingFieldset
+        pending={pending}
+        className="flex flex-1 flex-col gap-[22px]"
       >
         <ActivityPreview
           activityId={activityId}
@@ -150,15 +159,11 @@ export function ActivityForm({
         <FormField
           control={control}
           name="icon"
-          render={({ fieldState }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Icon</FormLabel>
               <FormControl>
-                <IconPicker
-                  selected={icon}
-                  onSelect={handleIconChange}
-                  invalid={Boolean(fieldState.error)}
-                />
+                <IconPicker selected={icon} onSelect={handleIconChange} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -187,11 +192,11 @@ export function ActivityForm({
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
           </Button>
-          <Button type="submit" loading={isPending} disabled={disableSubmit}>
+          <Button type="submit" loading={pending} disabled={disableSubmit}>
             {activityId ? 'Save changes' : 'Create activity'}
           </Button>
         </div>
-      </form>
+      </PendingFieldset>
     </Form>
   );
 }

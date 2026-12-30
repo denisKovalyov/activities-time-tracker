@@ -12,14 +12,14 @@ import {
   FormMessage,
 } from '@/ui/common/form/form';
 import { Input } from '@/ui/common/form/input';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 import { Button } from '@/ui/common/button';
 import { toast } from '@/ui/hooks/use-toast';
 import { matchFieldErrors } from '@/lib/utils/ui';
-import { NameSchema } from '@/lib/validation';
+import { NAME_MAX_LENGTH, NameSchema } from '@/lib/validation';
 import { updateName } from '@/lib/actions/settings';
 import { requestFailed } from '@/lib/actions/utils/result';
 import { SETTINGS_ROW_CLASSES } from '@/ui/settings/settings-card';
-import { cn } from '@/lib/utils/common';
 
 type NameValues = z.infer<typeof NameSchema>;
 
@@ -35,7 +35,7 @@ export const NameForm = ({ name }: { name: string }) => {
   });
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape' && !isPending) form.reset();
+    if (event.key === 'Escape') form.reset();
   };
 
   const onSubmit = (values: NameValues) =>
@@ -56,13 +56,13 @@ export const NameForm = ({ name }: { name: string }) => {
     });
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+    <Form form={form} onSubmit={onSubmit}>
+      <PendingFieldset pending={isPending}>
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
-            <FormItem className={cn(SETTINGS_ROW_CLASSES, 'space-y-0')}>
+            <FormItem className={SETTINGS_ROW_CLASSES}>
               <FormLabel className={LABEL_CLASSES}>Name</FormLabel>
               <div className="flex min-w-0 flex-col gap-2">
                 <div className="flex gap-2">
@@ -70,8 +70,8 @@ export const NameForm = ({ name }: { name: string }) => {
                     <Input
                       placeholder="Add your name"
                       autoComplete="name"
+                      maxLength={NAME_MAX_LENGTH}
                       className="max-w-xs"
-                      readOnly={isPending}
                       onKeyDown={handleKeyDown}
                       {...field}
                     />
@@ -90,7 +90,7 @@ export const NameForm = ({ name }: { name: string }) => {
             </FormItem>
           )}
         />
-      </form>
+      </PendingFieldset>
     </Form>
   );
 };

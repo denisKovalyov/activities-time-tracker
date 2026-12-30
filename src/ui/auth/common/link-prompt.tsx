@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { PendingFieldsetLink } from '@/ui/common/form/pending-fieldset';
 
 export const LinkPrompt = ({
   text,
@@ -11,8 +11,11 @@ export const LinkPrompt = ({
 }) => (
   <p className="text-center text-[15px] text-muted-foreground">
     {text}{' '}
-    <Link href={href} className="font-bold text-primary hover:underline">
+    <PendingFieldsetLink
+      href={href}
+      className="font-bold text-primary hover:underline"
+    >
       {children}
-    </Link>
+    </PendingFieldsetLink>
   </p>
 );

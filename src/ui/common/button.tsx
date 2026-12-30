@@ -6,7 +6,8 @@ import { cn } from '@/lib/utils/common';
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center gap-2 whitespace-nowrap',
-    'rounded-full font-bold transition-colors',
+    'rounded-full font-bold',
+    'transition-[color,background-color,border-color,opacity]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
     'focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     'disabled:pointer-events-none disabled:opacity-50',
@@ -52,9 +53,10 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={cn(buttonVariants({ variant, size, className }), {
-        relative: loading,
-      })}
+      className={cn(
+        buttonVariants({ variant, size, className }),
+        loading && 'relative disabled:opacity-100',
+      )}
       {...props}
       disabled={disabled || loading}
       aria-busy={loading || props['aria-busy']}

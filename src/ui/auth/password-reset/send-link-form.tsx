@@ -14,6 +14,7 @@ import { LinkPrompt } from '@/ui/auth/common/link-prompt';
 import { SendResetPasswordLinkSchema } from '@/lib/validation';
 import { sendResetPasswordLink } from '@/lib/actions/auth/reset-password';
 import { PUBLIC_ROUTES } from '@/lib/routes';
+import { PendingFieldset } from '@/ui/common/form/pending-fieldset';
 
 const TEXT =
   'Enter the email you signed up with and we will send you a link to set a new password.';
@@ -49,11 +50,8 @@ export function SendLinkForm() {
         {notFoundLink ? TEXT_NOT_FOUND_LINK : TEXT}
       </Heading>
 
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
+      <PendingFieldset pending={isPending} className="flex flex-col gap-6">
+        <Form form={form} onSubmit={onSubmit} className="flex flex-col gap-4">
           <FormFieldInput
             name="email"
             label="Email"
@@ -69,12 +67,12 @@ export function SendLinkForm() {
           >
             {notFoundLink ? 'Send a new link' : 'Send link'}
           </Button>
-        </form>
-      </Form>
+        </Form>
 
-      <LinkPrompt text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
-        Sign in
-      </LinkPrompt>
+        <LinkPrompt text="Remembered it?" href={PUBLIC_ROUTES.signIn}>
+          Sign in
+        </LinkPrompt>
+      </PendingFieldset>
     </div>
   );
 }
