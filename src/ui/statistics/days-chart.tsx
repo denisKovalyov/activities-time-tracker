@@ -17,7 +17,11 @@ import { cn } from '@/lib/utils/common';
 // Room above the tallest bar for its label
 const MAX_BAR_HEIGHT = 78;
 
-const CHART_CLASSES = 'flex h-[120px] items-end gap-2 sm:h-[200px] sm:gap-3.5';
+// Fills the card when the card next to it in the row is taller
+const CHART_CLASSES = cn(
+  'flex min-h-[120px] flex-1 items-end gap-2',
+  'sm:min-h-[200px] sm:gap-3.5',
+);
 const COLUMN_CLASSES = cn(
   'flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5',
   'sm:gap-2',
