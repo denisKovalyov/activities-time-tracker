@@ -12,7 +12,11 @@ import {
 import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
-import { formatDuration } from '@/lib/utils/time-format';
+import {
+  type FormatOptions,
+  formatDuration,
+  roundDuration,
+} from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
@@ -38,13 +42,15 @@ const Row = ({
   name,
   color,
   value,
-  maxValue,
+  maxBarValue,
+  formatOptions,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
-  maxValue: number;
+  maxBarValue: number;
+  formatOptions: FormatOptions;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -58,7 +64,10 @@ const Row = ({
       <span
         className={BAR_CLASSES}
         style={{
-          width: maxValue ? `${(value / maxValue) * 100}%` : 0,
+          // Rounded like the label, so equal labels get equal bars
+          width: maxBarValue
+            ? `${(roundDuration(value, formatOptions) / maxBarValue) * 100}%`
+            : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
       />
@@ -66,12 +75,10 @@ const Row = ({
     <span
       className={cn(
         'text-right tabular-nums',
-        isRunning
-          ? cn(PULSE_CLASSES, 'text-foreground')
-          : 'text-muted-foreground',
+        isRunning ? 'text-primary' : 'text-muted-foreground',
       )}
     >
-      {formatDuration(value)}
+      {formatDuration(value, formatOptions)}
     </span>
   </li>
 );
@@ -84,11 +91,13 @@ export const ActivitiesChart = ({
   items,
   timer,
   totalsCountedAt,
+  withSeconds = false,
 }: {
   title: string;
   dates: string;
   emptyText: string;
   items: ActivityBar[];
+  withSeconds?: boolean;
   timer: RunningTimer | null;
   // When the tracked values were calculated; live time is added on top
   totalsCountedAt: number;
@@ -104,10 +113,12 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const maxValue = Math.max(
+  const formatOptions = { withSeconds, compact: true };
+  const maxBarValue = Math.max(
     0,
-    ...bars.map(({ value }) => value),
-    others?.value || 0,
+    ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
+      roundDuration(value, { withSeconds }),
+    ),
   );
 
   return (
@@ -117,6 +128,7 @@ export const ActivitiesChart = ({
       total={total}
       emptyText={emptyText}
       emptyIcon={ChartBarHorizontal}
+      withSeconds={withSeconds}
     >
       {bars.length > 0 ? (
         <ul className={LIST_CLASSES}>
@@ -126,7 +138,8 @@ export const ActivitiesChart = ({
               name={name}
               color={color}
               value={value}
-              maxValue={maxValue}
+              maxBarValue={maxBarValue}
+              formatOptions={formatOptions}
               isRunning={id === runningId}
             />
           ))}
@@ -135,7 +148,8 @@ export const ActivitiesChart = ({
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
-              maxValue={maxValue}
+              maxBarValue={maxBarValue}
+              formatOptions={formatOptions}
             />
           )}
         </ul>
