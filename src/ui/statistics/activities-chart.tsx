@@ -12,7 +12,7 @@ import {
 import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
-import { formatDuration } from '@/lib/utils/time-format';
+import { formatDuration, roundDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
 const OTHERS_COLOR = 'hsl(var(--muted-foreground))';
@@ -38,13 +38,15 @@ const Row = ({
   name,
   color,
   value,
-  maxValue,
+  size,
+  maxSize,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
-  maxValue: number;
+  size: number;
+  maxSize: number;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -58,7 +60,7 @@ const Row = ({
       <span
         className={BAR_CLASSES}
         style={{
-          width: maxValue ? `${(value / maxValue) * 100}%` : 0,
+          width: maxSize ? `${(size / maxSize) * 100}%` : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
       />
@@ -104,11 +106,11 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const maxValue = Math.max(
-    0,
-    ...bars.map(({ value }) => value),
-    others?.value || 0,
-  );
+  // As the labels show, so equal labels get equal bars; the running activity
+  // keeps its exact time to grow every second
+  const sizeOf = ({ id, value }: { id?: string; value: number }) =>
+    id === runningId ? value : roundDuration(value);
+  const maxSize = Math.max(0, ...bars.map(sizeOf), others ? sizeOf(others) : 0);
 
   return (
     <StatisticsCard
@@ -126,7 +128,8 @@ export const ActivitiesChart = ({
               name={name}
               color={color}
               value={value}
-              maxValue={maxValue}
+              size={sizeOf({ id, value })}
+              maxSize={maxSize}
               isRunning={id === runningId}
             />
           ))}
@@ -135,7 +138,8 @@ export const ActivitiesChart = ({
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
-              maxValue={maxValue}
+              size={sizeOf(others)}
+              maxSize={maxSize}
             />
           )}
         </ul>

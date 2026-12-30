@@ -2,12 +2,20 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
+// The seconds that formatDuration shows: whole seconds under a minute, whole
+// minutes from a minute
+export const roundDuration = (seconds: number) =>
+  seconds < MINUTE
+    ? Math.floor(seconds)
+    : Math.floor(seconds / MINUTE) * MINUTE;
+
 // Rounded down: "12 sec" under a minute, "5 min" under an hour, then
 // "1 h 05 min". `short` drops "min" after hours to save space: "1 h 05".
 export const formatDuration = (seconds: number, { short = false } = {}) => {
-  if (seconds > 0 && seconds < MINUTE) return `${Math.floor(seconds)} sec`;
+  const rounded = roundDuration(seconds);
+  if (seconds > 0 && seconds < MINUTE) return `${rounded} sec`;
 
-  const minutes = Math.floor(seconds / MINUTE);
+  const minutes = rounded / MINUTE;
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
 

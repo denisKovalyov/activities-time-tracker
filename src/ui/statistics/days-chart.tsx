@@ -11,7 +11,7 @@ import { sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { DayTotal, RunningTimer } from '@/lib/types';
 import { type Day, formatDayOfWeek, formatDayRange } from '@/lib/utils/day';
-import { formatDuration } from '@/lib/utils/time-format';
+import { formatDuration, roundDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
 // Room above the tallest bar for its label
@@ -51,12 +51,15 @@ export const DaysChart = ({
   totalsCountedAt: number;
 }) => {
   const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
-  const bars = days.map(({ day, seconds }) => ({
-    day,
-    value: day === today ? seconds + liveSeconds : seconds,
-  }));
+  const bars = days.map(({ day, seconds }) => {
+    const value = day === today ? seconds + liveSeconds : seconds;
+    // As the labels show, so equal labels get equal bars; today keeps its
+    // exact time while a timer runs, to grow every second
+    const size = day === today && timer ? value : roundDuration(value);
+    return { day, value, size };
+  });
   const total = sumValues(bars);
-  const maxValue = Math.max(...bars.map(({ value }) => value));
+  const maxSize = Math.max(...bars.map(({ size }) => size));
 
   return (
     <StatisticsCard
@@ -69,7 +72,7 @@ export const DaysChart = ({
       {total > 0 || timer ? (
         // Ordered list is used for semantics only: the days render in time order
         <ol className={CHART_CLASSES}>
-          {bars.map(({ day, value }) => {
+          {bars.map(({ day, value, size }) => {
             const isToday = day === today;
             return (
               <li key={day} className={COLUMN_CLASSES}>
@@ -88,8 +91,8 @@ export const DaysChart = ({
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{
-                    height: maxValue
-                      ? `${(value / maxValue) * MAX_BAR_HEIGHT}%`
+                    height: maxSize
+                      ? `${(size / maxSize) * MAX_BAR_HEIGHT}%`
                       : 0,
                     minHeight: value > 0 ? 2 : 0,
                   }}

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 
-import { formatDuration, formatTimeAgo } from '../time-format';
+import { formatDuration, formatTimeAgo, roundDuration } from '../time-format';
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
@@ -27,6 +27,15 @@ describe('time-format', () => {
     it('drops "min" after hours when short', () => {
       expect(formatDuration(HOUR + 5 * MINUTE, { short: true })).toBe('1 h 05');
       expect(formatDuration(5 * MINUTE, { short: true })).toBe('5 min');
+    });
+  });
+
+  describe('roundDuration', () => {
+    it('rounds down to seconds under a minute and to minutes from a minute', () => {
+      expect(roundDuration(0.4)).toBe(0);
+      expect(roundDuration(59.9)).toBe(59);
+      expect(roundDuration(MINUTE)).toBe(MINUTE);
+      expect(roundDuration(10 * MINUTE + 59)).toBe(10 * MINUTE);
     });
   });
 
