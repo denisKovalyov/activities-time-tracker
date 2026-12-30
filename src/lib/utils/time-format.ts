@@ -2,7 +2,7 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-export type DurationOptions = { compact?: boolean; withSeconds?: boolean };
+export type FormatOptions = { compact?: boolean; withSeconds?: boolean };
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -10,7 +10,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
 // an hour with the withSeconds flag), otherwise only whole minutes
 export const roundDuration = (
   seconds: number,
-  { withSeconds = false }: DurationOptions = {},
+  { withSeconds = false }: FormatOptions = {},
 ) =>
   seconds < (withSeconds ? HOUR : MINUTE)
     ? Math.floor(seconds)
@@ -20,7 +20,7 @@ export const roundDuration = (
 // compact, for narrow columns: "1h 05m", "5m 07s"
 export const formatDuration = (
   seconds: number,
-  { compact = false, withSeconds = false }: DurationOptions = {},
+  { compact = false, withSeconds = false }: FormatOptions = {},
 ) => {
   const rounded = roundDuration(seconds, { withSeconds });
   const minutes = Math.floor(rounded / MINUTE);

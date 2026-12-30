@@ -13,7 +13,7 @@ import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
 import {
-  type DurationOptions,
+  type FormatOptions,
   formatDuration,
   roundDuration,
 } from '@/lib/utils/time-format';
@@ -43,14 +43,14 @@ const Row = ({
   color,
   value,
   maxBarValue,
-  durationOptions,
+  formatOptions,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
   maxBarValue: number;
-  durationOptions: DurationOptions;
+  formatOptions: FormatOptions;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -66,7 +66,7 @@ const Row = ({
         style={{
           // Rounded like the label, so equal labels get equal bars
           width: maxBarValue
-            ? `${(roundDuration(value, durationOptions) / maxBarValue) * 100}%`
+            ? `${(roundDuration(value, formatOptions) / maxBarValue) * 100}%`
             : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
@@ -78,7 +78,7 @@ const Row = ({
         isRunning ? 'text-primary' : 'text-muted-foreground',
       )}
     >
-      {formatDuration(value, durationOptions)}
+      {formatDuration(value, formatOptions)}
     </span>
   </li>
 );
@@ -115,7 +115,7 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const durationOptions = { withSeconds, compact: compactLabels };
+  const formatOptions = { withSeconds, compact: compactLabels };
   const maxBarValue = Math.max(
     0,
     ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
@@ -141,7 +141,7 @@ export const ActivitiesChart = ({
               color={color}
               value={value}
               maxBarValue={maxBarValue}
-              durationOptions={durationOptions}
+              formatOptions={formatOptions}
               isRunning={id === runningId}
             />
           ))}
@@ -151,7 +151,7 @@ export const ActivitiesChart = ({
               color={OTHERS_COLOR}
               value={others.value}
               maxBarValue={maxBarValue}
-              durationOptions={durationOptions}
+              formatOptions={formatOptions}
             />
           )}
         </ul>
