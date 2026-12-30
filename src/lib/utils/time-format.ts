@@ -17,7 +17,7 @@ export const roundDuration = (
     : Math.floor(seconds / MINUTE) * MINUTE;
 
 // "12 sec", "5 min", "1 h 05 min"; withSeconds: "5 min 07 sec" under an hour;
-// compact shortens two units, for narrow places: "1h 05m", "5m 07s"
+// compact, for narrow columns: "1h 05m", "5m 07s"
 export const formatDuration = (
   seconds: number,
   { compact = false, withSeconds = false }: DurationOptions = {},

@@ -43,14 +43,14 @@ const Row = ({
   color,
   value,
   maxBarValue,
-  format,
+  durationOptions,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
   maxBarValue: number;
-  format: DurationOptions;
+  durationOptions: DurationOptions;
   isRunning?: boolean;
 }) => (
   <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
@@ -66,7 +66,7 @@ const Row = ({
         style={{
           // Rounded like the label, so equal labels get equal bars
           width: maxBarValue
-            ? `${(roundDuration(value, format) / maxBarValue) * 100}%`
+            ? `${(roundDuration(value, durationOptions) / maxBarValue) * 100}%`
             : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
@@ -78,7 +78,7 @@ const Row = ({
         isRunning ? 'text-primary' : 'text-muted-foreground',
       )}
     >
-      {formatDuration(value, format)}
+      {formatDuration(value, durationOptions)}
     </span>
   </li>
 );
@@ -115,7 +115,7 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const format = { withSeconds, compact: compactLabels };
+  const durationOptions = { withSeconds, compact: compactLabels };
   const maxBarValue = Math.max(
     0,
     ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
@@ -141,7 +141,7 @@ export const ActivitiesChart = ({
               color={color}
               value={value}
               maxBarValue={maxBarValue}
-              format={format}
+              durationOptions={durationOptions}
               isRunning={id === runningId}
             />
           ))}
@@ -151,7 +151,7 @@ export const ActivitiesChart = ({
               color={OTHERS_COLOR}
               value={others.value}
               maxBarValue={maxBarValue}
-              format={format}
+              durationOptions={durationOptions}
             />
           )}
         </ul>
