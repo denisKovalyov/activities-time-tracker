@@ -5,8 +5,7 @@ const MOVE_ANIMATION = {
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 };
 
-// Slides rows to their new place with a FLIP animation. Each row needs a
-// `data-row` id, so it can be found again after a render.
+// Animates rows that changed places (FLIP), matching them by `data-row`
 export const useRowMoves = <T extends HTMLElement>() => {
   const listRef = useRef<T>(null);
   const tops = useRef(new Map<string, number>());
