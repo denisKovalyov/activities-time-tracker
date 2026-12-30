@@ -5,15 +5,14 @@ const MOVE_ANIMATION = {
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 };
 
-// Slides the list's items to their new place when the order changes. React
-// moves the elements at once, so each item is drawn back where it was and
-// animated to where it is now. Items need a `data-row` id.
+// Slides moved list items from their old place to the new one (FLIP).
+// Items need a `data-row` id.
 export const useRowMoves = <T extends HTMLElement>() => {
   const listRef = useRef<T>(null);
   const tops = useRef(new Map<string, number>());
 
-  // Runs after every render: the running activity's time changes every tick
-  // and may move its row past another one
+  // After every render: the running activity's time changes every tick and
+  // may move its row over another one
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
