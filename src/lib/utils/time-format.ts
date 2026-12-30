@@ -2,12 +2,15 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-type DurationOptions = { short?: boolean; withSeconds?: boolean };
+type DurationOptions = { compact?: boolean; withSeconds?: boolean };
+
+const UNITS = { h: ' h', min: ' min', sec: ' sec' };
+const COMPACT_UNITS = { h: 'h', min: 'm', sec: 's' };
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// The seconds that formatDuration shows: exact seconds under a minute, or
-// under an hour withSeconds; whole minutes otherwise
+// Rounds down: seconds under a minute (under an hour withSeconds), whole
+// minutes from there
 export const roundDuration = (
   seconds: number,
   { withSeconds = false }: DurationOptions = {},
@@ -17,24 +20,22 @@ export const roundDuration = (
     : Math.floor(seconds / MINUTE) * MINUTE;
 
 // "12 sec", "5 min", "1 h 05 min"; withSeconds: "5 min 07 sec" under an hour;
-// short: "1 h 05" for narrow columns
+// compact, for narrow columns: "12s", "5m", "1h 05m"
 export const formatDuration = (
   seconds: number,
-  { short = false, withSeconds = false }: DurationOptions = {},
+  { compact = false, withSeconds = false }: DurationOptions = {},
 ) => {
+  const { h, min, sec } = compact ? COMPACT_UNITS : UNITS;
   const rounded = roundDuration(seconds, { withSeconds });
-  if (seconds > 0 && seconds < MINUTE) return `${rounded} sec`;
-  if (withSeconds && seconds > 0 && seconds < HOUR) {
-    return `${Math.floor(rounded / MINUTE)} min ${pad(rounded % MINUTE)} sec`;
-  }
-
-  const minutes = rounded / MINUTE;
+  const minutes = Math.floor(rounded / MINUTE);
   const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
 
-  if (!hours) return `${rest} min`;
-  const time = `${hours} h ${pad(rest)}`;
-  return short ? time : `${time} min`;
+  if (seconds > 0 && seconds < MINUTE) return `${rounded}${sec}`;
+  if (withSeconds && seconds > 0 && seconds < HOUR) {
+    return `${minutes}${min} ${pad(rounded % MINUTE)}${sec}`;
+  }
+  if (!hours) return `${minutes}${min}`;
+  return `${hours}${h} ${pad(minutes % 60)}${min}`;
 };
 
 // "just now", "N min ago", "N h ago", "N days ago"; rounded down

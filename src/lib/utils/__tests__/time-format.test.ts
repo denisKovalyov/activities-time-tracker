@@ -15,7 +15,7 @@ describe('time-format', () => {
     it('shows seconds under a minute', () => {
       expect(formatDuration(0.4)).toBe('0 sec');
       expect(formatDuration(12.9)).toBe('12 sec');
-      expect(formatDuration(59.9, { short: true })).toBe('59 sec');
+      expect(formatDuration(59.9)).toBe('59 sec');
       expect(formatDuration(MINUTE)).toBe('1 min');
     });
 
@@ -36,9 +36,11 @@ describe('time-format', () => {
       );
     });
 
-    it('drops "min" after hours when short', () => {
-      expect(formatDuration(HOUR + 5 * MINUTE, { short: true })).toBe('1 h 05');
-      expect(formatDuration(5 * MINUTE, { short: true })).toBe('5 min');
+    it('uses short units when compact', () => {
+      const compact = { compact: true };
+      expect(formatDuration(12.9, compact)).toBe('12s');
+      expect(formatDuration(5 * MINUTE, compact)).toBe('5m');
+      expect(formatDuration(HOUR + 5 * MINUTE, compact)).toBe('1h 05m');
     });
   });
 
