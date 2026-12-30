@@ -5,14 +5,14 @@ const MOVE_ANIMATION = {
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 };
 
-// Slides moved list items from their old place to the new one (FLIP).
-// Items need a `data-row` id.
+// Slides rows to their new place with a FLIP animation. Each row needs a
+// `data-row` id, so it can be found again after a render.
 export const useRowMoves = <T extends HTMLElement>() => {
   const listRef = useRef<T>(null);
   const tops = useRef(new Map<string, number>());
 
-  // After every render: the running activity's time changes every tick and
-  // may move its row over another one
+  // Runs after every render: the running activity's time changes every tick
+  // and may move its row over another one
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
