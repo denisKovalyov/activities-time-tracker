@@ -9,13 +9,15 @@ import {
   FieldPath,
   FieldValues,
   FormProvider,
+  SubmitHandler,
+  UseFormReturn,
   useFormContext,
 } from 'react-hook-form';
 import { cn } from '@/lib/utils/common';
 import { useId, useState } from 'react';
 
-// Always rendered, so it can open and close by height; while closed, the
-// negative margin cancels the gap of its FormItem
+// Stays in the DOM, collapsed to zero height, so it can animate open and
+// closed; while collapsed, -mt-2 cancels the gap above it in its FormItem
 const MESSAGE_CLASSES = cn(
   '-mt-2 grid grid-rows-[0fr] opacity-0',
   'transition-[grid-template-rows,opacity] duration-200 ease-in-out',
@@ -23,7 +25,18 @@ const MESSAGE_CLASSES = cn(
   'data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100',
 );
 
-const Form = FormProvider;
+const Form = <TFieldValues extends FieldValues>({
+  form,
+  onSubmit,
+  ...props
+}: Omit<React.ComponentProps<'form'>, 'onSubmit'> & {
+  form: UseFormReturn<TFieldValues>;
+  onSubmit: SubmitHandler<TFieldValues>;
+}) => (
+  <FormProvider {...form}>
+    <form onSubmit={form.handleSubmit(onSubmit)} {...props} />
+  </FormProvider>
+);
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,

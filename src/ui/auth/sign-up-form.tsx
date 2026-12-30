@@ -63,28 +63,23 @@ export function SignUpForm() {
         />
         <TextSeparator text="or with email" />
 
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
+        <Form form={form} onSubmit={onSubmit} className="flex flex-col gap-4">
+          <FormFieldInput
+            name="email"
+            label="Email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+          />
+          <PasswordField />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
           >
-            <FormFieldInput
-              name="email"
-              label="Email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-            />
-            <PasswordField />
-            <Button
-              type="submit"
-              size="lg"
-              className="mt-2 w-full"
-              loading={isPending}
-            >
-              Sign up
-            </Button>
-          </form>
+            Sign up
+          </Button>
         </Form>
 
         <div className="flex flex-col gap-3">

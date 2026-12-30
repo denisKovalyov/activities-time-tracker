@@ -51,27 +51,22 @@ export function SendLinkForm() {
       </Heading>
 
       <PendingFieldset pending={isPending} className="flex flex-col gap-6">
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
+        <Form form={form} onSubmit={onSubmit} className="flex flex-col gap-4">
+          <FormFieldInput
+            name="email"
+            label="Email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
           >
-            <FormFieldInput
-              name="email"
-              label="Email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-            />
-            <Button
-              type="submit"
-              size="lg"
-              className="mt-2 w-full"
-              loading={isPending}
-            >
-              {notFoundLink ? 'Send a new link' : 'Send link'}
-            </Button>
-          </form>
+            {notFoundLink ? 'Send a new link' : 'Send link'}
+          </Button>
         </Form>
 
         <LinkPrompt text="Remembered it?" href={PUBLIC_ROUTES.signIn}>

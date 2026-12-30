@@ -146,7 +146,6 @@ const changePasswordSchema = (currentPassword: z.ZodString) =>
 // The current password is empty for accounts created with Google
 export const ChangePasswordSchema = changePasswordSchema(z.string());
 
-// The form asks for the current password only when the account has one
 export const ChangePasswordWithCurrentSchema = changePasswordSchema(
   z.string().min(1, { message: REQUIRED_MESSAGE }),
 );

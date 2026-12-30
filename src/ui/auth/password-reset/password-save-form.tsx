@@ -73,20 +73,18 @@ export function PasswordSaveForm() {
         <strong className="text-foreground">{email}</strong>.
       </Heading>
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <PendingFieldset pending={isPending} className="flex flex-col gap-4">
-            <PasswordField label="New password" />
-            <Button
-              type="submit"
-              size="lg"
-              className="mt-2 w-full"
-              loading={isPending}
-            >
-              Save and sign in
-            </Button>
-          </PendingFieldset>
-        </form>
+      <Form form={form} onSubmit={onSubmit}>
+        <PendingFieldset pending={isPending} className="flex flex-col gap-4">
+          <PasswordField label="New password" />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
+          >
+            Save and sign in
+          </Button>
+        </PendingFieldset>
       </Form>
     </div>
   );

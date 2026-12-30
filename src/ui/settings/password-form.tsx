@@ -70,37 +70,31 @@ export const PasswordForm = ({
           : 'Set a password to sign in with your email too, not only with Google.'
       }
     >
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <PendingFieldset
-            pending={isPending}
-            className="flex max-w-[360px] flex-col gap-4"
-          >
-            <input
-              type="email"
-              autoComplete="username"
-              value={email}
-              readOnly
-              hidden
+      <Form form={form} onSubmit={onSubmit}>
+        <PendingFieldset
+          pending={isPending}
+          className="flex max-w-[360px] flex-col gap-4"
+        >
+          <input
+            type="email"
+            autoComplete="username"
+            value={email}
+            readOnly
+            hidden
+          />
+          {hasPassword && (
+            <FormFieldInput
+              name="currentPassword"
+              label="Current password"
+              inputComponent={InputPassword}
+              autoComplete="current-password"
             />
-            {hasPassword && (
-              <FormFieldInput
-                name="currentPassword"
-                label="Current password"
-                inputComponent={InputPassword}
-                autoComplete="current-password"
-              />
-            )}
-            <PasswordField name="newPassword" label="New password" />
-            <Button
-              type="submit"
-              className="mt-1 self-start"
-              loading={isPending}
-            >
-              {hasPassword ? 'Change password' : 'Set password'}
-            </Button>
-          </PendingFieldset>
-        </form>
+          )}
+          <PasswordField name="newPassword" label="New password" />
+          <Button type="submit" className="mt-1 self-start" loading={isPending}>
+            {hasPassword ? 'Change password' : 'Set password'}
+          </Button>
+        </PendingFieldset>
       </Form>
     </SettingsCard>
   );

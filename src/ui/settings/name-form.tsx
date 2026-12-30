@@ -56,43 +56,41 @@ export const NameForm = ({ name }: { name: string }) => {
     });
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <PendingFieldset pending={isPending}>
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem className={SETTINGS_ROW_CLASSES}>
-                <FormLabel className={LABEL_CLASSES}>Name</FormLabel>
-                <div className="flex min-w-0 flex-col gap-2">
-                  <div className="flex gap-2">
-                    <FormControl>
-                      <Input
-                        placeholder="Add your name"
-                        autoComplete="name"
-                        maxLength={NAME_MAX_LENGTH}
-                        className="max-w-xs"
-                        onKeyDown={handleKeyDown}
-                        {...field}
-                      />
-                    </FormControl>
-                    <Button
-                      type="submit"
-                      className="h-11"
-                      loading={isPending}
-                      disabled={!form.formState.isDirty}
-                    >
-                      Save
-                    </Button>
-                  </div>
-                  <FormMessage />
+    <Form form={form} onSubmit={onSubmit}>
+      <PendingFieldset pending={isPending}>
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem className={SETTINGS_ROW_CLASSES}>
+              <FormLabel className={LABEL_CLASSES}>Name</FormLabel>
+              <div className="flex min-w-0 flex-col gap-2">
+                <div className="flex gap-2">
+                  <FormControl>
+                    <Input
+                      placeholder="Add your name"
+                      autoComplete="name"
+                      maxLength={NAME_MAX_LENGTH}
+                      className="max-w-xs"
+                      onKeyDown={handleKeyDown}
+                      {...field}
+                    />
+                  </FormControl>
+                  <Button
+                    type="submit"
+                    className="h-11"
+                    loading={isPending}
+                    disabled={!form.formState.isDirty}
+                  >
+                    Save
+                  </Button>
                 </div>
-              </FormItem>
-            )}
-          />
-        </PendingFieldset>
-      </form>
+                <FormMessage />
+              </div>
+            </FormItem>
+          )}
+        />
+      </PendingFieldset>
     </Form>
   );
 };

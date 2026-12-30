@@ -78,10 +78,10 @@ const IconOption = memo(function IconOption({
   );
 });
 
-// The label's id goes to the search field, the error state to the grid
 export function IconPicker({
   selected,
   onSelect,
+  id,
   'aria-invalid': invalid,
   'aria-describedby': describedBy,
   ...inputProps
@@ -121,6 +121,7 @@ export function IconPicker({
         <MagnifyingGlass size={16} className={SEARCH_ICON_CLASSES} />
         <Input
           {...inputProps}
+          id={id}
           type="search"
           aria-label="Search icons"
           placeholder="Search icons"

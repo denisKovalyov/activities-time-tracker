@@ -21,6 +21,24 @@ const FOCUSABLE = [
   '[tabindex="0"]',
 ].join(', ');
 
+const isEnabled = (element: HTMLElement) => !element.matches(':disabled');
+
+const findFocusTarget = (
+  fieldset: HTMLFieldSetElement,
+  lastFocused: HTMLElement | null,
+) => {
+  const invalid = fieldset.querySelector<HTMLElement>('[aria-invalid="true"]');
+  // A group (like the icon grid) gets the focus on its item in the tab order
+  const invalidTarget = invalid?.matches(FOCUSABLE)
+    ? invalid
+    : invalid?.querySelector<HTMLElement>(FOCUSABLE);
+  if (invalidTarget) return invalidTarget;
+
+  // The last focused element can end up disabled, like Save after a reset
+  if (lastFocused?.isConnected && isEnabled(lastFocused)) return lastFocused;
+  return [...fieldset.querySelectorAll<HTMLElement>(FOCUSABLE)].find(isEnabled);
+};
+
 // Locks the fields while a request runs. Disabling them drops the focus, so
 // afterwards it goes to the first field with an error, or back where it was.
 export const PendingFieldset = ({
@@ -49,23 +67,7 @@ export const PendingFieldset = ({
       active && active !== document.body && !fieldset.current.contains(active);
     if (focusMovedAway) return;
 
-    const invalid = fieldset.current.querySelector<HTMLElement>(
-      '[aria-invalid="true"]',
-    );
-    // A group (like the icon grid) gets the focus on its item in the tab order
-    const invalidTarget = invalid?.matches(FOCUSABLE)
-      ? invalid
-      : invalid?.querySelector<HTMLElement>(FOCUSABLE);
-    const saved = lastFocused.current;
-    // The saved field can end up disabled, like Save in a form that has
-    // nothing to save after a reset
-    const savedTarget =
-      saved?.isConnected && !saved.matches(':disabled')
-        ? saved
-        : [...fieldset.current.querySelectorAll<HTMLElement>(FOCUSABLE)].find(
-            (element) => !element.matches(':disabled'),
-          );
-    (invalidTarget || savedTarget)?.focus();
+    findFocusTarget(fieldset.current, lastFocused.current)?.focus();
   }, [pending]);
 
   return (

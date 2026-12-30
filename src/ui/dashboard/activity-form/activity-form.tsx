@@ -142,66 +142,61 @@ export function ActivityForm({
     : false;
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(handleSubmit)}
-        className="flex flex-col"
+    <Form form={form} onSubmit={handleSubmit} className="flex flex-col">
+      <PendingFieldset
+        pending={pending}
+        className="flex flex-1 flex-col gap-[22px]"
       >
-        <PendingFieldset
-          pending={pending}
-          className="flex flex-1 flex-col gap-[22px]"
-        >
-          <ActivityPreview
-            activityId={activityId}
-            name={name}
-            icon={icon}
-            color={color}
-          />
+        <ActivityPreview
+          activityId={activityId}
+          name={name}
+          icon={icon}
+          color={color}
+        />
 
-          <FormFieldInput name="name" label="Name" autoComplete="off" />
+        <FormFieldInput name="name" label="Name" autoComplete="off" />
 
-          <FormField
-            control={control}
-            name="icon"
-            render={() => (
-              <FormItem>
-                <FormLabel>Icon</FormLabel>
-                <FormControl>
-                  <IconPicker selected={icon} onSelect={handleIconChange} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <FormField
+          control={control}
+          name="icon"
+          render={() => (
+            <FormItem>
+              <FormLabel>Icon</FormLabel>
+              <FormControl>
+                <IconPicker selected={icon} onSelect={handleIconChange} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-          <FormField
-            control={control}
-            name="color"
-            render={() => (
-              <FormItem>
-                <FormLabel id={colourLabelId}>Colour</FormLabel>
-                <FormControl>
-                  <ColorPicker
-                    aria-labelledby={colourLabelId}
-                    value={color}
-                    onChange={handleColorChange}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <FormField
+          control={control}
+          name="color"
+          render={() => (
+            <FormItem>
+              <FormLabel id={colourLabelId}>Colour</FormLabel>
+              <FormControl>
+                <ColorPicker
+                  aria-labelledby={colourLabelId}
+                  value={color}
+                  onChange={handleColorChange}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-          <div className={BUTTONS_CLASSES}>
-            <Button type="button" variant="outline" onClick={onCancel}>
-              Cancel
-            </Button>
-            <Button type="submit" loading={pending} disabled={disableSubmit}>
-              {activityId ? 'Save changes' : 'Create activity'}
-            </Button>
-          </div>
-        </PendingFieldset>
-      </form>
+        <div className={BUTTONS_CLASSES}>
+          <Button type="button" variant="outline" onClick={onCancel}>
+            Cancel
+          </Button>
+          <Button type="submit" loading={pending} disabled={disableSubmit}>
+            {activityId ? 'Save changes' : 'Create activity'}
+          </Button>
+        </div>
+      </PendingFieldset>
     </Form>
   );
 }

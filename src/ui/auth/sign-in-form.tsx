@@ -64,41 +64,36 @@ export function SignInForm() {
         />
         <TextSeparator text="or with email" />
 
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
+        <Form form={form} onSubmit={onSubmit} className="flex flex-col gap-4">
+          <FormFieldInput
+            name="email"
+            label="Email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+          />
+          <FormFieldInput
+            name="password"
+            label="Password"
+            inputComponent={InputPassword}
+            autoComplete="current-password"
+            labelAction={
+              <PendingFieldsetLink
+                href={PUBLIC_ROUTES.resetPasswordRequest}
+                className="text-sm font-bold text-primary hover:underline"
+              >
+                Forgot password?
+              </PendingFieldsetLink>
+            }
+          />
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-2 w-full"
+            loading={isPending}
           >
-            <FormFieldInput
-              name="email"
-              label="Email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-            />
-            <FormFieldInput
-              name="password"
-              label="Password"
-              inputComponent={InputPassword}
-              autoComplete="current-password"
-              labelAction={
-                <PendingFieldsetLink
-                  href={PUBLIC_ROUTES.resetPasswordRequest}
-                  className="text-sm font-bold text-primary hover:underline"
-                >
-                  Forgot password?
-                </PendingFieldsetLink>
-              }
-            />
-            <Button
-              type="submit"
-              size="lg"
-              className="mt-2 w-full"
-              loading={isPending}
-            >
-              Sign in
-            </Button>
-          </form>
+            Sign in
+          </Button>
         </Form>
 
         <LinkPrompt text="No account yet?" href={PUBLIC_ROUTES.signUp}>

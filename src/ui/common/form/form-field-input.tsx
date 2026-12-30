@@ -50,8 +50,6 @@ export const FormFieldInput = ({
 }: FormFieldInputProps) => {
   const { control } = useFormContext();
 
-  // FormControl wraps the input itself, so its id and aria attributes don't
-  // stop at the tooltip
   const renderInput = (field: ControllerRenderProps) => {
     const input = (
       <FormControl>

@@ -9,7 +9,8 @@ const signInWithGoogle = async () => {
   if (error) toast({ title: error, variant: 'destructive' });
 };
 
-// Pending until the browser leaves for Google
+// googleAuthenticate redirects to Google, so the transition stays pending until
+// the browser leaves the page; it ends early only on an error
 export const useGoogleSignIn = () => {
   const [isPending, startTransition] = useTransition();
 
