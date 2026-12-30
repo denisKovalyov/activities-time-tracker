@@ -9,6 +9,7 @@ import {
   StatisticsCard,
   StatisticsCardSkeleton,
 } from '@/ui/statistics/statistics-card';
+import { useRowMoves } from '@/ui/statistics/use-row-moves';
 import { type ActivityBar, groupBars, sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { RunningTimer } from '@/lib/types';
@@ -39,6 +40,7 @@ const BAR_CLASSES = cn(
 );
 
 const Row = ({
+  id,
   name,
   color,
   value,
@@ -46,6 +48,7 @@ const Row = ({
   formatOptions,
   isRunning = false,
 }: {
+  id: string;
   name: string;
   color: string;
   value: number;
@@ -53,7 +56,11 @@ const Row = ({
   formatOptions: FormatOptions;
   isRunning?: boolean;
 }) => (
-  <li className={ROW_CLASSES} style={{ '--bar-color': color } as CSSProperties}>
+  <li
+    data-row={id}
+    className={ROW_CLASSES}
+    style={{ '--bar-color': color } as CSSProperties}
+  >
     <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
       <span className={cn(DOT_CLASSES, isRunning && PULSE_CLASSES)} />
       <ActivityName name={name} />
@@ -103,6 +110,7 @@ export const ActivitiesChart = ({
   totalsCountedAt: number;
 }) => {
   const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
+  const listRef = useRowMoves<HTMLUListElement>();
   const runningId = timer?.activityId || null;
   const { bars, others } = groupBars(
     items.map((item) =>
@@ -131,10 +139,11 @@ export const ActivitiesChart = ({
       withSeconds={withSeconds}
     >
       {bars.length > 0 ? (
-        <ul className={LIST_CLASSES}>
+        <ul ref={listRef} className={LIST_CLASSES}>
           {bars.map(({ id, name, color, value }) => (
             <Row
               key={id}
+              id={id}
               name={name}
               color={color}
               value={value}
@@ -145,6 +154,7 @@ export const ActivitiesChart = ({
           ))}
           {others && (
             <Row
+              id="others"
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
