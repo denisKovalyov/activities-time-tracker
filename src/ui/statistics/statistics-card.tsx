@@ -33,11 +33,13 @@ export const StatisticsCard = ({
   total,
   emptyText,
   emptyIcon: EmptyIcon,
+  withSeconds = false,
   children,
 }: {
   title: string;
   dates: string;
   total: number;
+  withSeconds?: boolean;
   emptyText: string;
   emptyIcon: Icon;
   children?: ReactNode;
@@ -51,7 +53,7 @@ export const StatisticsCard = ({
           !children && 'text-muted-foreground',
         )}
       >
-        {formatDuration(total)}
+        {formatDuration(total, { withSeconds })}
       </span>
       <span className="text-sm text-muted-foreground">{dates}</span>
       <span className="text-right text-sm text-muted-foreground">Total</span>
