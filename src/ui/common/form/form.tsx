@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils/common';
 import { useId, useState } from 'react';
 
 // Stays in the DOM, collapsed to zero height, so it can animate open and
-// closed; while collapsed, -mt-2 cancels the gap above it in its FormItem
+// closed; while collapsed, -mt-2 cancels the gap above it
 const MESSAGE_CLASSES = cn(
   '-mt-2 grid grid-rows-[0fr] opacity-0',
   'transition-[grid-template-rows,opacity] duration-200 ease-in-out',

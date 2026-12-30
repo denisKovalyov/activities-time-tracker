@@ -34,7 +34,8 @@ const findFocusTarget = (
     : invalid?.querySelector<HTMLElement>(FOCUSABLE);
   if (invalidTarget) return invalidTarget;
 
-  // The last focused element can end up disabled, like Save after a reset
+  // The last focused element can end up disabled, like Save in the name form
+  // once the name is saved
   if (lastFocused?.isConnected && isEnabled(lastFocused)) return lastFocused;
   return [...fieldset.querySelectorAll<HTMLElement>(FOCUSABLE)].find(isEnabled);
 };
