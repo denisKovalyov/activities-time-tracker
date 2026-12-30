@@ -51,7 +51,6 @@ export default async function Statistics() {
     dates: string,
     emptyText: string,
     totals: Record<string, number>,
-    // Today's times are short, so seconds matter there
     { withSeconds = false } = {},
   ) => (
     <ActivitiesChart

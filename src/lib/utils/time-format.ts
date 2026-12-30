@@ -6,8 +6,8 @@ type DurationOptions = { short?: boolean; withSeconds?: boolean };
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// The seconds that formatDuration shows: whole seconds under a minute (under
-// an hour `withSeconds`), whole minutes after that
+// The seconds that formatDuration shows: exact seconds under a minute, or
+// under an hour withSeconds; whole minutes otherwise
 export const roundDuration = (
   seconds: number,
   { withSeconds = false }: DurationOptions = {},
@@ -16,9 +16,8 @@ export const roundDuration = (
     ? Math.floor(seconds)
     : Math.floor(seconds / MINUTE) * MINUTE;
 
-// Rounded down: "12 sec" under a minute, "5 min" under an hour, then
-// "1 h 05 min". `withSeconds` adds seconds under an hour: "5 min 07 sec".
-// `short` drops "min" after hours to save space: "1 h 05".
+// "12 sec", "5 min", "1 h 05 min"; withSeconds: "5 min 07 sec" under an hour;
+// short: "1 h 05" for narrow columns
 export const formatDuration = (
   seconds: number,
   { short = false, withSeconds = false }: DurationOptions = {},

@@ -51,15 +51,13 @@ export const DaysChart = ({
   totalsCountedAt: number;
 }) => {
   const liveSeconds = useLiveSeconds(timer, totalsCountedAt);
-  const bars = days.map(({ day, seconds }) => {
-    const value = day === today ? seconds + liveSeconds : seconds;
-    // As the labels show, so equal labels get equal bars and a stopped timer
-    // doesn't change its bar
-    const size = roundDuration(value);
-    return { day, value, size };
-  });
+  const bars = days.map(({ day, seconds }) => ({
+    day,
+    value: day === today ? seconds + liveSeconds : seconds,
+  }));
   const total = sumValues(bars);
-  const maxSize = Math.max(...bars.map(({ size }) => size));
+  // Rounded like the labels, so equal labels get equal bars
+  const maxValue = Math.max(...bars.map(({ value }) => roundDuration(value)));
 
   return (
     <StatisticsCard
@@ -72,7 +70,7 @@ export const DaysChart = ({
       {total > 0 || timer ? (
         // Ordered list is used for semantics only: the days render in time order
         <ol className={CHART_CLASSES}>
-          {bars.map(({ day, value, size }) => {
+          {bars.map(({ day, value }) => {
             const isToday = day === today;
             return (
               <li key={day} className={COLUMN_CLASSES}>
@@ -91,8 +89,8 @@ export const DaysChart = ({
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{
-                    height: maxSize
-                      ? `${(size / maxSize) * MAX_BAR_HEIGHT}%`
+                    height: maxValue
+                      ? `${(roundDuration(value) / maxValue) * MAX_BAR_HEIGHT}%`
                       : 0,
                     minHeight: value > 0 ? 2 : 0,
                   }}

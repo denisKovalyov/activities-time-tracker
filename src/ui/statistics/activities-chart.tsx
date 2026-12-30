@@ -38,14 +38,14 @@ const Row = ({
   name,
   color,
   value,
-  maxSize,
+  maxValue,
   withSeconds,
   isRunning = false,
 }: {
   name: string;
   color: string;
   value: number;
-  maxSize: number;
+  maxValue: number;
   withSeconds: boolean;
   isRunning?: boolean;
 }) => (
@@ -60,10 +60,9 @@ const Row = ({
       <span
         className={BAR_CLASSES}
         style={{
-          // As the label shows, so equal labels get equal bars and a stopped
-          // timer doesn't change its bar
-          width: maxSize
-            ? `${(roundDuration(value, { withSeconds }) / maxSize) * 100}%`
+          // Rounded like the label, so equal labels get equal bars
+          width: maxValue
+            ? `${(roundDuration(value, { withSeconds }) / maxValue) * 100}%`
             : 0,
           minWidth: value > 0 ? 2 : 0,
         }}
@@ -110,7 +109,7 @@ export const ActivitiesChart = ({
     runningId,
   );
   const total = sumValues(bars) + (others?.value || 0);
-  const maxSize = Math.max(
+  const maxValue = Math.max(
     0,
     ...[...bars, ...(others ? [others] : [])].map(({ value }) =>
       roundDuration(value, { withSeconds }),
@@ -134,7 +133,7 @@ export const ActivitiesChart = ({
               name={name}
               color={color}
               value={value}
-              maxSize={maxSize}
+              maxValue={maxValue}
               withSeconds={withSeconds}
               isRunning={id === runningId}
             />
@@ -144,7 +143,7 @@ export const ActivitiesChart = ({
               name={`Others: ${others.names.join(', ')}`}
               color={OTHERS_COLOR}
               value={others.value}
-              maxSize={maxSize}
+              maxValue={maxValue}
               withSeconds={withSeconds}
             />
           )}
