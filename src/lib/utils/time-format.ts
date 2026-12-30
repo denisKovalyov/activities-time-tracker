@@ -2,18 +2,39 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// Rounded down: "12 sec" under a minute, "5 min" under an hour, then
-// "1 h 05 min". `short` drops "min" after hours to save space: "1 h 05".
-export const formatDuration = (seconds: number, { short = false } = {}) => {
-  if (seconds > 0 && seconds < MINUTE) return `${Math.floor(seconds)} sec`;
+export type FormatOptions = { compact?: boolean; withSeconds?: boolean };
 
-  const minutes = Math.floor(seconds / MINUTE);
+const pad = (value: number) => String(value).padStart(2, '0');
+
+// Drops what the label doesn't show: keeps whole seconds under a minute (under
+// an hour with the withSeconds flag), otherwise only whole minutes
+export const roundDuration = (
+  seconds: number,
+  { withSeconds = false }: FormatOptions = {},
+) =>
+  seconds < (withSeconds ? HOUR : MINUTE)
+    ? Math.floor(seconds)
+    : Math.floor(seconds / MINUTE) * MINUTE;
+
+// "12 sec", "5 min", "1 h 05 min"; withSeconds: "5 min 07 sec" under an hour;
+// compact, for narrow columns: "1h 05m", "5m 07s"
+export const formatDuration = (
+  seconds: number,
+  { compact = false, withSeconds = false }: FormatOptions = {},
+) => {
+  const rounded = roundDuration(seconds, { withSeconds });
+  const minutes = Math.floor(rounded / MINUTE);
   const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
 
-  if (!hours) return `${rest} min`;
-  const time = `${hours} h ${String(rest).padStart(2, '0')}`;
-  return short ? time : `${time} min`;
+  if (seconds > 0 && seconds < MINUTE) return `${rounded} sec`;
+  if (withSeconds && seconds > 0 && seconds < HOUR) {
+    const rest = pad(rounded % MINUTE);
+    return compact ? `${minutes}m ${rest}s` : `${minutes} min ${rest} sec`;
+  }
+  if (!hours) return `${minutes} min`;
+  return compact
+    ? `${hours}h ${pad(minutes % 60)}m`
+    : `${hours} h ${pad(minutes % 60)} min`;
 };
 
 // "just now", "N min ago", "N h ago", "N days ago"; rounded down

@@ -11,7 +11,7 @@ import { sumValues } from '@/ui/statistics/utils';
 import { useLiveSeconds } from '@/ui/timer/use-live-seconds';
 import type { DayTotal, RunningTimer } from '@/lib/types';
 import { type Day, formatDayOfWeek, formatDayRange } from '@/lib/utils/day';
-import { formatDuration } from '@/lib/utils/time-format';
+import { formatDuration, roundDuration } from '@/lib/utils/time-format';
 import { cn } from '@/lib/utils/common';
 
 // Room above the tallest bar for its label
@@ -59,7 +59,10 @@ export const DaysChart = ({
     value: day === today ? seconds + liveSeconds : seconds,
   }));
   const total = sumValues(bars);
-  const maxValue = Math.max(...bars.map(({ value }) => value));
+  // Rounded like the labels, so equal labels get equal bars
+  const maxBarValue = Math.max(
+    ...bars.map(({ value }) => roundDuration(value)),
+  );
 
   return (
     <StatisticsCard
@@ -82,7 +85,7 @@ export const DaysChart = ({
                   {formatDuration(value)}
                 </span>
                 <span aria-hidden className={VALUE_CLASSES}>
-                  {formatDuration(value, { short: true })}
+                  {formatDuration(value, { compact: true })}
                 </span>
                 <span
                   className={cn(
@@ -91,8 +94,8 @@ export const DaysChart = ({
                     isToday ? 'bg-accent' : 'bg-chart-bar',
                   )}
                   style={{
-                    height: maxValue
-                      ? `${(value / maxValue) * MAX_BAR_HEIGHT}%`
+                    height: maxBarValue
+                      ? `${(roundDuration(value) / maxBarValue) * MAX_BAR_HEIGHT}%`
                       : 0,
                     minHeight: value > 0 ? 2 : 0,
                   }}
