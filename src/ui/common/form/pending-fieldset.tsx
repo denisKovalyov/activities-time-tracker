@@ -23,7 +23,7 @@ const FOCUSABLE = [
 
 const isEnabled = (element: HTMLElement) => !element.matches(':disabled');
 
-const findFocusTarget = (
+export const findFocusTarget = (
   fieldset: HTMLFieldSetElement,
   lastFocused: HTMLElement | null,
 ) => {
