@@ -1,6 +1,6 @@
 import {
   ArrowsDownUp,
-  DotsThreeVertical,
+  CaretDown,
   PencilSimple,
   Trash,
 } from '@phosphor-icons/react';
@@ -13,6 +13,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/ui/common/dropdown-menu';
+import { cn } from '@/lib/utils/common';
+
+const TRIGGER_CLASSES = cn(
+  '[&>svg]:transition-transform [&>svg]:duration-200',
+  'data-[state=open]:text-foreground [&[data-state=open]>svg]:rotate-180',
+);
 
 export const ActivityMenu = ({
   name,
@@ -27,15 +33,17 @@ export const ActivityMenu = ({
   onReorder: () => void;
   onDelete: () => void;
 }) => (
-  <DropdownMenu>
+  // A modal menu swallows the first click outside it, so a click on another
+  // card's menu would only close this one
+  <DropdownMenu modal={false}>
     <DropdownMenuTrigger asChild>
       <Button
         variant="ghost"
         size="icon"
-        className={className}
+        className={cn(TRIGGER_CLASSES, className)}
         aria-label={`More actions for ${name}`}
       >
-        <DotsThreeVertical weight="bold" size={20} />
+        <CaretDown weight="bold" size={18} />
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
