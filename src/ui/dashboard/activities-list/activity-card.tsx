@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { useSortable } from '@dnd-kit/react/sortable';
 import { DotsSixVertical, Play, Stop } from '@phosphor-icons/react';
 
@@ -17,7 +18,7 @@ const OPEN_ACTIONS_CLASSES = cn(
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
 );
 const CARD_CLASSES = cn(
-  'group hidden flex-col gap-[18px] rounded-card bg-card p-[18px]',
+  'hidden flex-col gap-[18px] rounded-card bg-card p-[18px]',
   'sm:flex',
 );
 const MOBILE_ROW_CLASSES =
@@ -102,7 +103,8 @@ const ToggleButton = ({
   </Button>
 );
 
-// A card from the `sm` breakpoint, a row on mobile devices
+// A card from the `sm` breakpoint, a row on mobile devices. On touch screens
+// the card opens the same actions sheet as the row; with a mouse it has a menu
 export const ActivityCard = ({
   activity,
   onEdit,
@@ -121,6 +123,14 @@ export const ActivityCard = ({
   const running = activeId === id;
   const border = running ? 'border-1.5 border-accent shadow-running' : 'border';
 
+  const openActions = (event: MouseEvent<HTMLButtonElement>) => {
+    const opener = event.currentTarget;
+    // The actions sheet hides the page from screen readers, so focus can't
+    // stay on this button
+    opener.blur();
+    onOpenActions(opener);
+  };
+
   return (
     <li>
       <div className={cn(MOBILE_ROW_CLASSES, border)}>
@@ -128,13 +138,7 @@ export const ActivityCard = ({
           type="button"
           aria-haspopup="dialog"
           className={OPEN_ACTIONS_CLASSES}
-          onClick={(event) => {
-            const opener = event.currentTarget;
-            // The actions sheet on mobile devices hides the page from screen
-            // readers, so focus can't stay on this button
-            opener.blur();
-            onOpenActions(opener);
-          }}
+          onClick={openActions}
         >
           <ActivityTile
             icon={icon}
@@ -156,7 +160,23 @@ export const ActivityCard = ({
       </div>
 
       <div className={cn(CARD_CLASSES, border)}>
-        <div className="flex items-center gap-3">
+        <h3 className="text-[17px] font-bold can-hover:hidden">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className={cn(OPEN_ACTIONS_CLASSES, 'w-full')}
+            onClick={openActions}
+          >
+            <ActivityTile
+              icon={icon}
+              colorVars={colorVars}
+              iconSize={30}
+              className={CARD_TILE_CLASSES}
+            />
+            <span className="min-w-0 flex-1 truncate">{name}</span>
+          </button>
+        </h3>
+        <div className="hidden items-center gap-3 can-hover:flex">
           <ActivityTile
             icon={icon}
             colorVars={colorVars}
@@ -168,7 +188,7 @@ export const ActivityCard = ({
           </h3>
           <ActivityMenu
             name={name}
-            className="reveal-on-hover h-11 w-11"
+            className="h-11 w-11 text-muted-foreground hover:text-foreground"
             onEdit={onEdit}
             onReorder={onReorder}
             onDelete={onDelete}

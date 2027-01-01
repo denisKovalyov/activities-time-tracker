@@ -86,8 +86,6 @@ Always render it through `ActivityTile`.
   destructive action ("Delete activity", not "OK").
 - **Tooltips and menus**: `bg-popover`, border, `rounded-xl`, `shadow-lg`,
   `text-sm`.
-- **Hover-only controls** use `.reveal-on-hover` inside a `.group`: hidden
-  until hover or focus on devices that can hover, always visible on touch.
 
 ## Forms
 

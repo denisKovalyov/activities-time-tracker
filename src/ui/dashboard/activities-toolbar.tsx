@@ -15,6 +15,9 @@ const STICKY_CLASSES = cn(
 );
 const STUCK_CLASSES =
   'shadow-[0_1px_0_hsl(var(--border)),0_10px_16px_-12px_rgb(0_0_0/0.45)]';
+// Touch screens open an activity's actions by a tap on it at any width
+const TAP_HINT_CLASSES =
+  'text-[13px] text-muted-foreground sm:can-hover:hidden';
 const HINT_CLASSES = cn(
   'min-w-0 flex-1 text-[17px] text-muted-foreground',
   'md:text-xl',
@@ -80,9 +83,7 @@ export const ActivitiesToolbar = ({
       ) : (
         <div className="flex min-w-0 flex-1 flex-col">
           <h2 className="text-[17px] md:text-xl">Activities</h2>
-          <span className="text-[13px] text-muted-foreground sm:hidden">
-            Tap an activity to edit it
-          </span>
+          <span className={TAP_HINT_CLASSES}>Tap an activity to edit it</span>
         </div>
       )}
       {reorderMode ? (
@@ -123,9 +124,7 @@ export const ActivitiesToolbarSkeleton = () => (
   <div className={TOOLBAR_CLASSES}>
     <div className="flex min-w-0 flex-1 flex-col">
       <h2 className="text-[17px] md:text-xl">Activities</h2>
-      <span className="text-[13px] text-muted-foreground sm:hidden">
-        Tap an activity to edit it
-      </span>
+      <span className={TAP_HINT_CLASSES}>Tap an activity to edit it</span>
     </div>
     <Skeleton className="hidden h-10 w-28 rounded-full sm:block" />
     <Skeleton className="h-10 w-20 rounded-full sm:w-36" />

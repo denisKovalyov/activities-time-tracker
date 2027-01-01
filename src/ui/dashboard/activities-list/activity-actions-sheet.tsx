@@ -52,7 +52,7 @@ export const ActivityActionsSheet = ({
       shouldScaleBackground={false}
     >
       <DrawerContent
-        className="px-4 pb-5"
+        className="px-4 pb-5 sm:mx-auto sm:max-w-[480px]"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           onCloseAutoFocus();
