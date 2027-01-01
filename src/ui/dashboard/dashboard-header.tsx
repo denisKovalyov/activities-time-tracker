@@ -41,7 +41,7 @@ export const DashboardHeader = ({ today }: { today: Day }) => (
 export const DashboardHeaderSkeleton = () => (
   <div className={HEADER_CLASSES}>
     <h1 className={TITLE_CLASSES}>Today</h1>
-    <Skeleton className="h-6 w-24 justify-self-end [grid-area:total] md:h-7" />
+    <Skeleton className="h-6 w-24 justify-self-end [grid-area:total] md:h-7 lg:h-8" />
     <Skeleton className="my-1 h-[15px] w-44 [grid-area:date]" />
     <span className="text-right [grid-area:label]">Total</span>
   </div>
